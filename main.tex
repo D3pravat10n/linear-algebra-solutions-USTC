@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,openany,oneside,fontset=fandol]{ctexbook}
+\usepackage{amsmath,amssymb,mathtools,bm,booktabs,enumitem,geometry,needspace,tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\geometry{margin=25mm}
+\ctexset{subsection={beforeskip=1.7ex plus .3ex minus .2ex,afterskip=.75ex}}
+\setmainfont{Latin Modern Roman}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate]{label=(\arabic*),leftmargin=2em,itemsep=.25em,topsep=.3em}
+\newcounter{exercisebookmark}
+\newcommand{\exercise}[1]{%
+  \par\Needspace{4\baselineskip}%
+  \stepcounter{exercisebookmark}%
+  \pdfbookmark[2]{第 #1 题}{exercise.\arabic{exercisebookmark}}%
+  \subsection*{第 #1 题}%
+}
+\newcommand{\solution}{\par\noindent\textbf{解}\quad}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\m}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\deter}[1]{\begin{vmatrix}#1\end{vmatrix}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{.24\textheight}
+{\Huge 线性代数 I 习题详解\par}
+\vspace{1.6em}
+{\Large 第一章至第八章\par}
+\vspace{3em}
+依据陈发来、王新茂、陈效群、李思敏编写的《线性代数I》\par
+版本依据为所提供的 PDF（文件名标注“新版”，全书 289 页）\par
+\vspace{2em}
+本资料为学习用参考解答
+\vfill
+\end{titlepage}
+\frontmatter
+\tableofcontents
+\mainmatter
+\input{chapters/ch01.tex}
+\input{chapters/ch02.tex}
+\input{chapters/ch03.tex}
+\input{chapters/ch04.tex}
+\input{chapters/ch05.tex}
+\input{chapters/ch06.tex}
+\input{chapters/ch07.tex}
+\input{chapters/ch08.tex}
+\end{document}
+
+
+

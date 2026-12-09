@@ -1,0 +1,122 @@
+\chapter{向量}
+\section{习题一（教材第 44--45 页）}
+以下坐标均指直角坐标。教材记号 $\bm a^2$ 表示 $\bm a\cdot\bm a$。
+
+\exercise{1}
+设 $\overrightarrow{AM}=\overrightarrow{MB}$，证明 $M$ 的位置向量是 $A,B$ 的位置向量的平均。
+\solution
+由首尾相接法则，$\overrightarrow{AM}=\overrightarrow{OM}-\overrightarrow{OA}$，$\overrightarrow{MB}=\overrightarrow{OB}-\overrightarrow{OM}$。令两式相等并移项，得 $2\overrightarrow{OM}=\overrightarrow{OA}+\overrightarrow{OB}$。
+
+\exercise{2}
+设 $A,B,C$ 不共线。证明 $M\in ABC$ 当且仅当可把 $\overrightarrow{OM}$ 写成三点位置向量的线性组合，且系数和为 $1$。
+\solution
+$\overrightarrow{AB},\overrightarrow{AC}$ 不共线，构成平面的方向基。因此 $M$ 在此平面上当且仅当 $\overrightarrow{AM}=s\overrightarrow{AB}+t\overrightarrow{AC}$。加上 $\overrightarrow{OA}$ 即得
+\[
+\overrightarrow{OM}=(1-s-t)\overrightarrow{OA}+s\overrightarrow{OB}+t\overrightarrow{OC}.
+\]
+反过来，给定系数和为 $1$，减去 $\overrightarrow{OA}$ 后即得到 $s=k_2,t=k_3$ 的方向表示。
+
+\exercise{3}
+证明 $\bm u=\bm a-\bm b+\bm c,\ \bm v=-2\bm a+3\bm b-2\bm c,\ \bm w=2\bm a-\bm b+2\bm c$ 线性相关。
+\solution
+$\bm u+\bm b=\bm a+\bm c$，故 $\bm v=-2\bm u+\bm b$，$\bm w=2\bm u+\bm b$。消去 $\bm b$ 得 $4\bm u+\bm v-\bm w=0$，系数并非全零。
+
+\exercise{4}
+证明三维空间内任意四个或更多向量线性相关。
+\solution
+先取其中三个。如果它们线性相关，把其非零关系的其他系数补零。如果它们线性无关，则构成空间的一组基，第四个向量由前三个线性表示。把第四个向量移至等式左端，得到系数含 $-1$ 的关系。
+
+\exercise{5}
+在基 $\bm e_1,\bm e_2,\bm e_3$ 下，给定 $\bm a=(1,2,-1),\bm b=(2,1,1)$。证明 $\bm a,\bm b,(3,0,2)$ 构成基，并求使 $\bm a,\bm b,(3,x,2)$ 共面的 $x$。
+\solution
+前两向量不成比例。第三向量在其张成的平面内当且仅当它等于 $s\bm a+t\bm b$。由第一、第三坐标得 $s+2t=3,-s+t=2$，故 $s=-1/3,t=5/3$，第二坐标应为 $2s+t=1$。所以（2）$x=1$；（1）相当于 $x=0$，三个向量不共面，构成空间的基。
+
+\exercise{6}
+判断 $A=(2,1,-1),B=(3,5,1),C=(1,-3,-3)$ 是否共线。
+\solution
+$\overrightarrow{AB}=(1,4,2)$，$\overrightarrow{AC}=(-1,-4,-2)=-\overrightarrow{AB}$，故三点共线，且 $A$ 是 $BC$ 的中点。
+
+\exercise{7}
+点 $C=(1,2,3),D=(2,-1,5)$ 把 $AB$ 三等分，求端点。
+\solution
+先取顺序 $A,C,D,B$，每一段的位移为 $D-C=(1,-3,2)$。故 $A=2C-D=(0,5,1)$，$B=2D-C=(3,-4,7)$。若顺序为 $A,D,C,B$，交换这两个端点。
+
+\exercise{8}
+对 $\bm a=(1,-2,4),\bm b=(2,2,1)$ 求 $\bm a\cdot\bm b,\ (\bm a+\bm b)\cdot(\bm a-\bm b),\ (\bm a-\bm b)^2$。
+\solution
+依次为 $2-4+4=2$，$|\bm a|^2-|\bm b|^2=21-9=12$，以及 $(-1)^2+(-4)^2+3^2=26$。
+
+\exercise{9}
+$\bm a,\bm b,\bm c$ 的模分别为 $1,2,3$，两两夹角为 $45^\circ$，求 $|\bm a+2\bm b-\bm c|$。
+\solution
+三个内积依次为 $\sqrt2,\ 3\sqrt2/2,\ 3\sqrt2$（按 $ab,ac,bc$ 排列）。展开模的平方得
+\[
+1+16+9+4\sqrt2-3\sqrt2-12\sqrt2=26-11\sqrt2,
+\]
+故模为 $\sqrt{26-11\sqrt2}$。
+
+\exercise{10}
+单位向量 $\bm a,\bm b,\bm c$ 满足 $\bm a+\bm b+\bm c=0$，求两两内积之和。
+\solution
+对等式两边取模平方，有 $0=3+2(\bm a\cdot\bm b+\bm b\cdot\bm c+\bm c\cdot\bm a)$，故所求为 $-3/2$。
+
+\exercise{11}
+$|\bm a|=1,|\bm b|=2$，夹角 $60^\circ$，求 $(\bm a\times\bm b)^2$ 和 $|(\bm a+\bm b)\times(\bm a-\bm b)|$。
+\solution
+叉积的模为 $1\cdot2\sin60^\circ=\sqrt3$，故第一问为 $3$。展开第二式，利用同向量叉积为零及反交换律，得 $-2\bm a\times\bm b$，模为 $2\sqrt3$。
+
+\exercise{12}
+对 $\bm a=(1,-1,2),\ \bm b=(2,3,-4)$，求 $\bm a\times\bm b$ 和 $(\bm a+\bm b)\times(\bm a-\bm b)$。
+\solution
+依坐标公式，$\bm a\times\bm b=(4-6,\,4+4,\,3+2)=(-2,8,5)$；第二个叉积等于 $-2\bm a\times\bm b=(4,-16,-10)$。首个结果与 $\bm a,\bm b$ 的内积均为零。
+
+\exercise{13}
+四面体顶点为 $A=(1,2,3),B=(-1,0,2),C=(2,4,5),D=(0,-3,4)$，求体积。
+\solution
+从 $A$ 出发的棱向量为 $(-2,-2,-1),(1,2,2),(-1,-5,1)$。前两个的叉积为 $(-2,3,-2)$，与第三个的内积为 $2-15-2=-15$。绝对值为平行六面体体积，四面体体积是其六分之一，即 $5/2$。
+
+\exercise{14}
+逐项判断教材中的点积与叉积等式及推论。记 $\bm e_1,\bm e_2,\bm e_3$ 为右手标准基。
+\solution
+\begin{enumerate}
+\item 错。$\bm e_1\cdot\bm e_2=0$，两向量均非零。
+\item 错。取 $\bm a=\bm b=\bm e_1,\bm c=2\bm e_1$，两叉积同为零。
+\item 错。取 $\bm a=\bm b=\bm e_1,\bm c=\bm e_2$，则 $(\bm a\cdot\bm b)\bm c=\bm e_2$，$\bm a(\bm b\cdot\bm c)=0$。
+\item 错。取 $\bm a=\bm e_1,\bm b=\bm e_2$，则 $(\bm a\cdot\bm b)^2=0$，而 $|\bm a|^2|\bm b|^2=1$。
+\item 错。取上一问的向量，$(\bm a+\bm b)\times(\bm a+\bm b)=0$，题设等式右端为 $2\bm e_3$。展开时两个交叉项相消。
+\item 式子无定义。$(\bm a\times\bm b)\cdot\bm c$ 是标量，$\,\bm a\times(\bm b\cdot\bm c)$ 的第二个因子是标量，叉积要求两个向量。
+\end{enumerate}
+
+\exercise{15}
+证明叉积模平方公式与三重叉积的循环和恒等式。
+\solution
+\begin{enumerate}
+\item 有零向量时两边均为零。否则设夹角 $\theta$，用 $\sin^2\theta=1-\cos^2\theta$ 得
+$(\bm a\times\bm b)^2=|\bm a|^2|\bm b|^2-(\bm a\cdot\bm b)^2$。
+\item 按向量三重积公式，$(\bm a\times\bm b)\times\bm c=(\bm a\cdot\bm c)\bm b-(\bm b\cdot\bm c)\bm a$。循环代入后，每个向量前的系数分别为同一内积的一正一负，故和为零。
+\end{enumerate}
+
+\exercise{16*、17*}
+第 45 页把证明指令标为 16*，其下的三条共轭复数公式标为 17*，合并作答。证明 $|z|^2=z\bar z,\ \overline{z_1+z_2}=\bar z_1+\bar z_2,\ \overline{z_1z_2}=\bar z_1\bar z_2$。
+\solution
+写 $z=x+iy$，则 $z\bar z=(x+iy)(x-iy)=x^2+y^2$。共轭保持实部、将虚部取反，所以和式的虚部由 $y_1+y_2$ 变为 $-y_1-y_2$。积的实部为 $x_1x_2-y_1y_2$，虚部为 $x_1y_2+x_2y_1$；两因子同时共轭保持该实部并翻转该虚部，得到乘积公式。
+
+\exercise{18*}
+设 $z=\cos\theta+i\sin\theta\ne1$，求 $(1+z)/(1-z)$。
+\solution
+用半角展开，$1+z=2e^{i\theta/2}\cos(\theta/2)$，$1-z=-2ie^{i\theta/2}\sin(\theta/2)$。由 $z\ne1$ 知 $\sin(\theta/2)\ne0$，两式相除为 $i\cot(\theta/2)$。
+
+\exercise{19*}
+求 $\sum_{k=0}^n\cos k\theta$ 及 $\sum_{k=1}^n\sin k\theta$。
+\solution
+当 $\theta\in2\pi\mathbb Z$ 时两和依次为 $n+1,0$。否则令 $z=e^{i\theta}$，将两和视为同一等比和的实部、虚部。
+\[
+\sum_{k=0}^{n}z^k=\frac{1-z^{n+1}}{1-z}
+=e^{in\theta/2}\frac{\sin((n+1)\theta/2)}{\sin(\theta/2)}.
+\]
+所以分别用 $\cos(n\theta/2)$、$\sin(n\theta/2)$ 乘上末式的实比值。
+
+\exercise{20*}
+证明 $|1+z_1\bar z_2|^2+|z_1-z_2|^2=(1+|z_2|^2)(1+|z_1|^2)$。
+\solution
+第一项按 $w\bar w$ 展开为 $1+z_1\bar z_2+\bar z_1z_2+|z_1|^2|z_2|^2$，第二项为 $|z_1|^2+|z_2|^2-z_1\bar z_2-\bar z_1z_2$。相加消去交叉项，余项恰为右侧展开式。
