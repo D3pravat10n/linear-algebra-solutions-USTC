@@ -3,249 +3,1403 @@
 下文的默认内积为实空间中的标准内积，复矩阵的共轭转置记作 $A^H$。
 
 \exercise{1}
-对 $\alpha_1=(1,2,-1,1),\alpha_2=(2,3,1,-1),\alpha_3=(-1,-1,-2,2)$，求模、夹角和共同垂直的向量。
+已知 \(\alpha_1=(1,2,-1,1)\)，\(\alpha_2=(2,3,1,-1)\)，\(\alpha_3=(-1,-1,-2,2)\)。
+
+（1）求 \(\alpha_1,\alpha_2,\alpha_3\) 的长度及彼此间的夹角。
+
+（2）求与 \(\alpha_1,\alpha_2,\alpha_3\) 都正交的向量。
 \solution
-（1）平方和得模长 $\sqrt7,\sqrt{15},\sqrt{10}$。按 $(1,2),(1,3),(2,3)$ 排列，内积为 $6,1,-9$，故夹角是 $\arccos(6/\sqrt{105}),\arccos(1/\sqrt{70}),\arccos(-9/\sqrt{150})$。
-（2）$\alpha_3=\alpha_1-\alpha_2$，故只需解前两个正交方程。令 $x_3=s,x_4=t$，消元给 $x_1=-5s+5t,\ x_2=3s-3t$。共同垂直的向量为 $s(-5,3,1,0)+t(5,-3,0,1)$。
+（1）将各分量的平方相加再开方，得
+\[
+\begin{aligned}
+|\alpha_1|&=\sqrt{1+4+1+1}=\sqrt7,\\
+|\alpha_2|&=\sqrt{4+9+1+1}=\sqrt{15},\\
+|\alpha_3|&=\sqrt{1+1+4+4}=\sqrt{10}.
+\end{aligned}
+\]
+两两计算内积，得
+\[
+\begin{aligned}
+(\alpha_1,\alpha_2)&=2+6-1-1=6,\\
+(\alpha_1,\alpha_3)&=-1-2+2+2=1,\\
+(\alpha_2,\alpha_3)&=-2-3-2-2=-9.
+\end{aligned}
+\]
+设 \(\theta_{ij}\in[0,\pi]\) 为 \(\alpha_i\) 与 \(\alpha_j\) 的夹角。由
+\(\cos\theta_{ij}=(\alpha_i,\alpha_j)/(|\alpha_i||\alpha_j|)\)，得
+\[
+\theta_{12}=\arccos\frac6{\sqrt{105}},\qquad
+\theta_{13}=\arccos\frac1{\sqrt{70}},\qquad
+\theta_{23}=\arccos\left(-\frac9{\sqrt{150}}\right).
+\]
+
+（2）由 \(\alpha_3=\alpha_1-\alpha_2\) 可知，凡与 \(\alpha_1,\alpha_2\) 都正交的向量也与 \(\alpha_3\) 正交。因此，所求向量 \(\bm x=(x_1,x_2,x_3,x_4)\) 满足的充要条件为
+\[
+\begin{cases}
+x_1+2x_2-x_3+x_4=0,\\
+2x_1+3x_2+x_3-x_4=0.
+\end{cases}
+\]
+第二式减去第一式的两倍，得 \(x_2=3(x_3-x_4)\)。代入第一式，得 \(x_1=-5(x_3-x_4)\)。令 \(s=x_3-x_4,\ t=x_4\)，则 \(x_3=s+t\)，故全部所求向量为
+\[
+\bm x=s(-5,3,1,0)+t(0,0,1,1),\qquad s,t\in\mathbb R.
+\]
 
 \exercise{2}
-证明 $|x-y|\ge |x|-|y|$ 和 $|x-y|+|y-z|\ge |x-z|$。
+设 \(\bm{x},\bm{y},\bm{z}\) 是欧氏空间 \(\mathbb{R}^n\) 中的向量，证明下列不等式。
+
+（1）\(|\bm{x}-\bm{y}|\geq |\bm{x}|-|\bm{y}|\)。
+
+（2）\(|\bm{x}-\bm{y}|+|\bm{y}-\bm{z}|\geq |\bm{x}-\bm{z}|\)。
 \solution
-第一式对 $x=(x-y)+y$ 用三角不等式后移项；第二式对 $x-z=(x-y)+(y-z)$ 用同一不等式。
+（1）把 \(\bm{x}\) 写成 \(\bm{x}-\bm{y}\) 与 \(\bm{y}\) 的和，由三角不等式得
+\[
+|\bm{x}|=|(\bm{x}-\bm{y})+\bm{y}|
+\leq |\bm{x}-\bm{y}|+|\bm{y}|.
+\]
+两边同时减去 \(|\bm{y}|\)，即得
+\[
+|\bm{x}-\bm{y}|\geq |\bm{x}|-|\bm{y}|.
+\]
+
+（2）在 \(\bm{x}-\bm{z}\) 中减去再加上 \(\bm{y}\)，由三角不等式得
+\[
+\begin{aligned}
+|\bm{x}-\bm{z}|
+&=|(\bm{x}-\bm{y})+(\bm{y}-\bm{z})|\\
+&\leq |\bm{x}-\bm{y}|+|\bm{y}-\bm{z}|.
+\end{aligned}
+\]
+故 \(|\bm{x}-\bm{y}|+|\bm{y}-\bm{z}|\geq |\bm{x}-\bm{z}|\)。
 
 \exercise{3}
-证明内积空间中的余弦定理、平行四边形定理及菱形对角线正交结论。
+设 \(\bm{x},\bm{y}\) 是欧氏空间 \(\mathbb{R}^n\) 的两个向量，它们之间的夹角为 \(\theta\)。证明下列结论。
+
+（1）（余弦定理）\(|\bm{x}-\bm{y}|^2=|\bm{x}|^2+|\bm{y}|^2-2|\bm{x}||\bm{y}|\cos\theta\)。
+
+（2）（平行四边形定理）\(|\bm{x}+\bm{y}|^2+|\bm{x}-\bm{y}|^2=2(|\bm{x}|^2+|\bm{y}|^2)\)。
+
+（3）（菱形对角线定理）若 \(|\bm{x}|=|\bm{y}|\)，则 \((\bm{x}+\bm{y})\perp(\bm{x}-\bm{y})\)。
 \solution
-（1）对非零 $x,y$，展开 $(x-y,x-y)$，再代入 $(x,y)=|x||y|\cos\theta$，得 $|x-y|^2=|x|^2+|y|^2-2|x||y|\cos\theta$。有零向量时交叉项本身为零。
-（2）将两个模平方展开相加，交叉项相消，得 $|x+y|^2+|x-y|^2=2(|x|^2+|y|^2)$。
-（3）$(x+y,x-y)=|x|^2-|y|^2$，模相等时为零。
+（1）由长度的定义及内积的对称性，得
+\[
+\begin{aligned}
+|\bm{x}-\bm{y}|^2
+&=(\bm{x}-\bm{y},\bm{x}-\bm{y})\\
+&=(\bm{x},\bm{x})-(\bm{x},\bm{y})-(\bm{y},\bm{x})+(\bm{y},\bm{y})\\
+&=|\bm{x}|^2+|\bm{y}|^2-2(\bm{x},\bm{y}).
+\end{aligned}
+\]
+由夹角的定义，\((\bm{x},\bm{y})=|\bm{x}||\bm{y}|\cos\theta\)。代入得
+\[
+|\bm{x}-\bm{y}|^2=|\bm{x}|^2+|\bm{y}|^2-2|\bm{x}||\bm{y}|\cos\theta.
+\]
+
+（2）同样展开和向量的长度平方，得
+\[
+|\bm{x}+\bm{y}|^2=(\bm{x}+\bm{y},\bm{x}+\bm{y})
+=|\bm{x}|^2+|\bm{y}|^2+2(\bm{x},\bm{y}).
+\]
+将此式与第（1）问中差向量的长度平方展开式相加，含内积的两项相消，得
+\[
+|\bm{x}+\bm{y}|^2+|\bm{x}-\bm{y}|^2=2(|\bm{x}|^2+|\bm{y}|^2).
+\]
+
+（3）由内积的对称性及条件 \(|\bm{x}|=|\bm{y}|\)，得
+\[
+\begin{aligned}
+(\bm{x}+\bm{y},\bm{x}-\bm{y})
+&=(\bm{x},\bm{x})-(\bm{x},\bm{y})+(\bm{y},\bm{x})-(\bm{y},\bm{y})\\
+&=|\bm{x}|^2-|\bm{y}|^2=0.
+\end{aligned}
+\]
+故 \((\bm{x}+\bm{y})\perp(\bm{x}-\bm{y})\)。
 
 \exercise{4}
-设 $a_1,\ldots,a_n$ 是 $\R^n$ 的基，证明 $a=0$ 当且仅当 $a$ 与每个 $a_i$ 正交。
+设 \(\bm a_1,\bm a_2,\ldots,\bm a_n\) 为 \(\mathbb R^n\) 的一组基，\(\bm a\in\mathbb R^n\)。证明 \(\bm a=\bm 0\) 当且仅当 \((\bm a,\bm a_i)=0\)，\(i=1,2,\ldots,n\)。
 \solution
-零向量与所有向量正交。反过来，写 $a=\sum_i c_i a_i$，则 $(a,a)=\sum_i c_i(a,a_i)=0$，内积正定性给 $a=0$。
+必要性。若 \(\bm a=\bm 0\)，则对每个 \(i=1,2,\ldots,n\)，都有
+\[
+(\bm a,\bm a_i)=(\bm 0,\bm a_i)=0.
+\]
+
+充分性。设对每个 \(i=1,2,\ldots,n\) 都有 \((\bm a,\bm a_i)=0\)。由于 \(\bm a_1,\bm a_2,\ldots,\bm a_n\) 是 \(\mathbb R^n\) 的一组基，存在实数 \(x_1,x_2,\ldots,x_n\)，使得
+\[
+\bm a=\sum_{i=1}^n x_i\bm a_i.
+\]
+将这一表示代入内积的第二个位置，利用线性性得
+\[
+(\bm a,\bm a)
+=\left(\bm a,\sum_{i=1}^n x_i\bm a_i\right)
+=\sum_{i=1}^n x_i(\bm a,\bm a_i)=0.
+\]
+由内积的正定性，必有 \(\bm a=\bm 0\)。故所述充要条件成立。
 
 \exercise{5}
-用 Schmidt 方法把给定两组向量正交归一化。
+用 Schmidt 正交化方法分别由下列两组向量构造标准正交向量组。
+
+（1）\((0,0,1),(0,1,1),(1,1,1)\)。
+
+（2）\((1,1,1,2),(1,1,-5,3),(3,2,8,-7)\)。
 \solution
-（1）以 $(0,0,1)$ 为第一向量，依次从 $(0,1,1)$ 减第一向量、从 $(1,1,1)$ 减前两个所得正交向量，结果是 $e_3,e_2,e_1$，已是单位向量。
-（2）对 $a_1=(1,1,1,2),a_2=(1,1,-5,3),a_3=(3,2,8,-7)$，取 $v_1=a_1$。$a_2$ 在 $v_1$ 上的投影系数为 $3/7$，清除分母后取 $v_2=(4,4,-38,15)$。$a_3\cdot v_1=-1,\ a_3\cdot v_2=-389$，故取
-$v_3=a_3+v_1/7+389v_2/1701$，它是 $(986,743,-133,-798)$ 的正倍数。三个正交向量均非零，故任选所列的非零代表，并分别除以自己的模。
+将每组给定向量依次记为 \(\bm a_1,\bm a_2,\bm a_3\)。取 \(\bm b_1=\bm a_1\)，从每个后续向量中减去它在已有正交向量上的投影之和，即令
+\[
+\bm r_k=\bm a_k-\sum_{j=1}^{k-1}
+\frac{(\bm a_k,\bm b_j)}{(\bm b_j,\bm b_j)}\bm b_j
+\qquad(k=2,3).
+\]
+取 \(\bm b_k\) 为 \(\bm r_k\) 的正倍数，最后将各 \(\bm b_k\) 单位化。
+
+（1）取 \(\bm b_1=(0,0,1)\)，依次有
+\[
+\begin{aligned}
+\bm b_2&=(0,1,1)-(0,0,1)=(0,1,0),\\
+\bm b_3&=(1,1,1)-(0,0,1)-(0,1,0)=(1,0,0).
+\end{aligned}
+\]
+三个向量的长度均为 \(1\)，故所求标准正交向量组为
+\[
+(0,0,1),\quad (0,1,0),\quad (1,0,0).
+\]
+
+（2）取 \(\bm b_1=(1,1,1,2)\)。由
+\((\bm b_1,\bm b_1)=7\)，\((\bm a_2,\bm b_1)=1+1-5+6=3\)，得
+\[
+\bm r_2=\bm a_2-\frac37\bm b_1
+=\frac17(4,4,-38,15).
+\]
+取 \(\bm b_2=7\bm r_2=(4,4,-38,15)\)。计算第三个向量的投影所需的内积，得
+\[
+\begin{aligned}
+(\bm b_2,\bm b_2)&=4^2+4^2+38^2+15^2=1701,\\
+(\bm a_3,\bm b_1)&=3+2+8-14=-1,\\
+(\bm a_3,\bm b_2)&=12+8-304-105=-389.
+\end{aligned}
+\]
+因此
+\[
+\begin{aligned}
+\bm r_3
+&=\bm a_3+\frac17\bm b_1+\frac{389}{1701}\bm b_2\\
+&=\frac1{1701}(6902,5201,-931,-5586)\\
+&=\frac1{243}(986,743,-133,-798).
+\end{aligned}
+\]
+取 \(\bm b_3=243\bm r_3\)，则
+\[
+|\bm b_3|^2=986^2+743^2+133^2+798^2=2178738.
+\]
+将 \(\bm b_1,\bm b_2,\bm b_3\) 分别除以各自的长度，得到所求标准正交向量组
+\[
+\begin{aligned}
+\bm e_1&=\frac1{\sqrt7}(1,1,1,2),\\
+\bm e_2&=\frac1{\sqrt{1701}}(4,4,-38,15),\\
+\bm e_3&=\frac1{\sqrt{2178738}}(986,743,-133,-798).
+\end{aligned}
+\]
 
 \exercise{6}
-基 $a_i$ 的度量矩阵为 $\m{1&0&-1\\0&2&0\\-1&0&2}$，求标准正交基。
+设在 \(\mathbb{R}^3\) 中，基 \(\bm a_1,\bm a_2,\bm a_3\) 的度量矩阵是
+\[
+\begin{pmatrix}
+1&0&-1\\
+0&2&0\\
+-1&0&2
+\end{pmatrix}.
+\]
+试求 \(\mathbb{R}^3\) 中由 \(\bm a_1,\bm a_2,\bm a_3\) 表示的一组标准正交基。
 \solution
-$a_1$ 已为单位向量，$a_2$ 与它正交，取 $a_2/\sqrt2$。$a_3$ 在 $a_1$ 上的投影是 $-a_1$，在 $a_2$ 上的投影为零，故剩 $a_3+a_1$，其平方模为 $2+1-2=1$。三者组成所求的基。
+由度量矩阵可知，\((\bm a_1,\bm a_2)=0\)，且 \(|\bm a_1|^2=1\)，\(|\bm a_2|^2=2\)。将这两个向量单位化，得
+\[
+\bm e_1=\bm a_1,\qquad \bm e_2=\frac{\bm a_2}{\sqrt{2}}.
+\]
+由于 \((\bm a_3,\bm e_1)=-1\)，\((\bm a_3,\bm e_2)=0\)，从 \(\bm a_3\) 中减去它在这两个方向上的正交投影，得
+\[
+\begin{aligned}
+\bm b_3
+&=\bm a_3-(\bm a_3,\bm e_1)\bm e_1-(\bm a_3,\bm e_2)\bm e_2\\
+&=\bm a_3+\bm a_1.
+\end{aligned}
+\]
+此时 \(\bm b_3\) 与 \(\bm e_1,\bm e_2\) 均正交，且
+\[
+|\bm b_3|^2=|\bm a_3|^2+2(\bm a_3,\bm a_1)+|\bm a_1|^2
+=2-2+1=1.
+\]
+因此取 \(\bm e_3=\bm b_3\)，便得到所求的一组标准正交基
+\[
+\bm a_1,\qquad \frac{\bm a_2}{\sqrt{2}},\qquad \bm a_1+\bm a_3.
+\]
 
 \exercise{7}
-证明由非零向量组成的正交组可扩充为正交基。
+证明：\(n\) 维向量空间中任一个正交向量组都能扩充成一组正交基。
 \solution
-正交组的零组合与任一组内向量作内积，得到该向量的系数乘其非零模平方，故组无关。若尚未张成，取张成空间外的向量，减去在每个已选正交向量上的投影。余向量与原组正交且非零。重复至得到 $n$ 个向量。
+设 \(V\) 是 \(n\) 维内积空间，\(\bm a_1,\ldots,\bm a_r\) 是给定的正交向量组。若
+\[
+c_1\bm a_1+\cdots+c_r\bm a_r=\bm 0,
+\]
+则对每个 \(j=1,\ldots,r\)，由两两正交得
+\[
+0=\left(\bm a_j,\sum_{i=1}^r c_i\bm a_i\right)
+=c_j(\bm a_j,\bm a_j).
+\]
+因 \(\bm a_j\ne\bm 0\)，故 \((\bm a_j,\bm a_j)>0\)，从而所有 \(c_j\) 均为零。这说明原向量组线性无关，故 \(r\le n\)。若 \(r=n\)，它已经是正交基。
+
+若 \(r<n\)，先把原向量组扩充成 \(V\) 的一组基
+\(\bm a_1,\ldots,\bm a_r,\bm a_{r+1},\ldots,\bm a_n\)。
+保留前 \(r\) 个向量，令 \(\bm b_i=\bm a_i\)（\(1\le i\le r\)），再对 \(k=r+1,\ldots,n\) 依次令
+\[
+\bm b_k=\bm a_k-\sum_{i=1}^{k-1}
+\frac{(\bm b_i,\bm a_k)}{(\bm b_i,\bm b_i)}\bm b_i.
+\]
+设前 \(k-1\) 个 \(\bm b_i\) 已两两正交且非零，并与前 \(k-1\) 个 \(\bm a_i\) 张成同一子空间。对任意 \(j<k\)，有
+\[
+(\bm b_j,\bm b_k)
+=(\bm b_j,\bm a_k)
+-\frac{(\bm b_j,\bm a_k)}{(\bm b_j,\bm b_j)}
+(\bm b_j,\bm b_j)=0.
+\]
+若 \(\bm b_k=\bm 0\)，则 \(\bm a_k\) 可由前 \(k-1\) 个 \(\bm b_i\) 线性表示，因而也可由前 \(k-1\) 个 \(\bm a_i\) 线性表示，这与基的线性无关性矛盾。又因 \(\bm a_k-\bm b_k\) 属于上述子空间，分别添入 \(\bm a_k\) 和 \(\bm b_k\) 后，两组向量仍张成同一子空间。
+
+由归纳法，所得 \(n\) 个向量均非零、两两正交且张成 \(V\)。所以
+\(\bm a_1,\ldots,\bm a_r,\bm b_{r+1},\ldots,\bm b_n\)
+就是保留原向量组的一组正交基。
 
 \exercise{8}
-验证两组给定向量正交并补为标准正交基。
+验证下列各组向量是正交的，并添加向量改造为标准正交基。
+
+（1）\((2,1,2),(1,2,-2)\)。
+
+（2）\((1,1,1,2),(1,2,3,-3)\)。
 \solution
-（1）$u=(2,1,2),v=(1,2,-2)$，$u\cdot v=2+2-4=0$，两模均为 $3$。叉积为 $(-6,6,3)$，可取 $w=(-2,2,1)$；三向量各除以 $3$。
-（2）$u=(1,1,1,2),v=(1,2,3,-3)$，内积 $1+2+3-6=0$。联立与它们正交的方程，取两解 $w=(1,-2,1,0)$ 与 $z=(-7,5,0,1)$。$z\cdot w=-17,\ |w|^2=6$，所以 $6z+17w=(-25,-4,17,6)$ 与 $w$ 正交。将 $u,v,w,6z+17w$ 分别除以 $\sqrt7,\sqrt{23},\sqrt6,\sqrt{966}$。
+（1）记给定的两个向量依次为 \(\bm a_1,\bm a_2\)。由
+\[
+(\bm a_1,\bm a_2)=2+2-4=0
+\]
+知它们正交。设待添加的向量为 \((x,y,z)\)，则它与原两向量正交的条件为
+\[
+\begin{cases}
+2x+y+2z=0,\\
+x+2y-2z=0.
+\end{cases}
+\]
+两式相加得 \(y=-x\)，代回第一式得 \(x=-2z\)。取 \(z=-1\)，得 \(\bm a_3=(2,-2,-1)\)。三个向量的长度均为 \(3\)，故所求的一组标准正交基为
+\[
+\frac{1}{3}(2,1,2),\quad
+\frac{1}{3}(1,2,-2),\quad
+\frac{1}{3}(2,-2,-1).
+\]
+
+（2）记给定的两个向量依次为 \(\bm b_1,\bm b_2\)。由
+\[
+(\bm b_1,\bm b_2)=1+2+3-6=0
+\]
+知它们正交。设 \((x,y,z,t)\) 与这两个向量都正交，则
+\[
+\begin{cases}
+x+y+z+2t=0,\\
+x+2y+3z-3t=0.
+\end{cases}
+\]
+第二式减第一式得 \(y=5t-2z\)，代回第一式得 \(x=z-7t\)。取 \(z=1,t=0\)，得 \(\bm b_3=(1,-2,1,0)\)。要使第四个向量还与 \(\bm b_3\) 正交，须有
+\[
+x-2y+z=(z-7t)-2(5t-2z)+z=6z-17t=0.
+\]
+取 \(t=6,z=17\)，得 \(\bm b_4=(-25,-4,17,6)\)。四个向量的长度平方依次为 \(7,23,6,625+16+289+36=966\)。分别单位化，得所求的一组标准正交基
+\[
+\begin{aligned}
+&\frac{1}{\sqrt 7}(1,1,1,2),\quad
+\frac{1}{\sqrt{23}}(1,2,3,-3),\\
+&\frac{1}{\sqrt 6}(1,-2,1,0),\quad
+\frac{1}{\sqrt{966}}(-25,-4,17,6).
+\end{aligned}
+\]
 
 \exercise{9}
-若 $b$ 垂直于每个 $a_i$，证明它垂直于其任意线性组合。
+设向量 $\bm b$ 与 $\bm a_1,\bm a_2,\ldots,\bm a_n$ 都正交。证明 $\bm b$ 与 $\bm a_1,\bm a_2,\ldots,\bm a_n$ 的任意线性组合也正交。
 \solution
-$(b,\sum_i c_i a_i)=\sum_i c_i(b,a_i)=0$。
+由题设，$(\bm b,\bm a_i)=0$ 对每个 $i=1,2,\ldots,n$ 都成立。任取标量 $k_1,k_2,\ldots,k_n$，令 $\bm x=\sum_{i=1}^n k_i\bm a_i$。利用内积对第二个变量的线性性，得
+\[
+(\bm b,\bm x)
+=\left(\bm b,\sum_{i=1}^n k_i\bm a_i\right)
+=\sum_{i=1}^n k_i(\bm b,\bm a_i)
+=\sum_{i=1}^n k_i\cdot 0=0.
+\]
+因此 $\bm b\perp\bm x$。由于各系数可以任意选取，$\bm b$ 与 $\bm a_1,\bm a_2,\ldots,\bm a_n$ 的任意线性组合都正交。
 
 \exercise{10}
-在标准正交基下，证明坐标列 $(2,2,-1)/3,(2,-1,2)/3,(1,-2,-2)/3$ 又组成标准正交基。
+设 $\bm e_1,\bm e_2,\bm e_3$ 是 $\mathbb R^3$ 的一组标准正交基。令
+\[
+\begin{aligned}
+\bm a_1&=\tfrac13(2\bm e_1+2\bm e_2-\bm e_3),\\
+\bm a_2&=\tfrac13(2\bm e_1-\bm e_2+2\bm e_3),\\
+\bm a_3&=\tfrac13(\bm e_1-2\bm e_2-2\bm e_3).
+\end{aligned}
+\]
+证明 $\bm a_1,\bm a_2,\bm a_3$ 也是 $\mathbb R^3$ 的一组标准正交基。
 \solution
-未除以 $3$ 时，三个模平方均为 $9$。两两内积为 $4-2-2,\ 2-4+2,\ 2+2-4$，均为零。除以 $3$ 后单位化，三个非零正交向量构成基。
+由于 $\bm e_1,\bm e_2,\bm e_3$ 两两正交且长度均为 $1$，按内积的双线性展开得
+\[
+\left(\sum_{i=1}^3 x_i\bm e_i,\sum_{j=1}^3 y_j\bm e_j\right)
+=\sum_{i=1}^3\sum_{j=1}^3 x_i y_j(\bm e_i,\bm e_j)
+=\sum_{i=1}^3 x_i y_i.
+\]
+由此计算三个向量的长度平方，得
+\[
+\begin{aligned}
+|\bm a_1|^2&=\tfrac19(4+4+1)=1,\\
+|\bm a_2|^2&=\tfrac19(4+1+4)=1,\\
+|\bm a_3|^2&=\tfrac19(1+4+4)=1.
+\end{aligned}
+\]
+再计算不同向量的内积，得
+\[
+\begin{aligned}
+(\bm a_1,\bm a_2)&=\tfrac19(4-2-2)=0,\\
+(\bm a_1,\bm a_3)&=\tfrac19(2-4+2)=0,\\
+(\bm a_2,\bm a_3)&=\tfrac19(2+2-4)=0.
+\end{aligned}
+\]
+所以这三个向量是两两正交的单位向量，从而线性无关。又 $\dim\mathbb R^3=3$，故 $\bm a_1,\bm a_2,\bm a_3$ 构成 $\mathbb R^3$ 的一组标准正交基。
 
 \exercise{11}
-证明 $x_i$ 两两正交等价于 $\sum_s(x_i,e_s)(x_j,e_s)=0$（$i\ne j$）。
+设 \(\bm e_1,\bm e_2,\ldots,\bm e_n\) 是 \(\mathbb R^n\) 的标准正交基，\(\bm x_1,\bm x_2,\ldots,\bm x_k\) 是 \(\mathbb R^n\) 中任意 \(k\) 个向量。试证 \(\bm x_1,\bm x_2,\ldots,\bm x_k\) 两两正交的充分必要条件是
+\[
+\sum_{s=1}^n(\bm x_i,\bm e_s)(\bm x_j,\bm e_s)=0,
+\qquad i,j=1,2,\ldots,k,\quad i\ne j.
+\]
 \solution
-在标准正交基 $e_s$ 下，坐标为 $(x_i,e_s)$。展开两个向量内积，只保留同一坐标下标的项，所得和就是 $(x_i,x_j)$，故两条件等价。
+对任意 \(1\le i\le k\)，将 \(\bm x_i\) 按所给的基展开，得
+\[
+\bm x_i=\sum_{s=1}^n c_{is}\bm e_s.
+\]
+对任意 \(1\le t\le n\)，两边与 \(\bm e_t\) 作内积。由于 \(s\ne t\) 时 \((\bm e_s,\bm e_t)=0\)，且 \((\bm e_t,\bm e_t)=1\)，故
+\[
+(\bm x_i,\bm e_t)=\sum_{s=1}^n c_{is}(\bm e_s,\bm e_t)=c_{it}.
+\]
+将这些系数代回展开式，再与 \(\bm x_j\) 作内积，得
+\[
+\begin{aligned}
+(\bm x_i,\bm x_j)
+&=\left(\sum_{s=1}^n(\bm x_i,\bm e_s)\bm e_s,\bm x_j\right)\\
+&=\sum_{s=1}^n(\bm x_i,\bm e_s)(\bm e_s,\bm x_j)\\
+&=\sum_{s=1}^n(\bm x_i,\bm e_s)(\bm x_j,\bm e_s).
+\end{aligned}
+\]
+若所给向量两两正交，则对每一对 \(i\ne j\)，上式左端为零，故右端的和为零。反之，若对每一对 \(i\ne j\) 右端的和均为零，则 \((\bm x_i,\bm x_j)=0\)，故所给向量两两正交。
 
 \exercise{12}
-证明标准正交坐标下的内积及模平方的两个展开式。
+设 $\bm a_1,\bm a_2,\ldots,\bm a_n$ 是 $\mathbb R^n$ 的标准正交基。证明下列两式。
+
+（1）对任意 $\bm a,\bm b\in\mathbb R^n$，
+\[
+(\bm a,\bm b)=\sum_{i=1}^n(\bm a,\bm a_i)(\bm b,\bm a_i).
+\]
+
+（2）对任意 $\bm a\in\mathbb R^n$，
+\[
+|\bm a|^2=\sum_{i=1}^n(\bm a,\bm a_i)^2.
+\]
 \solution
-代入 $a=\sum_i(a,a_i)a_i,b=\sum_j(b,a_j)a_j$，用 $(a_i,a_j)=\delta_{ij}$，得 $(a,b)=\sum_i(a,a_i)(b,a_i)$。取 $b=a$ 就得 $|a|^2=\sum_i(a,a_i)^2$。
+（1）将 $\bm a$ 按给定的基展开，写成
+\[
+\bm a=\sum_{i=1}^n x_i\bm a_i.
+\]
+对每个 $j=1,\ldots,n$，将等式两边与 $\bm a_j$ 作内积。由于 $i\ne j$ 时 $(\bm a_i,\bm a_j)=0$，且 $(\bm a_j,\bm a_j)=1$，故
+\[
+(\bm a,\bm a_j)=\sum_{i=1}^n x_i(\bm a_i,\bm a_j)=x_j.
+\]
+将所得系数代回展开式，再与 $\bm b$ 作内积，利用内积的对称性得
+\[
+\begin{aligned}
+(\bm a,\bm b)
+&=\sum_{i=1}^n(\bm a,\bm a_i)(\bm a_i,\bm b)\\
+&=\sum_{i=1}^n(\bm a,\bm a_i)(\bm b,\bm a_i).
+\end{aligned}
+\]
+
+（2）在（1）中取 $\bm b=\bm a$，由向量长度的定义得
+\[
+|\bm a|^2=(\bm a,\bm a)=\sum_{i=1}^n(\bm a,\bm a_i)^2.
+\]
 
 \exercise{13}
-证明二阶正交阵必为教材给出的旋转和反射两种形式之一。
+证明二阶正交矩阵必取下列两种形式之一，其中 \(-\pi\leqslant\theta<\pi\)。
+\[
+\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix},
+\qquad
+\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}.
+\]
 \solution
-第一行为单位向量，写成 $(\cos\theta,\sin\theta)$，取 $-\pi\le\theta<\pi$。与之垂直的单位行只能是 $(-\sin\theta,\cos\theta)$ 或其相反数，因此得到两种形式
-$\m{\cos\theta&\sin\theta\\-\sin\theta&\cos\theta}$、$\m{\cos\theta&\sin\theta\\\sin\theta&-\cos\theta}$。
+设 \(Q=\begin{pmatrix}a&b\\c&d\end{pmatrix}\) 为二阶正交矩阵。由 \(QQ^T=I_2\) 得
+\[
+a^2+b^2=1,\qquad ac+bd=0,\qquad c^2+d^2=1.
+\]
+由第一式，点 \((a,b)\) 在单位圆上，故可取 \(-\pi\leqslant\theta<\pi\)，使得
+\[
+(a,b)=(\cos\theta,\sin\theta).
+\]
+向量 \((-b,a)\) 与 \((a,b)\) 正交，且长度为 \(1\)，故它张成 \((a,b)\) 的正交补。由第二式，存在实数 \(t\) 使 \((c,d)=t(-b,a)\)。再由第三式得
+\[
+1=c^2+d^2=t^2(b^2+a^2)=t^2.
+\]
+因此 \(t=1\) 或 \(t=-1\)，相应地
+\[
+Q=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}
+\quad\text{或}\quad
+Q=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}.
+\]
 
 \exercise{14}
-写出元素只有 $0,1$ 的所有三阶正交阵。
+写出所有元素均为 \(0\) 或 \(1\) 的三阶正交矩阵。
 \solution
-每列模为 $1$，故各列恰有一个 $1$。列正交意味着三个 $1$ 的行位置互异，因此恰为
+设 \(A=(a_{ij})\) 为满足题意的三阶正交矩阵。由于 \(a_{ij}\) 只能取 \(0\) 或 \(1\)，故 \(a_{ij}^2=a_{ij}\)。由第 \(i\) 行的长度为 \(1\)，得
 \[
-(e_1,e_2,e_3),\ (e_1,e_3,e_2),\ (e_2,e_1,e_3),\
-(e_2,e_3,e_1),\ (e_3,e_1,e_2),\ (e_3,e_2,e_1).
+ a_{i1}+a_{i2}+a_{i3}
+ =a_{i1}^2+a_{i2}^2+a_{i3}^2=1.
 \]
-这些矩阵的列都是标准基的排列，均正交。
+因此每行恰有一个 \(1\)。若两行的 \(1\) 位于同一列，则这两行的内积为 \(1\)，与两行正交矛盾。所以三行的 \(1\) 分别位于不同的列。
+
+反过来，这样排列得到的三个行向量都是单位向量，且两两正交，故所得矩阵均为正交矩阵。第一行的 \(1\) 有三个位置可选，第二行有两个，第三行的位置随之确定。因此共有 \(3\times 2=6\) 个，分别为
+\[
+\begin{gathered}
+\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},\quad
+\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix},\quad
+\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},\\[6pt]
+\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix},\quad
+\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix},\quad
+\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}.
+\end{gathered}
+\]
 
 \exercise{15}
-若正交阵每个元素为 $\pm1/4$，求阶数。
+如果一个正交阵中每个元素都是 \(\frac14\) 或 \(-\frac14\)，这个正交阵是几阶的？
 \solution
-任一列的模平方为 $n(1/4)^2$，须等于 $1$，故 $n=16$。
+设该正交阵为 \(A=(a_{ij})_{n\times n}\)。由 \(A^{\mathrm T}A=I_n\)，比较两边第 \(1\) 行第 \(1\) 列的元素，得
+\[
+\sum_{i=1}^{n}a_{i1}^{2}=1.
+\]
+由于第一列的每个元素都是 \(\frac14\) 或 \(-\frac14\)，平方后都等于 \(\frac1{16}\)，故
+\[
+1=\sum_{i=1}^{n}\frac1{16}=\frac{n}{16}.
+\]
+解得 \(n=16\)，所以这个正交阵是 \(16\) 阶的。
 
 \exercise{16}
-证明 $Q=I-2aa^T$ 在 $a$ 为单位向量时正交，并计算 $a=(1,1,1)^T/\sqrt3$ 的情形。
+设 \(\bm a\) 是 \(\mathbb R^n\) 中的单位向量，证明 \(Q=I_n-2\bm a\bm a^T\) 是正交阵。当 \(\bm a=\frac{1}{\sqrt{3}}(1,1,1)^T\) 时，具体求出 \(Q\)。
 \solution
-$(aa^T)^2=aa^T$，所以 $QQ^T=Q^2=I-4aa^T+4aa^T=I$。代入得 $Q=\frac13\m{1&-2&-2\\-2&1&-2\\-2&-2&1}$。
+由于 \(\bm a\) 是单位向量，故 \(\bm a^T\bm a=1\)。由矩阵乘法的结合律得
+\[
+(\bm a\bm a^T)^2
+=\bm a(\bm a^T\bm a)\bm a^T
+=\bm a\bm a^T.
+\]
+又因 \((\bm a\bm a^T)^T=\bm a\bm a^T\)，所以 \(Q^T=Q\)。于是
+\[
+\begin{aligned}
+Q^TQ&=(I_n-2\bm a\bm a^T)^2\\
+&=I_n-4\bm a\bm a^T+4(\bm a\bm a^T)^2\\
+&=I_n.
+\end{aligned}
+\]
+故 \(Q\) 是正交阵。
+
+当 \(\bm a=\frac{1}{\sqrt{3}}(1,1,1)^T\) 时，\(\bm a\bm a^T\) 的每个元素都等于 \(\frac13\)，从而
+\[
+Q=I_3-\frac23
+\begin{pmatrix}
+1&1&1\\
+1&1&1\\
+1&1&1
+\end{pmatrix}
+=\frac13
+\begin{pmatrix}
+1&-2&-2\\
+-2&1&-2\\
+-2&-2&1
+\end{pmatrix}.
+\]
 
 \exercise{17}
-对角阵何时正交？
+在什么条件下，对角矩阵是正交矩阵？
 \solution
-若 $D=\diag(d_i)$，则 $D^TD=\diag(d_i^2)$。因此当且仅当每个 $d_i=\pm1$ 时正交。
+设 \(D=\operatorname{diag}(d_1,\ldots,d_n)\) 为实对角矩阵。由于 \(D^T=D\)，有
+\[
+D^TD=D^2=\operatorname{diag}(d_1^2,\ldots,d_n^2).
+\]
+比较上式右端与单位矩阵 \(I_n\) 的各个对角元可知，\(D^TD=I_n\) 当且仅当对每个 \(i=1,\ldots,n\) 都有 \(d_i^2=1\)。因此，\(D\) 是正交矩阵的充要条件是每个对角元都等于 \(1\) 或 \(-1\)，各对角元的符号可独立选取。
 
 \exercise{18}
-对正交阵 $A,B$，验证伴随矩阵、乘积、逆矩阵的正交性及 $\det A$ 的可能取值。
+设 \(A,B\) 都为 \(n\) 阶正交阵，证明下列命题。
+
+（1）\(A\) 的伴随矩阵 \(A^*\) 也是正交阵。
+
+（2）\(AB\) 也为正交阵。
+
+（3）\(A^{-1}\) 也为正交阵。
+
+（4）\(A\) 的行列式为 \(1\) 或 \(-1\)。
 \solution
-按教材第四章的伴随矩阵记号，$A^*=(\det A)A^{-1}$。先由 $A^TA=I$ 取行列式得 $(\det A)^2=1$，这证明（4）。再由 $A^{-1}=A^T$，得 $(A^{-1})^TA^{-1}=AA^T=I$，证明（3）。乘以 $\pm1$ 保持正交，故 $A^*$ 正交，得到（1）。最后 $(AB)^T(AB)=B^T(A^TA)B=I$，得到（2）。
+由题设，\(A^{\mathrm T}A=B^{\mathrm T}B=I_n\)。因 \(A\) 为方阵，故 \(A\) 可逆且 \(A^{-1}=A^{\mathrm T}\)，从而 \(AA^{\mathrm T}=I_n\)。
+
+（4）先对 \(A^{\mathrm T}A=I_n\) 两边取行列式，得
+\[
+1=\det(A^{\mathrm T}A)=\det(A^{\mathrm T})\det A=(\det A)^2.
+\]
+因此 \(\det A=1\) 或 \(-1\)。
+
+（1）在 \(AA^*=(\det A)I_n\) 两边左乘 \(A^{-1}\)，得
+\[
+A^*=(\det A)A^{-1}=(\det A)A^{\mathrm T}.
+\]
+利用（4）可得
+\[
+(A^*)^{\mathrm T}A^*=(\det A)^2AA^{\mathrm T}=I_n,
+\]
+故 \(A^*\) 为正交阵。
+
+（2）由乘积的转置公式，
+\[
+(AB)^{\mathrm T}AB=B^{\mathrm T}(A^{\mathrm T}A)B
+=B^{\mathrm T}B=I_n,
+\]
+故 \(AB\) 为正交阵。
+
+（3）由 \(A^{-1}=A^{\mathrm T}\) 得
+\[
+(A^{-1})^{\mathrm T}A^{-1}=(A^{\mathrm T})^{\mathrm T}A^{\mathrm T}
+=AA^{\mathrm T}=I_n,
+\]
+故 \(A^{-1}\) 为正交阵。
 
 \exercise{19}
-求 $A=\m{1&2&0\\0&1&2\\2&0&1}$ 的 QR 分解。
-\solution
-依次对列作 Schmidt 正交化，可选正交方向 $v_1=(1,0,2)$、$v_2=(8,5,-4)$、$v_3=(-2,4,1)$。第一列沿 $v_1$，第二列减去 $(2/5)v_1$ 后为 $v_2/5$，第三列与 $v_3$ 的内积为 $9$。归一化为 $q_i=v_i/|v_i|$，由 $R_{ij}=q_i^TA_j$ 得
+给定三阶矩阵
 \[
-Q=\bigl(v_1/\sqrt5,\ v_2/\sqrt{105},\ v_3/\sqrt{21}\bigr),\qquad
-R=\m{\sqrt5&2/\sqrt5&2/\sqrt5\\0&\sqrt{105}/5&6/\sqrt{105}\\0&0&9/\sqrt{21}}.
+A=\begin{pmatrix}1&2&0\\0&1&2\\2&0&1\end{pmatrix},
 \]
-列的内积验证 $Q^TQ=I$，$R=Q^TA$ 故 $QR=A$。
+求 \(A\) 的 \(QR\) 分解。
+\solution
+记 \(A\) 的三列为 \(\bm a_1,\bm a_2,\bm a_3\)。先将第一列单位化，得
+\[
+\bm q_1=\frac{\bm a_1}{\|\bm a_1\|}
+=\frac{1}{\sqrt5}(1,0,2)^{\mathrm T}.
+\]
+从第二列减去它在 \(\bm q_1\) 上的正交投影，得
+\[
+\begin{aligned}
+\bm u_2&=\bm a_2-\frac{2}{\sqrt5}\bm q_1
+=\frac15(8,5,-4)^{\mathrm T},\\
+\|\bm u_2\|&=\frac{\sqrt{105}}5,\qquad
+\bm q_2=\frac{\bm u_2}{\|\bm u_2\|}
+=\frac{1}{\sqrt{105}}(8,5,-4)^{\mathrm T}.
+\end{aligned}
+\]
+由 \(\bm q_1^{\mathrm T}\bm a_3=2/\sqrt5\) 和
+\(\bm q_2^{\mathrm T}\bm a_3=6/\sqrt{105}\)，得
+\[
+\begin{aligned}
+\bm u_3&=\bm a_3-\frac{2}{\sqrt5}\bm q_1
+-\frac{6}{\sqrt{105}}\bm q_2
+=\frac37(-2,4,1)^{\mathrm T},\\
+\|\bm u_3\|&=\frac9{\sqrt{21}},\qquad
+\bm q_3=\frac{\bm u_3}{\|\bm u_3\|}
+=\frac{1}{\sqrt{21}}(-2,4,1)^{\mathrm T}.
+\end{aligned}
+\]
+取 \(Q=(\bm q_1,\bm q_2,\bm q_3)\)，则 \(Q\) 为正交矩阵。将各列 \(\bm a_j\) 在这组标准正交基下的坐标依次排成 \(R\) 的各列，得到 \(A=QR\)，其中
+\[
+\begin{aligned}
+Q&=\begin{pmatrix}
+\frac1{\sqrt5}&\frac8{\sqrt{105}}&-\frac2{\sqrt{21}}\\
+0&\frac5{\sqrt{105}}&\frac4{\sqrt{21}}\\
+\frac2{\sqrt5}&-\frac4{\sqrt{105}}&\frac1{\sqrt{21}}
+\end{pmatrix},\\
+R&=\begin{pmatrix}
+\sqrt5&\frac2{\sqrt5}&\frac2{\sqrt5}\\
+0&\frac{\sqrt{105}}5&\frac6{\sqrt{105}}\\
+0&0&\frac9{\sqrt{21}}
+\end{pmatrix}.
+\end{aligned}
+\]
 
 \exercise{20}
-设 $W=\langle(1,1,0),(1,-2,1)\rangle$，求 $W,W^\perp$ 的标准正交基及 $(0,0,2)$ 的投影。
+设 \(W\) 是由 \((1,1,0)\)、\((1,-2,1)\) 生成的 \(\mathbb{R}^3\) 的子空间。
+
+（1）求 \(W\) 的一组标准正交基。
+
+（2）求 \(W^\perp\) 的标准正交基。
+
+（3）求向量 \((0,0,2)\) 在 \(W\) 上的正交投影。
 \solution
-（1）从第二向量减第一向量上的投影 $-\tfrac12(1,1,0)$，归一化得到 $u=(1,1,0)/\sqrt2,\ v=(3,-3,2)/\sqrt{22}$。
-（2）两向量叉积给法向方向 $(1,-1,-3)$，故单位基向量为 $w=(1,-1,-3)/\sqrt{11}$。
-（3）$b=(0,0,2)$ 在 $W$ 上的投影为 $b-(b,w)w=(6,-6,4)/11$。它与 $w$ 正交，且被减去的分量平行于 $w$。
+（1）记 \(\bm a=(1,1,0)\)，\(\bm b=(1,-2,1)\)。两向量不成比例，故构成 \(W\) 的一组基。先将 \(\bm a\) 单位化，得
+\[
+\bm e_1=\frac{\bm a}{\|\bm a\|}=\frac{1}{\sqrt{2}}(1,1,0).
+\]
+从 \(\bm b\) 中减去它在 \(\bm e_1\) 方向上的投影，得
+\[
+\bm u=\bm b-(\bm b,\bm e_1)\bm e_1
+=(1,-2,1)+\frac12(1,1,0)
+=\frac12(3,-3,2).
+\]
+将 \(\bm u\) 单位化，得到 \(W\) 的一组标准正交基
+\[
+\bm e_1=\frac{1}{\sqrt{2}}(1,1,0),\qquad
+\bm e_2=\frac{1}{\sqrt{22}}(3,-3,2).
+\]
+
+（2）向量 \((x,y,z)\) 属于 \(W^\perp\) 当且仅当它与 \(\bm a,\bm b\) 都正交，即
+\[
+\begin{cases}
+x+y=0,\\
+x-2y+z=0.
+\end{cases}
+\]
+由此得 \(y=-x,\ z=-3x\)，故 \(W^\perp\) 由 \((1,-1,-3)\) 生成。将其单位化，得 \(W^\perp\) 的一组标准正交基
+\[
+\bm e_3=\frac{1}{\sqrt{11}}(1,-1,-3).
+\]
+
+（3）令 \(\bm v=(0,0,2)\)。因 \((\bm v,\bm e_1)=0\)，\((\bm v,\bm e_2)=4/\sqrt{22}\)，故所求正交投影为
+\[
+\begin{aligned}
+\operatorname{proj}_{W}\bm v
+&=(\bm v,\bm e_1)\bm e_1+(\bm v,\bm e_2)\bm e_2\\
+&=\frac{4}{22}(3,-3,2)
+=\left(\frac6{11},-\frac6{11},\frac4{11}\right).
+\end{aligned}
+\]
 
 \exercise{21}
-对 $A=(1,1,0),B=(3,1,2),C=(0,1,3),D=(2,2,4)$，求 $A$ 到平面 $BCD$ 的距离。
+在三维空间直角坐标系中，已知点 \(A,B,C,D\) 的坐标分别是 \((1,1,0)\)，\((3,1,2)\)，\((0,1,3)\)，\((2,2,4)\)。求四面体的顶点 \(A\) 到底面 \(BCD\) 的高。
 \solution
-$\overrightarrow{BC}\times\overrightarrow{BD}=(-1,5,-3)=n$，其模为 $\sqrt{35}$。$\overrightarrow{BA}=(-2,0,-2)$，所以距离为法向分量的模 $|\overrightarrow{BA}\cdot n|/|n|=8/\sqrt{35}$。
+底面 \(BCD\) 内有两个不共线的向量
+\[
+\overrightarrow{BC}=(-3,0,1),\qquad
+\overrightarrow{BD}=(-1,1,2).
+\]
+设底面的法向量为 \(\bm n=(x,y,z)\)。由 \(\bm n\) 与这两个向量都正交，得
+\[
+\begin{cases}
+-3x+z=0,\\
+-x+y+2z=0.
+\end{cases}
+\]
+解得 \(z=3x,\ y=-5x\)。取 \(x=1\)，得 \(\bm n=(1,-5,3)\)，从而底面的一个单位法向量为
+\[
+\bm e=\frac{\bm n}{\|\bm n\|}=\frac{1}{\sqrt{35}}(1,-5,3).
+\]
+由于 \(B\) 在底面上，所求的高就是 \(\overrightarrow{BA}=(-2,0,-2)\) 在法线方向上的正交投影的长度，故
+\[
+h=\left|\overrightarrow{BA}\cdot\bm e\right|
+=\frac{|-2+0-6|}{\sqrt{35}}
+=\frac{8}{\sqrt{35}}.
+\]
 
 \exercise{22}
-求 $2x-y=1,\ x+2y=1,\ x+y=1$ 的最小二乘解。
-\solution
-最优残差垂直于系数矩阵 $M$ 的列空间，故正规方程为
+求线性方程组
 \[
-M^TM\m{x\\y}=M^T\m{1\\1\\1},\qquad
-\m{6&1\\1&6}\m{x\\y}=\m{4\\2}.
+\begin{cases}
+2x-y=1,\\
+x+2y=1,\\
+x+y=1
+\end{cases}
 \]
-行列式 $35\ne0$，得到唯一解 $(22/35,8/35)$。任意其他残差是该残差与列空间向量的正交和，故其模不会更小。
+的最小二乘解。
+\solution
+记
+\[
+A=\begin{pmatrix}2&-1\\1&2\\1&1\end{pmatrix},
+\qquad \bm{u}=\begin{pmatrix}x\\y\end{pmatrix},
+\qquad \bm{b}=\begin{pmatrix}1\\1\\1\end{pmatrix}.
+\]
+要使 $\|\bm{b}-A\bm{u}\|^2$ 最小，充要条件是 $A\bm{u}$ 为 $\bm{b}$ 在 $A$ 的列空间上的正交投影。此时残差 $\bm{b}-A\bm{u}$ 与 $A$ 的每个列向量都正交，故有正规方程
+\[
+A^{\mathrm T}A\bm{u}=A^{\mathrm T}\bm{b},
+\quad\text{即}\quad
+\begin{pmatrix}6&1\\1&6\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
+=\begin{pmatrix}4\\2\end{pmatrix}.
+\]
+将第二式的 $6$ 倍减去第一式，得 $35y=8$。代入第二式得 $x=2-6y=22/35$。由于 $\det(A^{\mathrm T}A)=35\ne 0$，原方程组的唯一最小二乘解为
+\[
+(x,y)=\left(\frac{22}{35},\frac{8}{35}\right).
+\]
 
 \exercise{23}
-证明绕过原点直线的三维旋转为正交变换。
+证明三维空间中绕过原点的某条直线的旋转变换是正交变换。
 \solution
-取轴向单位向量作第三基向量，再取垂直平面的标准正交基。矩阵为 $\diag(R_\theta,1)$，其中 $R_\theta=\m{\cos\theta&-\sin\theta\\\sin\theta&\cos\theta}$。$R_\theta^TR_\theta=I_2$，故全变换保持内积。
+设旋转轴为 \(L\)，旋转变换为 \(\mathcal{A}\)。在 \(L\) 上取单位向量 \(\bm e_3\)，在平面 \(L^\perp\) 内取一组标准正交基 \(\bm e_1,\bm e_2\)。于是 \(\bm e_1,\bm e_2,\bm e_3\) 构成三维空间的一组标准正交基。以从 \(\bm e_1\) 转向 \(\bm e_2\) 的直角方向为正向，记旋转角为 \(\theta\)。
+
+旋转时，向量沿轴的分量保持不变，垂直于轴的分量在 \(L^\perp\) 内旋转 \(\theta\) 角。因此，对任意 \(\bm x=x_1\bm e_1+x_2\bm e_2+x_3\bm e_3\)，由平面旋转公式得
+\[
+\begin{aligned}
+\mathcal{A}\bm x
+&=(x_1\cos\theta-x_2\sin\theta)\bm e_1\\
+&\quad +(x_1\sin\theta+x_2\cos\theta)\bm e_2+x_3\bm e_3.
+\end{aligned}
+\]
+可见 \(\mathcal{A}\) 是线性变换，在上述标准正交基下的矩阵为
+\[
+A=\begin{pmatrix}
+\cos\theta&-\sin\theta&0\\
+\sin\theta&\cos\theta&0\\
+0&0&1
+\end{pmatrix}.
+\]
+前两列的内积为 \(-\cos\theta\sin\theta+\sin\theta\cos\theta=0\)，且都与第三列正交。又由 \(\cos^2\theta+\sin^2\theta=1\) 知三列均为单位向量，故 \(A^TA=I_3\)。因此 \(\mathcal{A}\) 是正交变换。
 
 \exercise{24}
-对单位向量 $a$，证明 $Ab=b-2(a,b)a$ 为正交变换，并求使之对角化的标准正交基。
+设 \(\bm a\) 为 \(\mathbb R^n\) 中的单位向量，定义线性变换
+\[
+\mathcal A\bm b=\bm b-2(\bm a,\bm b)\bm a.
+\]
+证明 \(\mathcal A\) 为正交变换，并找出 \(\mathbb R^n\) 的一组标准正交基，使得 \(\mathcal A\) 在该组基下的矩阵为对角阵。
 \solution
-将 $b$ 分为轴向 $a(a,b)$ 和正交分量，$A$ 仅将轴向分量反号，故保持内积。取 $a$ 为首基向量，将其扩充为标准正交基，后 $n-1$ 个均垂直于 $a$，矩阵为 $\diag(-1,1,\ldots,1)$。
+由 \((\bm a,\bm a)=1\) 得
+\[
+\mathcal A\bm a=\bm a-2(\bm a,\bm a)\bm a=-\bm a.
+\]
+另一方面，对任意与 \(\bm a\) 正交的向量 \(\bm b\)，有 \((\bm a,\bm b)=0\)，故 \(\mathcal A\bm b=\bm b\)。
+
+取 \(\bm e_1=\bm a\)，将其扩充为 \(\mathbb R^n\) 的一组基，再按此顺序作施密特正交化并单位化。由于首向量已经是单位向量，它保持不变。所得标准正交基为
+\[
+\bm a,\bm e_2,\ldots,\bm e_n.
+\]
+其中每个 \(\bm e_i\)（\(2\le i\le n\)）都与 \(\bm a\) 正交，故 \(\mathcal A\bm e_i=\bm e_i\)。将各基向量的像在这组基下的坐标依次排成列，得到
+\[
+D=\operatorname{diag}(-1,\underbrace{1,\ldots,1}_{n-1}).
+\]
+由 \(D^T D=D^2=I_n\) 知 \(D\) 为正交矩阵，故 \(\mathcal A\) 为正交变换，且上述标准正交基即为所求。
 
 \exercise{25}
-证明教材引用的两道题所给伸缩变换是对称变换。
+证明：第五章习题4，9给出的线性变换是对称变换。
+
+原书此处的“第五章”应为“第六章”。第六章习题4给出的是 \(\mathbb R^2\) 上沿方向 \((2,1)\) 拉伸2倍、沿方向 \((1,-2)\) 压缩2倍的线性变换。第六章习题9给出的是 \(\mathbb R^3\) 上沿方向 \((1,1,0)\) 拉伸2倍、沿方向 \((1,-1,1)\) 压缩2倍、沿方向 \((1,-1,-2)\) 拉伸3倍的线性变换。
 \solution
-教材第 256 页写作“第五章习题 4, 9”，但该处两题是向量表示和方程组相关性。第六章习题 4、9 均给出沿彼此正交的方向伸缩的线性变换。按这组题解答：若 $u_i$ 为归一化后的正交方向、$d_i$ 为对应倍数，变换为 $\sum_i d_i u_i u_i^T$，每个投影矩阵 $u_i u_i^T$ 都对称，所以两变换的矩阵均对称。
+先说明为什么只需考察各伸缩方向是否两两正交。若 \(\mathcal A\) 有一组正交的特征向量基 \(\bm u_1,\ldots,\bm u_n\)，记 \(\mathcal A\bm u_i=\lambda_i\bm u_i\)。将任意两个向量写成 \(\bm x=\sum_i x_i\bm u_i\)、\(\bm y=\sum_i y_i\bm u_i\)。由于 \(i\ne j\) 时 \((\bm u_i,\bm u_j)=0\)，故
+\[
+\begin{aligned}
+(\mathcal A\bm x,\bm y)
+&=\sum_{i,j}\lambda_i x_i y_j(\bm u_i,\bm u_j)\\
+&=\sum_i \lambda_i x_i y_i(\bm u_i,\bm u_i)\\
+&=\sum_{i,j}x_i\lambda_j y_j(\bm u_i,\bm u_j)
+=(\bm x,\mathcal A\bm y).
+\end{aligned}
+\]
+因此 \(\mathcal A\) 是对称变换。
+
+第六章习题4中，\(\bm u_1=(2,1)^T\)、\(\bm u_2=(1,-2)^T\) 分别是对应于 \(2,\tfrac12\) 的特征向量。由 \((\bm u_1,\bm u_2)=2-2=0\) 知它们构成 \(\mathbb R^2\) 的一组正交基，故该变换是对称变换。
+
+第六章习题9中，取
+\[
+\bm v_1=(1,1,0)^T,\quad
+\bm v_2=(1,-1,1)^T,\quad
+\bm v_3=(1,-1,-2)^T.
+\]
+它们分别是对应于 \(2,\tfrac12,3\) 的特征向量。由
+\[
+\begin{aligned}
+(\bm v_1,\bm v_2)&=1-1+0=0,\\
+(\bm v_1,\bm v_3)&=1-1+0=0,\\
+(\bm v_2,\bm v_3)&=1+1-2=0
+\end{aligned}
+\]
+知这三个非零向量两两正交，构成 \(\mathbb R^3\) 的一组正交基，故该变换也是对称变换。
 
 \exercise{26}
-正交对角化 $A=\m{1&-2&0\\-2&2&-2\\0&-2&3}$，并求 $A^k$。
+设
+\[
+A=\begin{pmatrix}1&-2&0\\-2&2&-2\\0&-2&3\end{pmatrix},
+\]
+求正交矩阵 \(P\)，使 \(P^{-1}AP\) 为对角阵。由此求 \(A^k\)，\(k\) 是自然数。
 \solution
-按首行展开得到特征多项式 $(t+1)(t-2)(t-5)$。解对应方程得 $u=(2,2,1),v=(-2,1,2),w=(1,-2,2)$；两两正交，模均为 $3$。取 $P=(u,v,w)/3$，则 $P^{-1}AP=\diag(-1,2,5)$，因此 $A^k=\bigl((-1)^k uu^T+2^k vv^T+5^k ww^T\bigr)/9$。
+沿第一行展开特征行列式，得
+\[
+\begin{aligned}
+\det(\lambda I-A)
+&=(\lambda-1)[(\lambda-2)(\lambda-3)-4]-4(\lambda-3)\\
+&=(\lambda-2)[(\lambda-1)(\lambda-3)-8]\\
+&=(\lambda-2)(\lambda+1)(\lambda-5).
+\end{aligned}
+\]
+故特征值为 \(-1,2,5\)。设特征向量为 \((x,y,z)^T\)。由特征方程组的第一行和第三行得
+\[
+2y=(1-\lambda)x=(3-\lambda)z.
+\]
+这两行对上述三个特征值均线性无关，而系数矩阵的行列式为零，故第二行方程可由这两行推出。依次代入三个特征值，取相应的特征向量为
+\[
+\bm u_1=(2,2,1)^T,\quad
+\bm u_2=(2,-1,-2)^T,\quad
+\bm u_3=(1,-2,2)^T.
+\]
+由于 \(A\) 为实对称矩阵，这三个向量两两正交，且模长均为 \(3\)。将它们单位化后按列排列，得正交矩阵
+\[
+P=\frac13\begin{pmatrix}2&2&1\\2&-1&-2\\1&-2&2\end{pmatrix},
+\qquad P^{-1}AP=D=\operatorname{diag}(-1,2,5).
+\]
+令 \(a=(-1)^k,\ b=2^k,\ c=5^k\)。由 \(A=PDP^T\) 及 \(P^TP=I\)，得
+\[
+\begin{aligned}
+A^k&=PD^kP^T
+=\frac19(a\bm u_1\bm u_1^T+b\bm u_2\bm u_2^T+c\bm u_3\bm u_3^T)\\
+&=\frac19\begin{pmatrix}
+4a+4b+c&4a-2b-2c&2a-4b+2c\\
+4a-2b-2c&4a+b+4c&2a+2b-4c\\
+2a-4b+2c&2a+2b-4c&a+4b+4c
+\end{pmatrix}.
+\end{aligned}
+\]
 
 \exercise{27}
-证明对称、正交、$A^2=I$ 三条件中任两个蕴含第三个。
+证明下列三个条件中只要有二个成立，另一个也必成立。
+（1）\(A\) 是对称的；（2）\(A\) 是正交的；（3）\(A^2=I\)。
 \solution
-对称且正交给 $A^2=A^TA=I$；对称且平方为 $I$ 给 $A^TA=A^2=I$；正交且平方为 $I$ 给 $A^T=A^{-1}=A$。
+若（1）、（2）成立，则 \(A^T=A\) 且 \(A^TA=I\)，故
+\[
+A^2=A^TA=I,
+\]
+即（3）成立。
+
+若（1）、（3）成立，则 \(A^T=A\) 且 \(A^2=I\)，故
+\[
+A^TA=A^2=I,
+\]
+即 \(A\) 为正交矩阵，（2）成立。
+
+若（2）、（3）成立，由 \(A\) 正交知 \(A^{-1}=A^T\)，又由 \(A^2=I\) 知 \(A^{-1}=A\)。由逆矩阵的唯一性得
+\[
+A^T=A^{-1}=A,
+\]
+即 \(A\) 为对称矩阵，（1）成立。综上，任意两个条件成立均可推出余下的一个条件成立。
 
 \exercise{28}
-对教材四个实对称阵求一组正交对角化矩阵。
+对下列各矩阵 \(A\)，求正交阵 \(T\)，使 \(T^{-1}AT\) 为对角矩阵。
+\[
+\begin{aligned}
+(1)\quad A&=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+&(2)\quad A&=\begin{pmatrix}0&-1&-1\\-1&0&-1\\-1&-1&0\end{pmatrix},\\
+(3)\quad A&=\begin{pmatrix}1&2&4\\2&-2&2\\4&2&1\end{pmatrix},
+&(4)\quad A&=\begin{pmatrix}3&-2&0\\-2&2&-2\\0&-2&1\end{pmatrix}.
+\end{aligned}
+\]
 \solution
-每小问的 $T$ 由所列特征向量各自归一化后顺次为列，$T^{-1}=T^T$。
-\begin{enumerate}
-\item $\m{2&1\\1&2}$ 的和、差方向 $(1,1),(1,-1)$ 对应 $3,1$。
-\item $\m{0&-1&-1\\-1&0&-1\\-1&-1&0}=I-ee^T$，其中 $e=(1,1,1)^T$。特征向量 $(1,1,1),(1,-1,0),(1,1,-2)$ 对应 $-2,1,1$。
-\item $\m{1&2&4\\2&-2&2\\4&2&1}=-3I+uu^T$，其中 $u=(2,1,2)^T$。取 $(2,1,2),(-1,0,1),(1,-4,1)$，对应 $6,-3,-3$。
-\item 与第 26 题相差第一、第三坐标的同时对换，故将该题的三个向量换位，得 $(1,2,2)$、$(2,1,-2)$、$(2,-2,1)$，对应 $-1,2,5$。
-\end{enumerate}
+把两两正交的特征向量单位化，依次作为 \(T\) 的列，就有 \(T^{-1}=T^T\)，且 \(T^{-1}AT\) 的对角元依次为各列对应的特征值。
+
+（1）由
+\[
+\det(\lambda I-A)=(\lambda-2)^2-1=(\lambda-3)(\lambda-1)
+\]
+得特征值 \(3,1\)。设特征向量为 \((x,y)^T\)。当 \(\lambda=3\) 时，方程组化为 \(y=x\)；当 \(\lambda=1\) 时，化为 \(y=-x\)。分别取 \(x=1\)，得 \((1,1)^T,(1,-1)^T\)。单位化后得
+\[
+T=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad T^{-1}AT=\operatorname{diag}(3,1).
+\]
+
+（2）令 \(u=(1,1,1)^T\)。注意到 \(A=I-uu^T\)，故 \(Au=(1-u^Tu)u=-2u\)。对 \(v=(x,y,z)^T\)，有
+\[
+Av=v\quad\Longleftrightarrow\quad x+y+z=0.
+\]
+先令 \(z=0\)，取 \(v_1=(1,-1,0)^T\)。再要求 \(v\) 与 \(v_1\) 正交，即 \(x=y\)，代入上式得 \(z=-2x\)，故取 \(v_2=(1,1,-2)^T\)。将 \(u,v_1,v_2\) 依次单位化，得
+\[
+T=\begin{pmatrix}
+1/\sqrt3&1/\sqrt2&1/\sqrt6\\
+1/\sqrt3&-1/\sqrt2&1/\sqrt6\\
+1/\sqrt3&0&-2/\sqrt6
+\end{pmatrix},
+\qquad T^{-1}AT=\operatorname{diag}(-2,1,1).
+\]
+
+（3）由 \(A+3I\) 的各列成比例，可写成
+\[
+A+3I=uu^T,\qquad u=(2,1,2)^T.
+\]
+因 \(u^Tu=9\)，故 \(Au=(9-3)u=6u\)。又 \(Av=-3v\) 等价于 \(u^Tv=0\)，即 \(2x+y+2z=0\)。令 \(y=0\)，可取 \(v_1=(1,0,-1)^T\)。再由 \(v_1^Tv=0\) 得 \(x=z\)，从而 \(y=-4x\)，可取 \(v_2=(1,-4,1)^T\)。将 \(u,v_1,v_2\) 依次单位化，得
+\[
+T=\begin{pmatrix}
+2/3&1/\sqrt2&1/\sqrt{18}\\
+1/3&0&-4/\sqrt{18}\\
+2/3&-1/\sqrt2&1/\sqrt{18}
+\end{pmatrix},
+\qquad T^{-1}AT=\operatorname{diag}(6,-3,-3).
+\]
+
+（4）按第一行展开，得
+\[
+\begin{aligned}
+\det(\lambda I-A)
+&=(\lambda-3)\bigl[(\lambda-2)(\lambda-1)-4\bigr]-4(\lambda-1)\\
+&=(\lambda-2)\bigl[(\lambda-3)(\lambda-1)-8\bigr]\\
+&=(\lambda-2)(\lambda+1)(\lambda-5).
+\end{aligned}
+\]
+对每个特征值，方程组 \((A-\lambda I)v=0\) 的第一、三行给出
+\[
+2y=(3-\lambda)x,\qquad (1-\lambda)z=2y.
+\]
+因 \(\lambda\ne1\)，这两行线性无关，而系数矩阵的行列式为零，故只需解这两个方程。代入各特征值得
+\[
+\begin{aligned}
+\lambda=-1&:\quad y=2x,\quad z=2x,\qquad v_1=(1,2,2)^T,\\
+\lambda=2&:\quad y=x/2,\quad z=-x,\qquad v_2=(2,1,-2)^T,\\
+\lambda=5&:\quad y=-x,\quad z=x/2,\qquad v_3=(2,-2,1)^T.
+\end{aligned}
+\]
+三个向量的模均为 \(3\)，故取
+\[
+T=\frac13\begin{pmatrix}1&2&2\\2&1&-2\\2&-2&1\end{pmatrix},
+\qquad T^{-1}AT=\operatorname{diag}(-1,2,5).
+\]
 
 \exercise{29}
-实对称阵满足 $A^2=A$，证明可正交对角化为 $\diag(I_r,O)$，$r=\rank A$。
+设 \(A\) 为 \(n\) 阶实对称方阵，且 \(A^2=A\)。证明存在正交方阵 \(T\)，使得
+\[
+T^{-1}AT=\operatorname{diag}(I_r,O),
+\qquad r=\operatorname{rank}(A).
+\]
 \solution
-谱定理给标准正交特征基。特征值满足 $\lambda^2=\lambda$，故每个为 $0$ 或 $1$。对角阵秩为非零对角元个数，重排特征基后，共有 $r$ 个 $1$ 在前。
+由实对称矩阵的正交对角化定理，存在正交矩阵 \(T\)，使得
+\[
+T^{-1}AT=D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
+\]
+由 \(A^2=A\) 得
+\[
+D^2=T^{-1}A^2T=T^{-1}AT=D.
+\]
+比较两端的对角元，得 \(\lambda_i^2=\lambda_i\)，故每个 \(\lambda_i\) 只能取 \(0\) 或 \(1\)。又因
+\[
+\operatorname{rank}(D)=\operatorname{rank}(A)=r,
+\]
+所以 \(D\) 的对角元中恰有 \(r\) 个 \(1\)，其余 \(n-r\) 个均为 \(0\)。将 \(T\) 中对应于特征值 \(1\) 的列排在前面，对应于特征值 \(0\) 的列排在后面。调整列的顺序后，各列仍构成标准正交基，故所得矩阵仍为正交矩阵。仍记它为 \(T\)，则
+\[
+T^{-1}AT=\operatorname{diag}(I_r,O).
+\]
 
 \exercise{30}
-证明实对称阵的最大 Rayleigh 商是最大特征值。
+设 \(A\) 为 \(n\) 阶实对称方阵。证明
+\[
+\max_{\bm 0\ne\bm x\in\mathbb R^n}
+\frac{\bm x^T A\bm x}{\bm x^T\bm x}=\lambda_{\max},
+\]
+其中 \(\lambda_{\max}\) 是 \(A\) 的最大特征值。
 \solution
-在标准正交特征基下记 $x=\sum_i c_i u_i$，则 $x^TAx/(x^Tx)=\sum_i\lambda_i c_i^2/\sum_i c_i^2$。分母非零，此式不超过 $\lambda_{\max}$；取任一最大特征值的非零特征向量即取等。
+由实对称矩阵的正交对角化定理，可取 \(\mathbb R^n\) 的一组标准正交基
+\(\bm u_1,\ldots,\bm u_n\)，使得
+\[
+A\bm u_i=\lambda_i\bm u_i,\qquad
+\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n.
+\]
+此时 \(\lambda_1=\lambda_{\max}\)。对任意非零向量 \(\bm x\)，写成
+\(\bm x=\sum_{i=1}^n c_i\bm u_i\)，则
+\(A\bm x=\sum_{i=1}^n\lambda_i c_i\bm u_i\)。
+由于各基向量两两正交且模长均为 \(1\)，故
+\[
+\begin{aligned}
+\bm x^T\bm x&=\sum_{i=1}^n c_i^2>0,\\
+\bm x^T A\bm x
+&=\sum_{i=1}^n\lambda_i c_i^2
+\le \lambda_1\sum_{i=1}^n c_i^2
+=\lambda_1\bm x^T\bm x.
+\end{aligned}
+\]
+两边同除以 \(\bm x^T\bm x\)，知所求商不超过 \(\lambda_1\)。
+取 \(\bm x=\bm u_1\) 时，由 \(A\bm u_1=\lambda_1\bm u_1\) 可知等号成立。因此
+\[
+\max_{\bm 0\ne\bm x\in\mathbb R^n}
+\frac{\bm x^T A\bm x}{\bm x^T\bm x}=\lambda_{\max}.
+\]
 
 \exercise{31*}
-对实矩阵定义 $(A,B)=\tr(AB^T)$，验证内积，求模，并判断矩阵单位是否为标准正交基。
+设 \(V\) 是 \(n\) 阶实方阵全体构成的线性空间。对 \(A,B\in V\)，定义 \((A,B)=\operatorname{Tr}(AB^T)\)。
+
+（1）证明 \((A,B)\) 构成内积，从而 \(V\) 在该内积下成为欧氏空间。
+
+（2）设 \(A=(a_{ij})_{n\times n}\in V\)，求 \(A\) 的模长。
+
+（3）基本矩阵 \(E_{ij}\) 是否构成 \(V\) 的一组标准正交基？请说明理由。
 \solution
-（1）展开迹得 $\sum_{i,j}a_{ij}b_{ij}$，逐项说明对称、双线性，且 $(A,A)\ge0$，等号恰在 $A=0$。
-（2）$|A|=(\sum_{i,j}a_{ij}^2)^{1/2}$。
-（3）$(E_{ij},E_{k\ell})=\delta_{ik}\delta_{j\ell}$，且所有矩阵按元素系数唯一展开为矩阵单位的组合，故构成标准正交基。
+（1）设 \(A=(a_{ij}),B=(b_{ij})\)。由于 \(B^T\) 的第 \(i\) 列就是 \(B\) 的第 \(i\) 行的转置，故
+\[
+(A,B)=\sum_{i=1}^n(AB^T)_{ii}
+=\sum_{i=1}^n\sum_{j=1}^n a_{ij}b_{ij}.
+\]
+交换 \(a_{ij}\) 与 \(b_{ij}\) 可得 \((A,B)=(B,A)\)。对任意 \(C=(c_{ij})\in V\) 及 \(s,t\in\mathbb R\)，有
+\[
+\begin{aligned}
+(sA+tC,B)
+&=\sum_{i=1}^n\sum_{j=1}^n(sa_{ij}+tc_{ij})b_{ij}\\
+&=s(A,B)+t(C,B).
+\end{aligned}
+\]
+由对称性知它对第二个变量也满足线性性。又
+\[
+(A,A)=\sum_{i=1}^n\sum_{j=1}^n a_{ij}^2\geq 0,
+\]
+等号成立当且仅当所有 \(a_{ij}=0\)，即 \(A=0\)。所以该运算是内积。由于 \(V\) 是 \(n^2\) 维实线性空间，故 \(V\) 在此内积下是欧氏空间。
+
+（2）由模长的定义和（1）得
+\[
+\|A\|=\sqrt{(A,A)}
+=\left(\sum_{i=1}^n\sum_{j=1}^n a_{ij}^2\right)^{1/2}.
+\]
+
+（3）\(E_{ij}\) 仅在第 \(i\) 行第 \(j\) 列处为 \(1\)，其余元素均为 \(0\)。由（1）的逐项求和公式得 \((E_{ij},B)=b_{ij}\)，故
+\[
+(E_{ij},E_{kl})=
+\begin{cases}
+1,& i=k,\ j=l,\\
+0,& (i,j)\ne(k,l).
+\end{cases}
+\]
+因此这些矩阵的模长均为 \(1\)，且两两正交。任意 \(A\in V\) 均可唯一地写为
+\[
+A=\sum_{i=1}^n\sum_{j=1}^n a_{ij}E_{ij},
+\]
+因为等式右端中 \(E_{ij}\) 的系数恰为矩阵左端的第 \(i\) 行第 \(j\) 列元素。因此 \(\{E_{ij}\mid 1\le i,j\le n\}\) 是 \(V\) 的一组标准正交基。
 
 \exercise{32}
-对 $n$ 个向量的 Gram 矩阵 $G$，证明非奇异性等价于它们成基，并证明 $\det G=(\det X)^2$。
+设 \(\alpha_1,\alpha_2,\ldots,\alpha_n\) 是 \(n\) 维欧氏空间 \(V\) 中的一组向量，定义其 Gram 矩阵为
+\[
+G=\bigl((\alpha_i,\alpha_j)\bigr)_{n\times n}\in\mathbb R^{n\times n}.
+\]
+（1）证明 \(\alpha_1,\alpha_2,\ldots,\alpha_n\) 构成 \(V\) 的一组基当且仅当 \(\det(G)\ne 0\)。
+
+（2）设 \(\alpha_i\) 在同一组标准正交基下的坐标为 \(\bm{x}_i\)，\(i=1,2,\ldots,n\)。记 \(X=(\bm{x}_1,\ldots,\bm{x}_n)\in\mathbb R^{n\times n}\)，证明 \(\det(G)=\det(X)^2\)。
 \solution
-（1）对系数向量 $c$，$c^TGc=\bigl|\sum_i c_i\alpha_i\bigr|^2$。若向量组有非零关系，内积后给 $Gc=0$。若 $Gc=0$ 对某个 $c\ne0$ 成立，上式给出非零关系。$n$ 个无关向量在 $n$ 维空间中是基。
-（2）标准正交坐标矩阵 $X$ 的列是 $x_i$，故 $(\alpha_i,\alpha_j)=x_i^Tx_j$，即 $G=X^TX$。取行列式得结论。
+（1）任取 \(\bm{c}=(c_1,\ldots,c_n)^T\in\mathbb R^n\)，令 \(\beta=\sum_{j=1}^n c_j\alpha_j\)。由内积的双线性，\(G\bm{c}\) 的第 \(i\) 个分量为
+\[
+(G\bm{c})_i=\sum_{j=1}^n c_j(\alpha_i,\alpha_j)=(\alpha_i,\beta).
+\]
+若 \(\beta=0\)，则各分量均为零，故 \(G\bm{c}=\bm{0}\)。反之，若 \(G\bm{c}=\bm{0}\)，则
+\[
+(\beta,\beta)=\sum_{i=1}^n c_i(\alpha_i,\beta)=0,
+\]
+由内积的正定性得 \(\beta=0\)。因此 \(G\bm{c}=\bm{0}\) 与 \(\sum_{j=1}^n c_j\alpha_j=0\) 有完全相同的解。于是 \(\det(G)\ne 0\) 当且仅当这两个方程都只有零解，即 \(\alpha_1,\ldots,\alpha_n\) 线性无关。由于 \(\dim V=n\)，这又等价于它们构成 \(V\) 的一组基。
+
+（2）记所取的标准正交基为 \(\varepsilon_1,\ldots,\varepsilon_n\)。由 \(\bm{x}_i=(x_{1i},\ldots,x_{ni})^T\) 得 \(\alpha_i=\sum_{k=1}^n x_{ki}\varepsilon_k\)。利用基向量两两正交且模长为 \(1\)，有
+\[
+\begin{aligned}
+(\alpha_i,\alpha_j)
+&=\sum_{k=1}^n\sum_{\ell=1}^n x_{ki}x_{\ell j}(\varepsilon_k,\varepsilon_\ell)\\
+&=\sum_{k=1}^n x_{ki}x_{kj}
+=\bm{x}_i^T\bm{x}_j=(X^TX)_{ij}.
+\end{aligned}
+\]
+故 \(G=X^TX\)。两边取行列式，得
+\[
+\det(G)=\det(X^T)\det(X)=\det(X)^2.
+\]
 
 \exercise{33}
-证明由 Rodrigues 公式 $P_k(x)=(2^k k!)^{-1}\tfrac{d^k}{dx^k}(x^2-1)^k$ 及 $P_0=1$ 给出的 Legendre 多项式组成 $\R_n[x]$ 在内积 $\int_{-1}^1 fg\,dx$ 下的一组正交基。
+设 \(\mathbb R_n[x]\) 是次数不超过 \(n\) 的实系数多项式全体在内积
+\[
+(f(x),g(x))=\int_{-1}^{1}f(x)g(x)\,dx
+\]
+下的欧氏空间。令
+\[
+P_0(x)=1,\qquad P_n(x)=\frac{1}{2^n n!}\frac{d^n}{dx^n}\bigl((x^2-1)^n\bigr),\quad n\ge 1.
+\]
+证明 \(P_0(x),P_1(x),\ldots,P_n(x)\) 构成 \(\mathbb R_n[x]\) 的一组正交基。称 \(P_n(x)\) 为 Legendre 多项式。
 \solution
-对 $k\ge1$，最高次项的 $k$ 阶导数为 $(2k)!x^k/k!$，因此 $P_k$ 次数恰为 $k$。若 $q$ 的次数小于 $k$，积分 $\int_{-1}^1 q\,[(x^2-1)^k]^{(k)}dx$ 连续分部积分 $k$ 次。因为 $(x^2-1)^k$ 在两端各有 $k$ 重零点，低于 $k$ 阶的所有导数在端点均为零，故边界项全消失，只剩 $(-1)^k\int_{-1}^1 q^{(k)}(x^2-1)^kdx=0$。取 $q=P_j,\ j<k$ 得两两正交。共有 $n+1$ 个非零多项式，故构成基。
+对 \(1\le k\le n\)，令 \(F_k(x)=(x^2-1)^k\)。由 \(F_k(x)\) 的最高次项为 \(x^{2k}\)，可知 \(P_k(x)\) 的最高次项为
+\[
+\frac{1}{2^k k!}\frac{(2k)!}{k!}x^k
+=\frac{(2k)!}{2^k(k!)^2}x^k.
+\]
+结合 \(P_0(x)=1\)，得 \(\deg P_k=k\) 对 \(0\le k\le n\) 均成立。
+
+任取 \(0\le j<k\le n\)。由于 \(F_k(x)=(x-1)^k(x+1)^k\)，故 \(1\) 和 \(-1\) 都是 \(F_k(x)\) 的 \(k\) 重根，从而
+\[
+F_k^{(r)}(1)=F_k^{(r)}(-1)=0,\qquad 0\le r<k.
+\]
+将 \(F_k\) 上的导数逐次移到 \(P_j\) 上，第 \(s\) 次分部积分出现的边界项
+\(\bigl[P_j^{(s-1)}(x)F_k^{(k-s)}(x)\bigr]_{-1}^{1}\)
+对 \(1\le s\le k\) 都为零。因此
+\[
+\begin{aligned}
+(P_j,P_k)
+&=\frac{1}{2^k k!}\int_{-1}^{1}P_j(x)F_k^{(k)}(x)\,dx\\
+&=\frac{(-1)^k}{2^k k!}\int_{-1}^{1}P_j^{(k)}(x)F_k(x)\,dx=0,
+\end{aligned}
+\]
+最后一步用到了 \(\deg P_j=j<k\)，故 \(P_j^{(k)}(x)\equiv 0\)。
+
+于是 \(P_0,P_1,\ldots,P_n\) 两两正交且均非零，因而线性无关。又 \(\dim\mathbb R_n[x]=n+1\)，故这 \(n+1\) 个多项式构成 \(\mathbb R_n[x]\) 的一组正交基。
 
 \exercise{34}
-证明 $T_k(x)=\cos(k\arccos x)$（$T_0=1$）是权重 $(1-x^2)^{-1/2}$ 下的 Chebyshev 正交基。
+设 $\mathbb{R}_n[x]$ 为次数不超过 $n$ 的实系数多项式全体，在其上定义内积
+\[
+(f(x),g(x))=\int_{-1}^{1}\frac{f(x)g(x)}{\sqrt{1-x^2}}\,dx.
+\]
+令 $T_0(x)=1$，$T_k(x)=\cos(k\arccos x)$，其中 $x\in[-1,1]$，$k\geq 1$ 为整数。证明 $T_0(x),T_1(x),\ldots,T_n(x)$ 构成 $\mathbb{R}_n[x]$ 的一组正交基。称 $T_k(x)$ 为 Chebyshev 多项式。
 \solution
-加角给 $T_{k+1}=2xT_k-T_{k-1}$，从 $T_0=1,T_1=x$ 可知 $T_k$ 为恰 $k$ 次多项式。权重在两端为可积的平方根型奇点，而多项式在闭区间有界，故内积积分存在。用 $x=\cos t$ 换元，得到 $\int_0^\pi\cos jt\cos kt\,dt$。若 $j\ne k$，积化和差后频率 $j+k$ 和 $j-k$ 均为非零整数，其余弦在该区间积分为零。向量数是 $n+1$，各多项式非零，故构成基。
+先证明 $T_k(x)$ 是 $k$ 次多项式。令 $\theta=\arccos x$，则 $T_k(x)=\cos(k\theta)$ 对 $k=0$ 也成立。由
+\[
+\cos((k+1)\theta)+\cos((k-1)\theta)=2\cos\theta\cos(k\theta)
+\]
+得到递推式
+\[
+T_{k+1}(x)=2xT_k(x)-T_{k-1}(x),\qquad k\geq 1.
+\]
+由 $T_0(x)=1$，$T_1(x)=x$ 出发，若 $T_{k-1}(x)$ 和 $T_k(x)$ 的次数分别为 $k-1$ 和 $k$，则 $2xT_k(x)$ 的 $k+1$ 次项不会被 $T_{k-1}(x)$ 抵消，故 $T_{k+1}(x)$ 的次数为 $k+1$。由归纳法知 $T_0(x),\ldots,T_n(x)$ 都是 $\mathbb{R}_n[x]$ 中的非零多项式。
+
+任取 $0\leq j<k\leq n$。在内积的积分中令 $x=\cos\theta$，则当 $x$ 从 $-1$ 增至 $1$ 时，$\theta$ 从 $\pi$ 减至 $0$，且在 $0<\theta<\pi$ 上有 $\sqrt{1-x^2}=\sin\theta$，$dx=-\sin\theta\,d\theta$。于是
+\[
+\begin{aligned}
+(T_j,T_k)
+&=\int_0^\pi \cos(j\theta)\cos(k\theta)\,d\theta\\
+&=\frac12\int_0^\pi
+\bigl[\cos((k-j)\theta)+\cos((k+j)\theta)\bigr]\,d\theta\\
+&=\frac12\left[
+\frac{\sin((k-j)\theta)}{k-j}+
+\frac{\sin((k+j)\theta)}{k+j}\right]_0^\pi=0,
+\end{aligned}
+\]
+其中 $k-j$ 和 $k+j$ 都是正整数。因此这 $n+1$ 个非零多项式两两正交，从而线性无关。又 $\dim\mathbb{R}_n[x]=n+1$，故 $T_0(x),T_1(x),\ldots,T_n(x)$ 构成 $\mathbb{R}_n[x]$ 的一组正交基。
 
 \exercise{35*}
-验证教材矩阵 $A$ 为酉阵、$B$ 为 Hermite 阵。
+以下用 \(M^H=\overline M^{\,T}\) 表示共轭转置。
+（1）验证
+\[
+A=\begin{pmatrix}
+-(\frac12+\frac{\sqrt2}{4})i & \frac12 i & -(\frac12-\frac{\sqrt2}{4})i\\
+\frac12 i & \frac{\sqrt2}{2}i & -\frac12 i\\
+(\frac12-\frac{\sqrt2}{4})i & \frac12 i & (\frac12+\frac{\sqrt2}{4})i
+\end{pmatrix}
+\]
+为酉阵。
+
+（2）验证
+\[
+B=\begin{pmatrix}
+1&1+i&i\\
+1-i&2&-i\\
+-i&i&0
+\end{pmatrix}
+\]
+为 Hermite 阵。
 \solution
-（1）令 $a=\tfrac12+\tfrac{\sqrt2}4,b=\tfrac12-\tfrac{\sqrt2}4,c=\tfrac12,d=\tfrac{\sqrt2}2$，则 $A=i\m{-a&c&-b\\c&d&-c\\b&c&a}$。实阵三行的平方模均为 $1$（$a^2+b^2=3/4$）。两两内积为 $c(-a+b+d),-2ab+c^2,c(b+d-a)$，用 $a-b=d,ab=1/8$ 得均为零。整体乘 $i$ 后仍有 $AA^H=I$。
-（2）$B=\m{1&1+i&i\\1-i&2&-i\\-i&i&0}$ 的对角元均实，对称位置元素互为共轭，故 $B^H=B$。
+（1）提出公因子 \(i\)，记
+\[
+a=\frac12+\frac{\sqrt2}{4},\quad
+b=\frac12-\frac{\sqrt2}{4},\quad
+c=\frac{\sqrt2}{2},\qquad
+A=iC,\quad C=\begin{pmatrix}
+-a&\frac12&-b\\
+\frac12&c&-\frac12\\
+b&\frac12&a
+\end{pmatrix}.
+\]
+因为 \(C\) 为实矩阵，所以 \(A^HA=(-iC^{\mathsf T})(iC)=C^{\mathsf T}C\)。记 \(C\) 的三列为 \(\bm u_1,\bm u_2,\bm u_3\)。由
+\[
+a+b=1,\quad a-b=c,\quad c^2=\frac12
+\]
+得 \(ab=\frac18\)，\(a^2+b^2=\frac34\)。于是
+\[
+\begin{aligned}
+\|\bm u_1\|^2=\|\bm u_3\|^2&=a^2+b^2+\frac14=1,\\
+\|\bm u_2\|^2&=\frac12+c^2=1,\\
+\bm u_1^{\mathsf T}\bm u_2&=\frac{-a+c+b}{2}=0,\\
+\bm u_1^{\mathsf T}\bm u_3&=2ab-\frac14=0,\\
+\bm u_2^{\mathsf T}\bm u_3&=\frac{-b-c+a}{2}=0.
+\end{aligned}
+\]
+故 \(A^HA=C^{\mathsf T}C=I_3\)，即 \(A\) 为酉阵。
+
+（2）\(B\) 的对角元 \(1,2,0\) 均为实数，且
+\[
+b_{21}=1-i=\overline{b_{12}},\qquad
+b_{31}=-i=\overline{b_{13}},\qquad
+b_{32}=i=\overline{b_{23}}.
+\]
+故对所有 \(j,k\) 都有 \(b_{kj}=\overline{b_{jk}}\)，即 \(B^H=B\)，所以 \(B\) 为 Hermite 阵。
 
 \exercise{36*}
-证明酉变换的特征值模长为 $1$。
+证明酉变换的特征值的模等于 \(1\)。
 \solution
-若 $Ax=\lambda x,x\ne0$，酉性保持模，故 $|x|=|Ax|=|\lambda||x|$，除以 $|x|>0$ 即得。
+设 \(\lambda\) 是酉变换 \(\mathcal{A}\) 的任一特征值，取相应的特征向量 \(\bm{\alpha}\)，则 \(\bm{\alpha}\ne\bm{0}\) 且 \(\mathcal{A}\bm{\alpha}=\lambda\bm{\alpha}\)。由酉变换保持内积，得
+\[
+\begin{aligned}
+(\bm{\alpha},\bm{\alpha})
+&=(\mathcal{A}\bm{\alpha},\mathcal{A}\bm{\alpha})\\
+&=(\lambda\bm{\alpha},\lambda\bm{\alpha})\\
+&=\lambda\overline{\lambda}\,(\bm{\alpha},\bm{\alpha})
+=|\lambda|^2(\bm{\alpha},\bm{\alpha}).
+\end{aligned}
+\]
+由于 \((\bm{\alpha},\bm{\alpha})>0\)，两边同除以此数得 \(|\lambda|^2=1\)，故 \(|\lambda|=1\)。
 
 \exercise{37*}
-证明酉阵、Hermite 阵中不同特征值的特征向量两两正交。
+证明下列命题。
+
+（1）酉阵的不同特征值所对应的特征向量是两两正交的。
+
+（2）Hermite 阵的不同特征值所对应的特征向量是两两正交的。
 \solution
-取 $Ax=\lambda x,Ay=\mu y$，用 $x^Hy$ 表示酉内积。（1）酉阵给 $x^Hy=(Ax)^HAy=\bar\lambda\mu\,x^Hy$。由 $|\lambda|=1,\lambda\ne\mu$ 知 $\bar\lambda\mu\ne1$，故 $x^Hy=0$。（2）Hermite 阵有 $\lambda,\mu\in\R$，因为 $x^HAx$ 等于自身共轭，且 $x^Hx>0$。由 $x^HAy=(Ax)^Hy$ 得 $(\mu-\lambda)x^Hy=0$，故正交。
+在两问中，任取矩阵 \(A\) 的两个不同特征值 \(\lambda,\mu\)，并任取相应的特征向量 \(\bm x,\bm y\)，即
+\[
+A\bm x=\lambda\bm x,\qquad A\bm y=\mu\bm y,\qquad
+\bm x\ne\bm 0,\quad\bm y\ne\bm 0.
+\]
+
+（1）设 \(A\) 为酉阵。由 \(A^HA=I\) 得
+\[
+\bm x^H\bm x=(A\bm x)^H(A\bm x)
+=\overline{\lambda}\lambda\,\bm x^H\bm x.
+\]
+因 \(\bm x^H\bm x>0\)，故 \(\overline{\lambda}\lambda=1\)。又
+\[
+\bm x^H\bm y=(A\bm x)^H(A\bm y)
+=\overline{\lambda}\mu\,\bm x^H\bm y.
+\]
+两端同乘 \(\lambda\)，即得
+\((\lambda-\mu)\bm x^H\bm y=0\)。由 \(\lambda\ne\mu\) 知 \(\bm x^H\bm y=0\)，故 \(\bm x\perp\bm y\)。
+
+（2）设 \(A\) 为 Hermite 阵。由 \(A^H=A\) 得
+\[
+\lambda\bm x^H\bm x=\bm x^HA\bm x
+=(A\bm x)^H\bm x=\overline{\lambda}\bm x^H\bm x.
+\]
+因 \(\bm x^H\bm x>0\)，故 \(\lambda=\overline{\lambda}\)。于是
+\[
+\mu\bm x^H\bm y=\bm x^HA\bm y
+=(A\bm x)^H\bm y=\overline{\lambda}\bm x^H\bm y
+=\lambda\bm x^H\bm y.
+\]
+由于 \(\mu\ne\lambda\)，必有 \(\bm x^H\bm y=0\)，故 \(\bm x\perp\bm y\)。
+
+两问中的特征值和相应的特征向量均为任取，因而两种矩阵的不同特征值所对应的特征向量均两两正交。
 
 \exercise{38*}
-证明可逆 Hermite 阵的逆为 Hermite 阵，且两个 Hermite 阵之积为 Hermite 阵当且仅当可交换。
+证明下列两个命题。
+
+（1）设 \(A\) 为可逆 Hermite 阵，则 \(A^{-1}\) 也为 Hermite 阵。
+
+（2）设 \(A,B\) 都是 \(n\) 阶 Hermite 阵，则 \(AB\) 也是 Hermite 阵的充分必要条件是 \(AB=BA\)。
 \solution
-（1）$(A^{-1})^H=(A^H)^{-1}=A^{-1}$。（2）$(AB)^H=B^HA^H=BA$，恰在 $AB=BA$ 时等于 $AB$。
+记 \(M^H=\overline{M}^{\,T}\) 为矩阵 \(M\) 的共轭转置，则 \((MN)^H=N^HM^H\)。
+
+（1）由 \(AA^{-1}=A^{-1}A=I\)，对各式取共轭转置，得
+\[
+(A^{-1})^HA^H=A^H(A^{-1})^H=I.
+\]
+因 \(A\) 为 Hermite 阵，故 \(A^H=A\)。代入上式可知 \((A^{-1})^H\) 是 \(A\) 的逆矩阵。由逆矩阵的唯一性，\((A^{-1})^H=A^{-1}\)，所以 \(A^{-1}\) 也是 Hermite 阵。
+
+（2）由 \(A^H=A\) 和 \(B^H=B\)，得
+\[
+(AB)^H=B^HA^H=BA.
+\]
+若 \(AB\) 是 Hermite 阵，则 \(AB=(AB)^H=BA\)。反之，若 \(AB=BA\)，则 \((AB)^H=BA=AB\)，故 \(AB\) 是 Hermite 阵。充分性和必要性均得证。
 
 \exercise{39*}
-设 $A$ 为 Hermite 阵，证明 $I\pm iA$ 可逆、两者可交换，且 $U=(I+iA)(I-iA)^{-1}$ 为酉阵。
+设 \(A\) 为 Hermite 阵，证明：
+
+（1）\(I\pm iA\) 均为可逆阵。
+
+（2）\(I+iA\) 与 \(I-iA\) 乘法可交换。
+
+（3）\(U=(I+iA)(I-iA)^{-1}\) 为酉阵。
 \solution
-（1）若 $(I\pm iA)x=0$ 对非零 $x$ 成立，则 $Ax=\pm ix$，与 Hermite 特征值为实数矛盾。（2）两乘积均为 $I+A^2$。（3）记 $M=I+iA,N=I-iA$，则 $M^H=N,N^H=M$。因可逆的 $M,N$ 交换，$U^H=M^{-1}N=NM^{-1}=U^{-1}$，故 $U$ 酉。
+（1）若 \(I+iA\) 或 \(I-iA\) 不可逆，则对相应的符号，存在非零列向量 \(\bm{x}\) 使
+\[
+(I\pm iA)\bm{x}=\bm{0}.
+\]
+移项并除以 \(\pm i\)，得 \(A\bm{x}=\pm i\bm{x}\)。于是 \(i\) 或 \(-i\) 是 \(A\) 的特征值，这与 Hermite 阵的特征值均为实数矛盾。故 \(I+iA\) 与 \(I-iA\) 均可逆。
+
+（2）将两个乘积分别展开，得
+\[
+\begin{aligned}
+(I+iA)(I-iA)&=I-iA+iA+A^2=I+A^2,\\
+(I-iA)(I+iA)&=I+iA-iA+A^2=I+A^2.
+\end{aligned}
+\]
+故 \(I+iA\) 与 \(I-iA\) 乘法可交换。
+
+（3）由 \(A^H=A\) 知 \((I\pm iA)^H=I\mp iA\)。利用（1）可得
+\[
+U^H=\bigl((I-iA)^{-1}\bigr)^H(I+iA)^H
+   =(I+iA)^{-1}(I-iA).
+\]
+利用（2）交换下式中间两个因子的次序，得
+\[
+\begin{aligned}
+U^HU
+&=(I+iA)^{-1}(I-iA)(I+iA)(I-iA)^{-1}\\
+&=(I+iA)^{-1}(I+iA)(I-iA)(I-iA)^{-1}\\
+&=I.
+\end{aligned}
+\]
+故 \(U\) 为酉阵。
 
 \exercise{40*}
-若 $AA^H=0$，证明 $A=0$。
+设 \(A\) 为复矩阵，且 \(AA^H=0\)。证明 \(A=0\)。
 \solution
-$AA^H$ 的第 $i$ 个对角元为第 $i$ 行元素模平方之和。该和为零，每一项均为零，所以所有行均为零。
+设 \(A=(a_{ij})_{m\times n}\)。由于 \(A^H\) 的第 \(i\) 列由 \(A\) 的第 \(i\) 行各元素取共轭后排成，故对任意 \(1\le i\le m\)，由 \(AA^H=0\) 得
+\[
+0=(AA^H)_{ii}
+=\sum_{j=1}^{n}a_{ij}\overline{a_{ij}}
+=\sum_{j=1}^{n}|a_{ij}|^2.
+\]
+每一项 \(|a_{ij}|^2\) 都是非负实数，故它们都等于零，即第 \(i\) 行的每个元素均为零。由 \(i\) 的任意性可知 \(A=0\)。
 
 \exercise{41*}
-若 $U$ 为酉阵且 $B=U^{-1}AU$，证明 $\tr(A^HA)=\tr(B^HB)$。
+设 \(U\) 为酉阵，且 \(U^{-1}AU=B\)，证明
+\[
+\operatorname{tr}(A^H A)=\operatorname{tr}(B^H B).
+\]
 \solution
-写 $U^{-1}=U^H$，得 $B^HB=U^HA^HUU^HAU=U^HA^HAU$，取迹并循环移项即得等式。
+由于 \(U\) 为酉阵，故 \(U^{-1}=U^H\)。由 \(B=U^H AU\) 得
+\[
+B^H=(U^H AU)^H=U^H A^H U.
+\]
+利用 \(UU^H=I\)，可得
+\[
+\begin{aligned}
+B^H B
+&=U^H A^H UU^H AU\\
+&=U^H A^H AU\\
+&=U^{-1}(A^H A)U.
+\end{aligned}
+\]
+因此 \(A^H A\) 与 \(B^H B\) 相似。由相似矩阵的迹相等，得
+\[
+\operatorname{tr}(A^H A)=\operatorname{tr}(B^H B).
+\]
 
 \exercise{42*}
-对 $H=\m{0&-i&1\\i&0&i\\1&-i&0}$ 求酉阵 $U$ 使 $U^{-1}HU$ 对角化。
-\solution
-令 $D=\diag(1,i,1)$，直接相乘得 $D^HHD=ee^T-I$，$e=(1,1,1)^T$。该实阵以 $e$ 为特征值 $2$ 的方向，以 $e^\perp$ 为特征值 $-1$ 的空间。取
+已知 Hermite 阵
 \[
-U=D\bigl(e/\sqrt3,\ (1,-1,0)^T/\sqrt2,\ (1,1,-2)^T/\sqrt6\bigr).
+H=\begin{pmatrix}
+0&-i&1\\
+i&0&i\\
+1&-i&0
+\end{pmatrix},
 \]
-括号内的矩阵列正交归一，$D$ 为酉阵，故 $U^H=U^{-1}$，且 $U^HHU=\diag(2,-1,-1)$。
+求酉方阵 \(U\)，使得 \(U^{-1}HU\) 为对角阵。
+\solution
+注意到 \(H+I\) 的第二列是第一列的 \(-i\) 倍，第三列与第一列相同。令
+\[
+v=\begin{pmatrix}1\\i\\1\end{pmatrix},
+\qquad H+I=vv^H.
+\]
+由于 \(v^Hv=3\)，故 \(Hv=v(v^Hv)-v=2v\)。另一方面，
+\[
+Hx=-x\ \Longleftrightarrow\ vv^Hx=0
+\ \Longleftrightarrow\ x_1-ix_2+x_3=0.
+\]
+为在此特征子空间中选取两个正交向量，先令 \(x_2=0\)，得到
+\(w_1=(1,0,-1)^T\)。再由 \(w_1^Hx=0\) 得 \(x_1=x_3\)，
+代入上式，取 \(x_1=x_3=1\)，得 \(w_2=(1,-2i,1)^T\)。
+这两个向量都与 \(v\) 正交，且长度分别为 \(\sqrt{2}\) 和 \(\sqrt{6}\)。
+将 \(v,w_1,w_2\) 分别单位化后依次作为列向量，得到酉阵
+\[
+U=\begin{pmatrix}
+\frac{1}{\sqrt{3}}&\frac{1}{\sqrt{2}}&\frac{1}{\sqrt{6}}\\
+\frac{i}{\sqrt{3}}&0&-\frac{2i}{\sqrt{6}}\\
+\frac{1}{\sqrt{3}}&-\frac{1}{\sqrt{2}}&\frac{1}{\sqrt{6}}
+\end{pmatrix}.
+\]
+由各列对应的特征值可得
+\[
+U^{-1}HU=U^HHU=\operatorname{diag}(2,-1,-1).
+\]
+

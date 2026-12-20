@@ -3,316 +3,1740 @@
 特征向量均指所列特征空间中的非零向量；实矩阵有非实特征值时，在复数域中列出对应空间。
 
 \exercise{1}
-判断三个给定变换是否线性。
+判断下列变换 \(\mathcal A\) 哪些是线性的，哪些不是线性的。
+
+（1）在 \(\mathbb R^2\) 中，\(\mathcal A(x,y)^T=(x+y,x^2)^T\)。
+
+（2）在 \(\mathbb R^3\) 中，\(\mathcal A(x,y,z)^T=(3x-2y+z,0,x+2y)^T\)。
+
+（3）在 \(\mathbb R^3\) 中，\(\mathcal A(x,y,z)^T=(x-y,z,x+1)^T\)。
 \solution
-（1）$(x,y)\mapsto(x+y,x^2)$ 不保持数乘：在 $(1,0)$ 处，先乘 $2$ 与后乘 $2$ 的第二坐标分别为 $4,2$。
-（2）$(x,y,z)\mapsto(3x-2y+z,0,x+2y)$ 是乘以固定矩阵 $\m{3&-2&1\\0&0&0\\1&2&0}$，所以保持组合。
-（3）$(x,y,z)\mapsto(x-y,z,x+1)$ 把零向量变为 $(0,0,1)$，故非线性。
+（1）取 \(\bm u=(1,0)^T\)，则
+\[
+\mathcal A(2\bm u)=(2,4)^T,\qquad
+2\mathcal A(\bm u)=2(1,1)^T=(2,2)^T.
+\]
+两者不相等，故该变换不保持数乘，不是线性变换。
+
+（2）把各分量中 \(x,y,z\) 的系数依次排成矩阵的各行，得
+\[
+\mathcal A\begin{pmatrix}x\\y\\z\end{pmatrix}
+=\begin{pmatrix}3&-2&1\\0&0&0\\1&2&0\end{pmatrix}
+\begin{pmatrix}x\\y\\z\end{pmatrix}.
+\]
+记上式中的矩阵为 \(A\)。对任意 \(\bm u,\bm v\in\mathbb R^3\) 和 \(a,b\in\mathbb R\)，有
+\[
+\begin{aligned}
+\mathcal A(a\bm u+b\bm v)
+&=A(a\bm u+b\bm v)\\
+&=aA\bm u+bA\bm v\\
+&=a\mathcal A(\bm u)+b\mathcal A(\bm v).
+\end{aligned}
+\]
+故该变换是线性变换。
+
+（3）若 \(\mathcal A\) 是线性变换，则由数乘性质有
+\(\mathcal A(\bm 0)=\mathcal A(0\bm 0)=0\mathcal A(\bm 0)=\bm 0\)。
+但代入 \(x=y=z=0\) 得
+\[
+\mathcal A(0,0,0)^T=(0,0,1)^T\ne\bm 0,
+\]
+故该变换不是线性变换。
 
 \exercise{2}
-画出 $(x,y)\mapsto(2x-y,x+y)$ 对方格网及单位圆的作用。
+给定 \(\mathbb{R}^2\) 上的线性变换 \(\mathcal A(x,y)^T=(2x-y,x+y)^T\)。绘制图形，观察 \(\mathcal A\) 将四边形网格变成什么图形？将单位圆变为什么图形？
 \solution
-记像坐标为 $(X,Y)$。两组网格直线分别沿 $(2,1),(-1,1)$；行列式为 $3$，方向不平行，故方格成为平行四边形。由逆关系 $x=(X+Y)/3,\ y=(-X+2Y)/3$，圆的像为椭圆 $2X^2-2XY+5Y^2=9$。
+记像点的坐标为 \((u,v)\)。由
+\[
+u=2x-y,\qquad v=x+y
+\]
+解得
+\[
+x=\frac{u+v}{3},\qquad y=\frac{2v-u}{3}.
+\]
+于是方格网中两组直线 \(x=m\) 和 \(y=n\)（\(m,n\) 为整数）分别变成
+\[
+u+v=3m,\qquad 2v-u=3n.
+\]
+每组直线仍相互平行。原来单位方格的两条邻边向量 \((1,0)^T,(0,1)^T\) 分别变成 \((2,1)^T,(-1,1)^T\)。因此，原点处的单位方格变成依次以
+\[
+(0,0),\quad (2,1),\quad (1,2),\quad (-1,1)
+\]
+为顶点的平行四边形。其余方格都是这个单位方格的平移，故所得网格由全等的平行四边形组成。
+
+将 \(x,y\) 的表达式代入单位圆方程 \(x^2+y^2=1\)，得
+\[
+(u+v)^2+(2v-u)^2=9,
+\]
+即
+\[
+2u^2-2uv+5v^2=9.
+\]
+左端的两个平方项仅在原点同时为零，故该二次型正定。单位圆的像是以原点为中心的椭圆，因含有交叉项，椭圆的两条轴均与坐标轴斜交。
+变换可逆且保持直线和线段，所以任意四边形网格仍变为四边形网格。下图以单位方格网为例，两图分别按各自的单位刻度绘制。
 \begin{center}
-\begin{tikzpicture}[scale=.85]
-\draw[gray!45] (-2,-2) grid (2,2);
-\draw[->] (-2.3,0)--(2.3,0) node[right] {$x$};
-\draw[->] (0,-2.15)--(0,2.15) node[above] {$y$};
-\draw[thick] (0,0) circle (1);
-\begin{scope}[xshift=7.25cm]
-\begin{scope}[cm={2,1,-1,1,(0,0)},scale=.62]
-\foreach \i in {-2,-1,0,1,2}{
-\draw[gray!45] (\i,-2)--(\i,2);
-\draw[gray!45] (-2,\i)--(2,\i);
-}
-\draw[thick] (0,0) circle (1);
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[scale=1.12]
+\fill[orange!30] (0,0) rectangle (1,1);
+\draw[gray!65] (-2,-2) grid (2,2);
+\draw[->] (-2.3,0)--(2.4,0) node[right] {$x$};
+\draw[->] (0,-2.25)--(0,2.32) node[above] {$y$};
+\draw[blue!65!black,very thick] (0,0) circle (1);
+\node[below left] at (0,0) {$O$};
+\node[below right] at (1,0) {$1$};
+\node[above left] at (0,1) {$1$};
 \end{scope}
-\draw[->] (-4,0)--(4,0) node[right] {$X$};
-\draw[->] (0,-2.6)--(0,2.65) node[above] {$Y$};
+\begin{scope}[xshift=7.65cm,scale=.61]
+\fill[orange!30] (0,0)--(2,1)--(1,2)--(-1,1)--cycle;
+\foreach \k in {-2,-1,0,1,2}{
+ \draw[gray!65] ({2*\k+2},{\k-2})--({2*\k-2},{\k+2});
+ \draw[gray!65] ({-4-\k},{-2+\k})--({4-\k},{2+\k});
+}
+\draw[->] (-6.35,0)--(6.5,0) node[right] {$u$};
+\draw[->] (0,-4.3)--(0,4.35) node[above] {$v$};
+\foreach \k in {-6,...,6}{\draw (\k,.09)--(\k,-.09);}
+\foreach \k in {-4,...,4}{\draw (.09,\k)--(-.09,\k);}
+\draw[blue!65!black,very thick] plot[domain=0:360,samples=161] ({2*cos(\x)-sin(\x)},{cos(\x)+sin(\x)});
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$1$};
+\node[left] at (0,1) {$1$};
 \end{scope}
 \end{tikzpicture}
+
+{\small 橙色区域为同一个单位方格及其像，蓝线为单位圆及其像。}
 \end{center}
-右图坐标单位统一缩短至左图的 $0.62$ 倍，便于并排显示。
 
 \exercise{3}
-求关于 $\sin\theta\,x-\cos\theta\,y=0$ 的反射。
+在平面直角坐标系中，求关于直线 \(\sin(\theta)x-\cos(\theta)y=0\) 的对称变换。
 \solution
-沿线单位向量为 $u=(\cos\theta,\sin\theta)^T$。保持投影 $uu^Tx$，取反正交分量 $x-uu^Tx$，得到
-$2uu^T-I=\m{\cos2\theta&\sin2\theta\\\sin2\theta&-\cos2\theta}$。
+由直线方程可取单位法向量 \(\bm n=(\sin\theta,-\cos\theta)^T\)。任取 \(\bm v=(x,y)^T\)，它在法向上的投影为
+\[
+(\bm n^T\bm v)\bm n=(x\sin\theta-y\cos\theta)\bm n.
+\]
+从 \(\bm v\) 中减去这一投影，得到沿直线的分量。作对称变换时保留该分量，再加上法向投影的相反向量，故
+\[
+\begin{aligned}
+\mathcal A\bm v
+&=\bm v-2(\bm n^T\bm v)\bm n\\
+&=\begin{pmatrix}
+1-2\sin^2\theta & 2\sin\theta\cos\theta\\
+2\sin\theta\cos\theta & 1-2\cos^2\theta
+\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}\\
+&=\begin{pmatrix}
+x\cos 2\theta+y\sin 2\theta\\
+x\sin 2\theta-y\cos 2\theta
+\end{pmatrix}.
+\end{aligned}
+\]
 
 \exercise{4}
-求沿 $(2,1)$ 扩为两倍、沿 $(1,-2)$ 缩为一半的线性变换。
+求 \(\mathbb R^2\) 中的线性变换 \(\mathcal A\)，使它沿方向 \((2,1)\) 拉伸 \(2\) 倍，沿方向 \((1,-2)\) 压缩 \(2\) 倍。
 \solution
-两方向正交，记为 $u,v$，模平方均为 $5$。分别对两投影乘相应倍数，得 $A=(2uu^T+\tfrac12 vv^T)/5=\frac1{10}\m{17&6\\6&8}$。
+取 \(\bm u=(2,1)^T,\ \bm v=(1,-2)^T\)。这两个非零向量相互垂直，构成 \(\mathbb R^2\) 的一组正交基。由题意，
+\[
+\mathcal A\bm u=2\bm u,\qquad
+\mathcal A\bm v=\frac12\bm v.
+\]
+将任意向量 \(\bm x=(x,y)^T\) 写成 \(\bm x=a\bm u+b\bm v\)。两边分别与 \(\bm u,\bm v\) 作内积，得
+\[
+a=\frac{\bm u^T\bm x}{\bm u^T\bm u}=\frac{2x+y}{5},
+\qquad
+b=\frac{\bm v^T\bm x}{\bm v^T\bm v}=\frac{x-2y}{5}.
+\]
+由线性性，
+\[
+\begin{aligned}
+\mathcal A\bm x
+&=2a\bm u+\frac b2\bm v\\
+&=\frac{2(2x+y)}5\begin{pmatrix}2\\1\end{pmatrix}
+ +\frac{x-2y}{10}\begin{pmatrix}1\\-2\end{pmatrix}\\
+&=\frac1{10}\begin{pmatrix}17x+6y\\6x+8y\end{pmatrix}.
+\end{aligned}
+\]
+因此所求变换在标准基下的矩阵为
+\[
+A=\frac1{10}\begin{pmatrix}17&6\\6&8\end{pmatrix}.
+\]
 
 \exercise{5}
-证明任一平面可逆线性变换可分解为坐标轴伸缩、反射和旋转。
+证明：\(\mathbb R^2\) 上的可逆线性变换可以分解为关于坐标轴的伸缩、反射及旋转变换的复合。
 \solution
-令其矩阵为 $A$。对称阵 $A^TA$ 的二阶特征方程判别式为 $(g_{11}-g_{22})^2+4g_{12}^2\ge0$，可取两个单位正交特征向量 $v_1,v_2$；重根时矩阵为数量阵。因 $A$ 可逆，每个特征值 $\lambda_i=|Av_i|^2>0$。令 $u_i=Av_i/\sqrt{\lambda_i}$，两者内积为 $v_1^TA^TAv_2/\sqrt{\lambda_1\lambda_2}=0$。以这两组向量为列组成 $U,V$，就有 $A=U\diag(\sqrt{\lambda_1},\sqrt{\lambda_2})V^T$。二阶正交阵的首列为 $(\cos\phi,\sin\phi)$，次列只能是 $(-\sin\phi,\cos\phi)$ 或其相反向量，故是旋转或旋转和坐标轴反射的复合。
+设所给变换在标准基下的矩阵为 \(A\)。由于 \(A\) 可逆，对任意非零向量 \(x\) 都有
+\[
+x^T A^T A x=(Ax)^T(Ax)>0.
+\]
+故 \(A^T A\) 是实对称正定矩阵。取正交矩阵 \(V\)，使
+\[
+V^T A^T A V=
+\begin{pmatrix}
+\lambda_1&0\\0&\lambda_2
+\end{pmatrix},
+\qquad \lambda_1,\lambda_2>0.
+\]
+这说明 \(AV\) 的两个列向量互相垂直，长度分别为 \(\sqrt{\lambda_1}\) 和 \(\sqrt{\lambda_2}\)。令
+\[
+D=\begin{pmatrix}
+\sqrt{\lambda_1}&0\\0&\sqrt{\lambda_2}
+\end{pmatrix},\qquad U=AVD^{-1}.
+\]
+右乘 \(D^{-1}\) 恰好把这两个列向量分别单位化，故 \(U\) 为正交矩阵。于是
+\[
+A=UDV^T.
+\]
+其中 \(D\) 表示沿 \(x\) 轴和 \(y\) 轴分别伸缩 \(\sqrt{\lambda_1}\) 倍和 \(\sqrt{\lambda_2}\) 倍。
+
+再看任一二阶正交矩阵 \(Q\)。设其第一列为 \((\cos\theta,\sin\theta)^T\)，则第二列为与它垂直的单位向量，只能取 \(\pm(-\sin\theta,\cos\theta)^T\)。因此
+\[
+Q=R_\theta\quad\text{或}\quad Q=R_\theta F,
+\qquad
+R_\theta=\begin{pmatrix}
+\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta
+\end{pmatrix},\quad
+F=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+这里 \(R_\theta\) 表示绕原点旋转 \(\theta\) 角，\(F\) 表示关于 \(x\) 轴的反射。将这一结论分别用于 \(V^T\) 和 \(U\)，便知依次施行 \(V^T,D,U\) 所表示的变换，即可用题述三类变换的复合得到原变换。
 
 \exercise{6}
-求关于平面 $x+2y+3z=0$ 的反射。
+在三维几何空间的直角坐标系中，求关于平面 \(x+2y+3z=0\) 的对称变换。
 \solution
-法向量 $n=(1,2,3)^T$ 有 $n^Tn=14$。从原向量减去两倍的法向投影，得矩阵
-$I-2nn^T/14=\frac17\m{6&-2&-3\\-2&3&-6\\-3&-6&-2}$。
+设任意点 \(P\) 的位置向量为 \(\bm p=(x,y,z)^T\)。已知平面的一个法向量为 \(\bm n=(1,2,3)^T\)，故从 \(P\) 向该平面所作垂线的垂足 \(H\) 的位置向量可写为
+\[
+\bm h=\bm p-t\bm n=(x-t,y-2t,z-3t)^T.
+\]
+将 \(H\) 的坐标代入平面方程，得
+\[
+(x-t)+2(y-2t)+3(z-3t)=0,
+\qquad t=\frac{x+2y+3z}{14}.
+\]
+由于 \(H\) 是 \(P\) 与其对称点的中点，所求对称变换为
+\[
+\begin{aligned}
+\mathcal A\bm p
+&=2\bm h-\bm p
+=\bm p-\frac{x+2y+3z}{7}\bm n\\
+&=\frac17
+\begin{pmatrix}
+6&-2&-3\\
+-2&3&-6\\
+-3&-6&-2
+\end{pmatrix}
+\begin{pmatrix}x\\y\\z\end{pmatrix}.
+\end{aligned}
+\]
 
 \exercise{7}
-求关于直线 $z=2y=3x$ 的空间对称变换。
+在三维几何空间的直角坐标系中，求关于直线 \(z=2y=3x\) 的对称变换。
 \solution
-方向向量 $v=(2,3,6)^T$，模平方 $49$。保持沿直线的分量，反向垂直分量，得
-$2vv^T/49-I=\frac1{49}\m{-41&12&24\\12&-31&36\\24&36&23}$。
+令 \(z=2y=3x=6t\)，则直线上的点可写成 \((2t,3t,6t)^T\)，故可取方向向量 \(\bm d=(2,3,6)^T\)。设点 \(\bm p=(x,y,z)^T\) 在直线上的垂足为 \(\bm h=t\bm d\)。由 \(\bm p-\bm h\) 与 \(\bm d\) 垂直，得
+\[
+0=\bm d^T(\bm p-t\bm d)=2x+3y+6z-49t,
+\qquad t=\frac{2x+3y+6z}{49}.
+\]
+由于 \(\bm h\) 是 \(\bm p\) 与其对称点的中点，所求变换为
+\[
+\begin{aligned}
+\mathcal A\bm p
+&=2\bm h-\bm p
+=\frac{2(2x+3y+6z)}{49}\begin{pmatrix}2\\3\\6\end{pmatrix}
+-\begin{pmatrix}x\\y\\z\end{pmatrix}\\
+&=\frac1{49}\begin{pmatrix}
+-41&12&24\\
+12&-31&36\\
+24&36&23
+\end{pmatrix}\begin{pmatrix}x\\y\\z\end{pmatrix}.
+\end{aligned}
+\]
 
 \exercise{8}
-求绕 $(1,-1,1)^T$ 所指方向逆时针转 $30^\circ$ 的变换。
+在三维几何空间的直角坐标系中，求绕单位向量 \(\bm e=(1,-1,1)^T\) 逆时针旋转 \(30^\circ\) 角的变换。
 \solution
-教材称该向量为单位向量，其模实际为 $\sqrt3$。取 $u=(1,-1,1)^T/\sqrt3$，从其正端朝原点看逆时针。令 $c=\sqrt3/2$，沿轴投影保持，垂直分量旋转，因此
+题给向量 \(\bm e\) 的长度为 \(\sqrt3\)，故取同方向的单位向量
 \[
-Ax=cx+(1-c)u(u^Tx)+\tfrac12(u\times x),\qquad
-A=cI+(1-c)uu^T+\frac1{2\sqrt3}\m{0&-1&-1\\1&0&-1\\1&1&0}.
+\bm u=\frac{\bm e}{\|\bm e\|}=\frac1{\sqrt3}(1,-1,1)^T.
 \]
+从 \(\bm u\) 所指的一侧看向原点，规定逆时针为正向。将任意向量 \(\bm x=(x,y,z)^T\) 分解为沿轴和垂直于轴的两部分
+\[
+\bm x_{\parallel}=(\bm u^T\bm x)\bm u,\qquad
+\bm x_{\perp}=\bm x-\bm x_{\parallel}.
+\]
+旋转时 \(\bm x_{\parallel}\) 保持不变。在垂直于轴的平面内，将 \(\bm x_{\perp}\) 逆时针旋转 \(90^\circ\) 得到
+\(\bm u\times\bm x_{\perp}=\bm u\times\bm x\)。因此旋转 \(30^\circ\) 后有
+\[
+\begin{aligned}
+\mathcal A\bm x
+&=\bm x_{\parallel}+\cos30^\circ\,\bm x_{\perp}
+  +\sin30^\circ\,(\bm u\times\bm x)\\
+&=\frac{\sqrt3}{2}\bm x
+  +\left(1-\frac{\sqrt3}{2}\right)\bm u\bm u^T\bm x
+  +\frac12(\bm u\times\bm x).
+\end{aligned}
+\]
+由
+\[
+\bm u\bm u^T=\frac13
+\begin{pmatrix}1&-1&1\\-1&1&-1\\1&-1&1\end{pmatrix},
+\qquad
+\bm u\times\bm x=\frac1{\sqrt3}
+\begin{pmatrix}0&-1&-1\\1&0&-1\\1&1&0\end{pmatrix}\bm x,
+\]
+代入并合并同类项，得所求变换
+\[
+\mathcal A\bm x=R\bm x,\qquad
+R=\frac13\begin{pmatrix}
+1+\sqrt3&-1&1-\sqrt3\\
+\sqrt3-1&1+\sqrt3&-1\\
+1&\sqrt3-1&1+\sqrt3
+\end{pmatrix}.
+\]
+若从相反的一侧看向原点仍要求逆时针旋转 \(30^\circ\)，则在上述约定下旋转角为 \(-30^\circ\)，所求矩阵为 \(R^{-1}=R^T\)。
 
 \exercise{9}
-求沿 $(1,1,0),(1,-1,1),(1,-1,-2)$ 分别乘 $2,1/2,3$ 的变换。
+求 \(\mathbb R^3\) 中的线性变换 \(\mathcal A\)，使它沿方向 \((1,1,0)\) 拉伸 \(2\) 倍，沿方向 \((1,-1,1)\) 压缩 \(2\) 倍，沿方向 \((1,-1,-2)\) 拉伸 \(3\) 倍。
 \solution
-记三个方向为 $u,v,w$。它们两两正交且模平方为 $2,3,6$，所以
+取三个方向向量
 \[
-A=uu^T+\tfrac16vv^T+\tfrac12ww^T
-=\tfrac16\m{10&2&-5\\2&10&5\\-5&5&13}.
+\bm u_1=(1,1,0)^T,\quad
+\bm u_2=(1,-1,1)^T,\quad
+\bm u_3=(1,-1,-2)^T.
 \]
-分别对 $u,v,w$ 相乘，正交性使另两项消失，得到所要求的三个倍数。
+它们两两正交，且长度的平方依次为 \(2,3,6\)，故构成 \(\mathbb R^3\) 的一组正交基。由题意，
+\[
+\mathcal A\bm u_1=2\bm u_1,\qquad
+\mathcal A\bm u_2=\tfrac12\bm u_2,\qquad
+\mathcal A\bm u_3=3\bm u_3.
+\]
+设 \(\bm x=(x,y,z)^T=a\bm u_1+b\bm u_2+c\bm u_3\)。等式两边分别与三个基向量作内积，得
+\[
+a=\frac{x+y}{2},\qquad
+b=\frac{x-y+z}{3},\qquad
+c=\frac{x-y-2z}{6}.
+\]
+由线性性，所求变换为
+\[
+\begin{aligned}
+\mathcal A\bm x
+&=2a\bm u_1+\tfrac12 b\bm u_2+3c\bm u_3\\
+&=(x+y)\bm u_1+\frac{x-y+z}{6}\bm u_2
+  +\frac{x-y-2z}{2}\bm u_3\\
+&=\frac16
+\begin{pmatrix}
+10&2&-5\\
+2&10&5\\
+-5&5&13
+\end{pmatrix}
+\begin{pmatrix}x\\y\\z\end{pmatrix}.
+\end{aligned}
+\]
 
 \exercise{10}
-证明三维可逆线性变换把平面映为平面，把平行平面映为平行平面。
+证明三维几何空间中的可逆线性变换将平面变为平面，平行平面变为平行平面。
 \solution
-把平面写为 $p+\langle u,v\rangle$，$u,v$ 无关。像为 $Ap+\langle Au,Av\rangle$，可逆性保证 $Au,Av$ 仍无关，所以是平面。平行平面的方向空间相同，像也有同一方向空间；若原平面互异，单射性又保证像不重合。
+设 \(\mathcal A\) 是三维几何空间中的可逆线性变换。取定原点，用位置向量表示点。在任意平面 \(\Pi\) 上取一点 \(\bm p\) 和两个线性无关的方向向量 \(\bm u,\bm v\)，则
+\[
+\Pi=\{\bm p+s\bm u+t\bm v\mid s,t\in\mathbb R\}.
+\]
+由线性性，平面上各点的像恰好组成集合
+\[
+\mathcal A(\Pi)
+=\{\mathcal A\bm p+s\mathcal A\bm u+t\mathcal A\bm v
+\mid s,t\in\mathbb R\}.
+\]
+若 \(a\mathcal A\bm u+b\mathcal A\bm v=\bm 0\)，则
+\(\mathcal A(a\bm u+b\bm v)=\bm 0\)。两边作用 \(\mathcal A^{-1}\)，得
+\(a\bm u+b\bm v=\bm 0\)，故 \(a=b=0\)。于是 \(\mathcal A\bm u,\mathcal A\bm v\) 线性无关，\(\mathcal A(\Pi)\) 是过 \(\mathcal A\bm p\)、以这两个向量为方向向量的平面。
+
+再设平面 \(\Pi'\) 与 \(\Pi\) 平行且不重合。在 \(\Pi'\) 上取一点 \(\bm q\)，则 \(\Pi'\) 也可取 \(\bm u,\bm v\) 为方向向量，所以
+\[
+\mathcal A(\Pi')
+=\{\mathcal A\bm q+s\mathcal A\bm u+t\mathcal A\bm v
+\mid s,t\in\mathbb R\}.
+\]
+两个像平面有相同的方向向量组。若它们有公共点，则存在 \(\bm x\in\Pi\) 和 \(\bm y\in\Pi'\)，使得 \(\mathcal A\bm x=\mathcal A\bm y\)。由可逆性得 \(\bm x=\bm y\)，与原来两平面没有公共点矛盾。因此两个像平面仍互相平行。
 
 \exercise{11}
-求 $(x,y,z)^T\mapsto(2x+y-z,x+2y+z,4x+5y+z)^T$ 的像、核的基及维数。
+给定 \(\mathbb{R}^3\) 中的线性变换
+\[
+\mathcal{A}(x,y,z)^T=(2x+y-z,x+2y+z,4x+5y+z)^T.
+\]
+求 \(\mathcal{A}\) 的像空间与核空间的维数及一组基。
 \solution
-矩阵第三行为第一行加第二行的两倍，前两行独立，故秩为 $2$。前两列 $(2,1,4)^T,(1,2,5)^T$ 的前两坐标子式为 $3$，故是像空间的基。齐次方程前两式相加给 $y=-x$，代回给 $z=x$，所以核以 $(1,-1,1)^T$ 为基，维数为 $1$。
+记标准基向量的像依次为
+\[
+\bm{a}_1=(2,1,4)^T,\quad
+\bm{a}_2=(1,2,5)^T,\quad
+\bm{a}_3=(-1,1,1)^T.
+\]
+由于 \(\bm{a}_3=\bm{a}_2-\bm{a}_1\)，由线性性得
+\[
+\begin{aligned}
+\mathcal{A}(x,y,z)^T
+&=x\bm{a}_1+y\bm{a}_2+z\bm{a}_3\\
+&=(x-z)\bm{a}_1+(y+z)\bm{a}_2.
+\end{aligned}
+\]
+取 \(z=0\)，让 \(x,y\) 遍历实数，就得到 \(\bm{a}_1,\bm{a}_2\) 的所有线性组合。又因这两个非零向量不成比例，故它们线性无关。因此像空间的维数为 \(2\)，一组基为
+\[
+(2,1,4)^T,\quad (1,2,5)^T.
+\]
+由上述线性无关性，\(\mathcal{A}(x,y,z)^T=\bm{0}\) 当且仅当
+\[
+x-z=0,\qquad y+z=0.
+\]
+令 \(z=t\)，则 \((x,y,z)^T=t(1,-1,1)^T\)，其中 \(t\in\mathbb{R}\)。因此核空间的维数为 \(1\)，一组基为 \((1,-1,1)^T\)。
 
 \exercise{12}
-证明从高维到低维的投影不可逆。
+证明从高维数组空间到低维数组空间的投影变换不是可逆变换。
 \solution
-若定义域维数为 $n$，值域维数为 $m<n$，则表达矩阵最多 $m$ 个主元，故核维数至少 $n-m>0$。不同的输入可以投到同一点，投影不可逆。
+设投影变换为 \(\mathcal P\colon V\to W\)，其中 \(\dim V=n\)，\(\dim W=m\)，且 \(n>m\)。由于像空间 \(\operatorname{Im}\mathcal P\) 是 \(W\) 的子空间，故 \(\dim\operatorname{Im}\mathcal P\le m\)。由维数公式得
+\[
+\dim\ker\mathcal P
+=n-\dim\operatorname{Im}\mathcal P
+\ge n-m>0.
+\]
+因此可取非零向量 \(\bm{x}\in\ker\mathcal P\)。此时
+\[
+\mathcal P(\bm{x})=\bm{0}=\mathcal P(\bm{0}).
+\]
+若 \(\mathcal P\) 有逆变换，则对等式两端施行逆变换便得 \(\bm{x}=\bm{0}\)，与 \(\bm{x}\ne\bm{0}\) 矛盾。故该投影变换不可逆。
 
 \exercise{13}
-求六个矩阵的全部特征值和特征向量。
+求下列矩阵的全部特征值和特征向量。
+\[
+\begin{aligned}
+ (1)\;&\begin{pmatrix}0&a\\-a&0\end{pmatrix}
+ & (2)\;&\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}
+ & (3)\;&\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}\\[4pt]
+ (4)\;&\begin{pmatrix}3&-2&1\\2&-2&2\\3&-6&5\end{pmatrix}
+ & (5)\;&\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}
+ & (6)\;&\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&1&-1&1\end{pmatrix}.
+\end{aligned}
+\]
 \solution
-\begin{enumerate}
-\item $\m{0&a\\-a&0}$ 的特征方程为 $\lambda^2+a^2=0$。若 $a\ne0$，对应 $\lambda=\pm ia$ 的空间为 $\Span(1,\pm i)^T$；$a=0$ 时特征值为 $0$，空间是全平面。
-\item 对 $R=\m{\cos\theta&-\sin\theta\\\sin\theta&\cos\theta}$，当 $\sin\theta\ne0$，特征值 $\cos\theta\pm i\sin\theta$ 的空间为 $\Span(1,\mp i)^T$。否则 $R=(\cos\theta)I$，整个平面为其特征空间。
-\item 矩阵交换第一、第三坐标，保持第二坐标。$\lambda=1$ 时空间为 $\Span\{(1,0,1),(0,1,0)\}$，$\lambda=-1$ 时为 $\Span(1,0,-1)$。
-\item $A=\m{3&-2&1\\2&-2&2\\3&-6&5}$，写 $N=A-2I=(1,2,3)^T(1,-2,1)$，因两因子的内积为零，$N^2=0$，故只有 $\lambda=2$。特征空间为 $x-2y+z=0$，基 $(2,1,0),(-1,0,1)$。
-\item $A=\m{2&1&1\\1&2&1\\1&1&2}=I+ee^T$，$e=(1,1,1)^T$。沿 $e$ 的特征值为 $4$，在 $x+y+z=0$ 的平面上为 $1$，基可取 $(1,-1,0),(0,1,-1)$。
-\item 对 $A=\m{1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&1&-1&1}$ 解 $(A-2I)x=0$，得基 $(1,0,1,0),(1,0,0,1)$。$\im(A-2I)$ 的基为 $u=(-1,1,1,1),v=(1,-1,-1,1)$，有 $Au=-u+v,\ Av=u+v$。该限制的特征方程为 $\lambda^2-2=0$，对应特征向量 $u+(1+\lambda)v$。这四个基向量给全体特征空间。
-\end{enumerate}
+各小题均用 \(A\) 表示所给矩阵，记 \(p_A(\lambda)=\det(\lambda I-A)\)。以下列出每个特征空间 \(E_\lambda\)，其中除零向量以外的所有向量就是对应的全部特征向量。先在复数域上求解。
+
+（1）由
+\[
+p_A(\lambda)=\begin{vmatrix}\lambda&-a\\a&\lambda\end{vmatrix}
+=\lambda^2+a^2
+\]
+知当 \(a\ne0\) 时，两个特征值为 \(\mathrm i a,-\mathrm i a\)。由 \(ay=\lambda x\) 得 \(y=(\lambda/a)x\)，代入第二式 \(-ax=\lambda y\) 即得
+\[
+E_{\mathrm i a}=\operatorname{span}\{(1,\mathrm i)^T\},\qquad
+E_{-\mathrm i a}=\operatorname{span}\{(1,-\mathrm i)^T\}.
+\]
+此时没有实特征值和实特征向量。当 \(a=0\) 时，\(A=0\)，唯一的特征值为 \(0\)（二重），任意非零二元列向量都是特征向量。
+
+（2）记 \(c=\cos\theta,\ s=\sin\theta\)，则
+\[
+p_A(\lambda)=(\lambda-c)^2+s^2.
+\]
+当 \(s\ne0\) 时，特征值为 \(c\pm\mathrm i s\)。由第一行方程 \(sy=(c-\lambda)x\) 得 \(y=\mp\mathrm i x\)，此时第二行方程 \(sx=(\lambda-c)y\) 也成立。因此
+\[
+E_{c+\mathrm i s}=\operatorname{span}\{(1,-\mathrm i)^T\},\qquad
+E_{c-\mathrm i s}=\operatorname{span}\{(1,\mathrm i)^T\}.
+\]
+此时没有实特征值和实特征向量。当 \(\theta=k\pi\)（\(k\) 为整数）时，\(A=(-1)^k I\)，唯一的特征值为 \((-1)^k\)（二重），任意非零二元列向量都是特征向量。
+
+（3）按第二行展开得
+\[
+p_A(\lambda)=(\lambda-1)(\lambda^2-1)
+=(\lambda-1)^2(\lambda+1).
+\]
+特征方程组为 \(z=\lambda x,\ y=\lambda y,\ x=\lambda z\)。当 \(\lambda=1\) 时，\(x=z\)，\(y\) 任意。当 \(\lambda=-1\) 时，\(x=-z,\ y=0\)。故
+\[
+E_1=\operatorname{span}\{(1,0,1)^T,(0,1,0)^T\},\qquad
+E_{-1}=\operatorname{span}\{(1,0,-1)^T\}.
+\]
+
+（4）注意到
+\[
+A-2I=\begin{pmatrix}1&-2&1\\2&-4&2\\3&-6&3\end{pmatrix}.
+\]
+令 \(t=\lambda-2\)。在 \(tI-(A-2I)\) 的行列式中，将第二、三行分别减去第一行的 \(2,3\) 倍，得
+\[
+p_A(\lambda)=
+\begin{vmatrix}t-1&2&-1\\-2t&t&0\\-3t&0&t\end{vmatrix}
+=t^2(t-1+4-3)=t^3.
+\]
+故唯一的特征值为 \(2\)（三重）。由 \((A-2I)(x,y,z)^T=0\) 得 \(x=2y-z\)，所以
+\[
+E_2=\operatorname{span}\{(2,1,0)^T,(-1,0,1)^T\}.
+\]
+这个三重特征值只有两个线性无关的特征向量可取作特征空间的基。
+
+（5）令 \(u=x+y+z\)，则特征方程组为
+\[
+(\lambda-1)x=(\lambda-1)y=(\lambda-1)z=u.
+\]
+若 \(\lambda=1\)，只需 \(x+y+z=0\)。若 \(\lambda\ne1\)，则 \(x=y=z\ne0\)，由 \((\lambda-1)x=3x\) 得 \(\lambda=4\)。因此
+\[
+E_1=\operatorname{span}\{(1,0,-1)^T,(0,1,-1)^T\},\qquad
+E_4=\operatorname{span}\{(1,1,1)^T\}.
+\]
+上列三个基向量线性无关，故 \(p_A(\lambda)=(\lambda-1)^2(\lambda-4)\)。
+
+（6）设特征向量为 \((x,y,z,w)^T\)。把 \(A\bm{x}=\lambda\bm{x}\) 的第二式减去第三式，第四式减去第二式，分别得
+\[
+(\lambda-2)(y-z)=0,\qquad \lambda(w-y)=2w.
+\]
+当 \(\lambda=2\) 时，第二个等式给出 \(y=0\)，再由第一行得 \(x=z+w\)，其余各行均满足。因此
+\[
+E_2=\operatorname{span}\{(1,0,1,0)^T,(1,0,0,1)^T\}.
+\]
+当 \(\lambda\ne2\) 时，必有 \(y=z\)。保留第一、二、四行，得
+\[
+\lambda x=x+2y+w,\qquad \lambda y=x-w,\qquad
+\lambda w=x+w.
+\]
+要有非零解，必须且只需
+\[
+\begin{aligned}
+0&=\begin{vmatrix}\lambda-1&-2&-1\\-1&\lambda&1\\-1&0&\lambda-1\end{vmatrix}\\
+&=\lambda(\lambda-1)^2-2(\lambda-2)-\lambda
+=(\lambda-2)(\lambda^2-2).
+\end{aligned}
+\]
+故另两个特征值为 \(\sqrt2,-\sqrt2\)。由后两式得 \(x=(\lambda-1)w\)，且 \(y=z=(\lambda-2)w/\lambda=(1-\lambda)w\)。所以
+\[
+\begin{aligned}
+E_{\sqrt2}&=\operatorname{span}\{(\sqrt2-1,1-\sqrt2,1-\sqrt2,1)^T\},\\
+E_{-\sqrt2}&=\operatorname{span}\{(-\sqrt2-1,1+\sqrt2,1+\sqrt2,1)^T\}.
+\end{aligned}
+\]
+三个特征空间的维数之和为 \(4\)，故 \(2\) 是二重根，\(\sqrt2,-\sqrt2\) 都是单根。
+
+若只求实特征向量，则（1）（2）中数量矩阵的情形取任意非零实二元列向量，（3）至（6）中各组基向量取所有非零的实线性组合即可。
 
 \exercise{14}
-求 $A=\m{3&2\\2&1}$ 把单位圆映成的椭圆的半轴及面积。
+给定 \(\mathbb{R}^2\) 上的线性变换 \(\mathcal{A}(x,y)^T=(3x+2y,2x+y)^T\)。\(\mathcal{A}\) 将单位圆 \(C\) 映射为椭圆 \(C'\)。求椭圆 \(C'\) 的长短半轴方向与长度，以及椭圆的面积。
 \solution
-$\det(\lambda I-A)=\lambda^2-4\lambda-1$，故 $\lambda_{\pm}=2\pm\sqrt5$，对应方向可取 $(2,\lambda_\pm-3)$。两方向正交；在归一化方向下单位圆的两个坐标分别乘 $\lambda_\pm$，故长、短半轴分别为 $2+\sqrt5,\sqrt5-2$。面积为 $\pi(2+\sqrt5)(\sqrt5-2)=\pi$，也与 $|\det A|\pi$ 相同。
+变换 \(\mathcal{A}\) 在标准基下的矩阵为 \(A=\begin{pmatrix}3&2\\2&1\end{pmatrix}\)。由
+\[
+\det(\lambda I-A)=(\lambda-3)(\lambda-1)-4
+=\lambda^2-4\lambda-1
+\]
+得特征值 \(\lambda_1=2+\sqrt5\)，\(\lambda_2=2-\sqrt5\)。由特征方程组的第一式 \(2y=(\lambda-3)x\)，取 \(x=2\)，得对应的特征向量
+\[
+\bm v_1=(2,\sqrt5-1)^T,\qquad
+\bm v_2=(2,-\sqrt5-1)^T.
+\]
+由于 \(\bm v_1^T\bm v_2=4-(\sqrt5-1)(\sqrt5+1)=0\)，将两向量分别单位化，得一组正交单位基 \(\bm e_i=\bm v_i/\|\bm v_i\|\)（\(i=1,2\)）。
+
+单位圆上任一点可写成 \(\bm p=s\bm e_1+t\bm e_2\)，其中 \(s^2+t^2=1\)。其像为
+\[
+\mathcal A\bm p=(2+\sqrt5)s\bm e_1+(2-\sqrt5)t\bm e_2.
+\]
+记像点在这组基下的坐标为 \((u,v)^T\)，则 \(u=(2+\sqrt5)s\)，\(v=(2-\sqrt5)t\)。消去 \(s,t\)，得椭圆 \(C'\) 的方程
+\[
+\frac{u^2}{(2+\sqrt5)^2}+\frac{v^2}{(\sqrt5-2)^2}=1.
+\]
+故长半轴沿 \((2,\sqrt5-1)^T\) 方向，长为 \(2+\sqrt5\)。短半轴沿 \((2,-\sqrt5-1)^T\) 方向，长为 \(|2-\sqrt5|=\sqrt5-2\)。椭圆面积为
+\[
+S=\pi(2+\sqrt5)(\sqrt5-2)=\pi.
+\]
 
 \exercise{15}
-证明可逆矩阵和其逆的对应特征向量相同、特征值互为倒数。
+设 \(A\) 是可逆方阵。证明若 \(\lambda\) 是 \(A\) 的一个特征值，则 \(\lambda^{-1}\) 是 \(A^{-1}\) 的特征值，且对应的特征向量相同。
 \solution
-设 $Ax=\lambda x,x\ne0$。因 $A$ 可逆，$\lambda$ 不能为零。左乘 $A^{-1}$ 后得 $A^{-1}x=\lambda^{-1}x$；反过来同样乘 $A$，两特征空间相同。
+由 \(\lambda\) 是 \(A\) 的特征值，存在非零向量 \(\bm{x}\) 使得
+\[
+A\bm{x}=\lambda\bm{x}.
+\]
+若 \(\lambda=0\)，则 \(A\bm{x}=\bm{0}\)。由 \(A\) 可逆得 \(\bm{x}=\bm{0}\)，矛盾。因此 \(\lambda\ne 0\)。
+
+在上式两边左乘 \(A^{-1}\)，得 \(\bm{x}=\lambda A^{-1}\bm{x}\)，即
+\[
+A^{-1}\bm{x}=\lambda^{-1}\bm{x}.
+\]
+因为 \(\bm{x}\ne\bm{0}\)，所以 \(\lambda^{-1}\) 是 \(A^{-1}\) 的特征值，且 \(A\) 的属于 \(\lambda\) 的每个特征向量都是 \(A^{-1}\) 的属于 \(\lambda^{-1}\) 的特征向量。
+
+反过来，若 \(\bm{y}\ne\bm{0}\) 且 \(A^{-1}\bm{y}=\lambda^{-1}\bm{y}\)，两边左乘 \(A\) 得 \(\bm{y}=\lambda^{-1}A\bm{y}\)，即 \(A\bm{y}=\lambda\bm{y}\)。故两者对应的特征向量完全相同。
 
 \exercise{16}
-证明若 $Ax=\lambda_0x,x\ne0$，则 $f(A)x=f(\lambda_0)x$。
+设 \(A\) 为方阵，\(f(\lambda)\) 为多项式。证明：如果 \(\lambda_0\) 是 \(A\) 的特征值，则 \(f(\lambda_0)\) 是 \(f(A)\) 的特征值；且如果 \(\bm{x}\) 是属于 \(\lambda_0\) 的特征向量，则 \(\bm{x}\) 也是矩阵 \(f(A)\) 的属于特征值 \(f(\lambda_0)\) 的特征向量。
 \solution
-归纳有 $A^jx=\lambda_0^jx$，其中 $j=0$ 时两边均为 $x$。按多项式系数线性组合得所求，$x$ 非零保证 $f(\lambda_0)$ 确为特征值。
+由于 \(\lambda_0\) 是 \(A\) 的特征值，可任取一个属于 \(\lambda_0\) 的特征向量 \(\bm{x}\)，于是 \(\bm{x}\ne\bm{0}\) 且 \(A\bm{x}=\lambda_0\bm{x}\)。
+
+先证对一切正整数 \(k\)，都有 \(A^k\bm{x}=\lambda_0^k\bm{x}\)。当 \(k=1\) 时等式成立。若对某个正整数 \(k\) 等式成立，则
+\[
+A^{k+1}\bm{x}
+=A(\lambda_0^k\bm{x})
+=\lambda_0^k A\bm{x}
+=\lambda_0^{k+1}\bm{x}.
+\]
+由数学归纳法，等式对一切正整数 \(k\) 成立。
+
+写出 \(f(\lambda)=a_0+\sum_{k=1}^{m}a_k\lambda^k\)。由于常数项 \(a_0\) 在 \(f(A)\) 中对应 \(a_0I\)，故
+\[
+\begin{aligned}
+f(A)\bm{x}
+&=\left(a_0I+\sum_{k=1}^{m}a_kA^k\right)\bm{x}\\
+&=a_0\bm{x}+\sum_{k=1}^{m}a_k\lambda_0^k\bm{x}\\
+&=f(\lambda_0)\bm{x}.
+\end{aligned}
+\]
+因为 \(\bm{x}\ne\bm{0}\)，所以 \(f(\lambda_0)\) 是 \(f(A)\) 的特征值，且任一属于 \(\lambda_0\) 的 \(A\) 的特征向量 \(\bm{x}\) 都是 \(f(A)\) 属于 \(f(\lambda_0)\) 的特征向量。
 
 \exercise{17}
-若 $p_A(t)=(t-1)^2(t-2)$，求 $3A+2I$ 的特征值及行列式。
+设三阶方阵 \(A\) 的特征多项式为 \(p_A(\lambda)=(\lambda-1)^2(\lambda-2)\)。求方阵 \(3A+2I\) 的特征值与行列式。
 \solution
-其特征多项式为 $3^3p_A((t-2)/3)=(t-5)^2(t-8)$，故特征值 $5,5,8$，行列式为 $5^2\cdot8=200$。
+记 \(B=3A+2I\)。为求出各特征值的代数重数，直接计算 \(B\) 的特征多项式。由
+\[
+\lambda I-B=3\left(\frac{\lambda-2}{3}I-A\right)
+\]
+得
+\[
+\begin{aligned}
+p_B(\lambda)
+&=\det(\lambda I-B)\\
+&=3^3p_A\left(\frac{\lambda-2}{3}\right)\\
+&=27\left(\frac{\lambda-2}{3}-1\right)^2
+       \left(\frac{\lambda-2}{3}-2\right)\\
+&=(\lambda-5)^2(\lambda-8).
+\end{aligned}
+\]
+因此 \(3A+2I\) 的特征值为 \(5\)（二重）和 \(8\)（一重）。又因 \(B\) 为三阶方阵，\(p_B(0)=\det(-B)=-\det B\)，故
+\[
+\det(3A+2I)=-p_B(0)=-(-5)^2(-8)=200.
+\]
 
 \exercise{18}
-证明 $A^2=I$ 时只有 $\pm1$ 可为特征值，以及实反对称阵的特征值为零或纯虚。
+（1）设方阵 \(A\) 满足 \(A^2=I\)，证明 \(A\) 的特征值只能是 \(\pm1\)。
+
+（2）设 \(n\) 阶实方阵 \(A\) 满足 \(A^T=-A\)，证明 \(A\) 的特征值为零或纯虚数。
 \solution
-（1）对特征向量 $x$ 有 $x=A^2x=\lambda^2x$，故 $\lambda^2=1$。（2）在复数域计算。设 $Ax=\lambda x$，则 $\overline x^{\,T}Ax=\lambda\sum_i |x_i|^2$。对左边取共轭并转置标量，得到 $\overline x^{\,T}A^Tx=-\overline x^{\,T}Ax$，因此 $\bar\lambda=-\lambda$。
+（1）设 \(\lambda\) 是 \(A\) 的任一特征值，取相应的特征向量 \(\bm{x}\ne\bm{0}\)。由 \(A\bm{x}=\lambda\bm{x}\) 和 \(A^2=I\)，得
+\[
+\bm{x}=A^2\bm{x}=A(\lambda\bm{x})
+=\lambda A\bm{x}=\lambda^2\bm{x}.
+\]
+于是 \((\lambda^2-1)\bm{x}=\bm{0}\)。因 \(\bm{x}\ne\bm{0}\)，必有 \(\lambda^2=1\)，故 \(\lambda=1\) 或 \(\lambda=-1\)。
+
+（2）设 \(\lambda\) 是 \(A\) 的任一特征值，取相应的非零复向量 \(\bm{x}=(x_1,\ldots,x_n)^T\)，使 \(A\bm{x}=\lambda\bm{x}\)。用星号表示共轭转置。由于 \(A\) 是实矩阵，故 \(A^*=A^T=-A\)。从而
+\[
+\begin{aligned}
+\lambda\bm{x}^*\bm{x}
+&=\bm{x}^*A\bm{x}
+=-\bm{x}^*A^*\bm{x}\\
+&=-(A\bm{x})^*\bm{x}
+=-\overline{\lambda}\bm{x}^*\bm{x}.
+\end{aligned}
+\]
+由于 \(\bm{x}^*\bm{x}=\sum_{j=1}^n|x_j|^2>0\)，约去此因子得 \(\lambda+\overline{\lambda}=0\)。因此 \(\lambda\) 的实部为零，即 \(\lambda\) 为零或纯虚数。
 
 \exercise{19}
-若 $x_i$ 对应不同特征值 $\lambda_i$，证明 $x_1+x_2$ 不是特征向量。
+设 \(\lambda_1,\lambda_2\) 是方阵 \(A\) 的两个不同的特征值，\(\bm{x}_1,\bm{x}_2\) 是分别属于 \(\lambda_1,\lambda_2\) 的特征向量。证明 \(\bm{x}_1+\bm{x}_2\) 不是 \(A\) 的特征向量。
 \solution
-不同特征值的两个特征向量无关，否则同一非零向量将对应两个不同标量。若和对应 $\mu$，则 $(\lambda_1-\mu)x_1+(\lambda_2-\mu)x_2=0$，无关性迫使 $\lambda_1=\lambda_2=\mu$，矛盾。
+由题设，\(A\bm{x}_1=\lambda_1\bm{x}_1\)，\(A\bm{x}_2=\lambda_2\bm{x}_2\)。由于 \(\lambda_1\ne\lambda_2\)，向量 \(\bm{x}_1,\bm{x}_2\) 线性无关。
+
+假设 \(\bm{x}_1+\bm{x}_2\) 是 \(A\) 的特征向量，记它对应的特征值为 \(\mu\)。则
+\[
+\begin{aligned}
+\mu(\bm{x}_1+\bm{x}_2)
+&=A(\bm{x}_1+\bm{x}_2)\\
+&=A\bm{x}_1+A\bm{x}_2\\
+&=\lambda_1\bm{x}_1+\lambda_2\bm{x}_2.
+\end{aligned}
+\]
+移项得
+\[
+(\lambda_1-\mu)\bm{x}_1+(\lambda_2-\mu)\bm{x}_2=\bm{0}.
+\]
+由线性无关性，两个系数都必须为零，故 \(\lambda_1=\mu=\lambda_2\)，这与 \(\lambda_1\ne\lambda_2\) 矛盾。因此 \(\bm{x}_1+\bm{x}_2\) 不是 \(A\) 的特征向量。
 
 \exercise{20}
-证明 $\sum_i\lambda_i^2=\sum_{i,j}a_{ij}a_{ji}$。
+设 \(n\) 阶方阵 \(A=(a_{ij})\) 的全部特征值为 \(\lambda_i\)（\(i=1,2,\ldots,n\)）。证明
+\[
+\sum_{i=1}^{n}\lambda_i^2=\sum_{i,j=1}^{n}a_{ij}a_{ji}.
+\]
 \solution
-复数域上把 $A$ 相似化为上三角阵，主对角线为全体特征值。平方后对角元为 $\lambda_i^2$，且相似变换不改迹，由 $\tr(P^{-1}A^2P)=\tr(A^2PP^{-1})$ 可见。原矩阵 $A^2$ 的迹正是 $\sum_{i,j}a_{ij}a_{ji}$。
+当 \(n=1\) 时，\(\lambda_1=a_{11}\)，等式成立。以下设 \(n\ge 2\)。将特征多项式写成
+\[
+p_A(t)=\det(tI-A)=\prod_{i=1}^n(t-\lambda_i).
+\]
+在行列式中，取出 \(n-1\) 个对角位置的 \(t\) 后，余下一个位置只能取 \(-a_{ii}\)。若取出 \(n-2\) 个对角位置的 \(t\)，剩下的行、列指标同为 \(i,j\)（\(i<j\)），它们对 \(t^{n-2}\) 的系数的贡献为
+\[
+\begin{vmatrix}
+-a_{ii}&-a_{ij}\\
+-a_{ji}&-a_{jj}
+\end{vmatrix}
+=a_{ii}a_{jj}-a_{ij}a_{ji}.
+\]
+依次比较 \(t^{n-1}\) 和 \(t^{n-2}\) 的系数，得
+\[
+\sum_{i=1}^n\lambda_i=\sum_{i=1}^n a_{ii},\qquad
+\sum_{i<j}\lambda_i\lambda_j
+=\sum_{i<j}(a_{ii}a_{jj}-a_{ij}a_{ji}).
+\]
+因此
+\[
+\begin{aligned}
+\sum_{i=1}^n\lambda_i^2
+&=\left(\sum_{i=1}^n\lambda_i\right)^2-2\sum_{i<j}\lambda_i\lambda_j\\
+&=\left(\sum_{i=1}^n a_{ii}\right)^2
+-2\sum_{i<j}(a_{ii}a_{jj}-a_{ij}a_{ji})\\
+&=\sum_{i=1}^n a_{ii}^2+2\sum_{i<j}a_{ij}a_{ji}
+=\sum_{i,j=1}^n a_{ij}a_{ji}.
+\end{aligned}
+\]
 
 \exercise{21}
-判断教材给出的两对上三角矩阵是否相似。
+判断下列各组矩阵 \(A,B\) 是否相似，并说明理由。
+
+（1）\[
+A=\begin{pmatrix}1&2&3\\0&1&0\\0&0&1\end{pmatrix},
+\qquad B=\begin{pmatrix}1&2&0\\0&1&3\\0&0&1\end{pmatrix}.
+\]
+（2）\[
+A=\begin{pmatrix}1&2&0&0\\0&1&3&0\\0&0&1&0\\0&0&0&1\end{pmatrix},
+\qquad B=\begin{pmatrix}1&2&0&0\\0&1&0&0\\0&0&1&3\\0&0&0&1\end{pmatrix}.
+\]
 \solution
-（1）$A-I=2E_{12}+3E_{13}$ 秩为 $1$，$B-I=2E_{12}+3E_{23}$ 秩为 $2$，故不相似。（2）两差阵分别是 $2E_{12}+3E_{23}$、$2E_{12}+3E_{34}$，平方分别为 $6E_{13}$、零阵。若原阵相似，差阵的平方也相似，矛盾。
+若 \(A,B\) 相似，则存在可逆矩阵 \(P\) 使 \(B=P^{-1}AP\)。于是
+\[
+\begin{aligned}
+B-I&=P^{-1}(A-I)P,\\
+(B-I)^2&=P^{-1}(A-I)PP^{-1}(A-I)P
+=P^{-1}(A-I)^2P.
+\end{aligned}
+\]
+因此 \((A-I)^2\) 与 \((B-I)^2\) 必须同时为零矩阵或同时为非零矩阵。
+
+（1）直接计算得
+\[
+\begin{aligned}
+(A-I)^2&=\begin{pmatrix}0&2&3\\0&0&0\\0&0&0\end{pmatrix}^{2}=0,\\
+(B-I)^2&=\begin{pmatrix}0&2&0\\0&0&3\\0&0&0\end{pmatrix}^{2}
+=\begin{pmatrix}0&0&6\\0&0&0\\0&0&0\end{pmatrix}\ne0.
+\end{aligned}
+\]
+故 \(A,B\) 不相似。
+
+（2）同样计算得
+\[
+\begin{aligned}
+(A-I)^2&=\begin{pmatrix}0&2&0&0\\0&0&3&0\\0&0&0&0\\0&0&0&0\end{pmatrix}^{2}
+=\begin{pmatrix}0&0&6&0\\0&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}\ne0,\\
+(B-I)^2&=\begin{pmatrix}0&2&0&0\\0&0&0&0\\0&0&0&3\\0&0&0&0\end{pmatrix}^{2}=0.
+\end{aligned}
+\]
+故 \(A,B\) 也不相似。
 
 \exercise{22}
-求 $P$ 使 $P\diag(1,2,3)P^{-1}=\diag(3,1,2)$。
+求三阶可逆方阵 \(P\)，使得
+\[
+P\begin{pmatrix}1&0&0\\0&2&0\\0&0&3\end{pmatrix}P^{-1}
+=\begin{pmatrix}3&0&0\\0&1&0\\0&0&2\end{pmatrix}.
+\]
 \solution
-要把原第 $1,2,3$ 个特征向量分别送到 $e_2,e_3,e_1$，故可取 $P=(e_2,e_3,e_1)$，列为标准基的排列，当然可逆。若求全部，则 $P$ 的三列分别为这三向量的任意非零倍数。
+记 \(A=\operatorname{diag}(1,2,3)\)，\(B=\operatorname{diag}(3,1,2)\)。当 \(P\) 可逆时，等式 \(PAP^{-1}=B\) 等价于 \(PA=BP\)。设 \(P=(\bm p_1,\bm p_2,\bm p_3)\)，则
+\[
+(\bm p_1,2\bm p_2,3\bm p_3)
+=(B\bm p_1,B\bm p_2,B\bm p_3).
+\]
+因此 \(P\) 的三列应依次为 \(B\) 的属于特征值 \(1,2,3\) 的特征向量。记三维标准基为 \(\bm e_1,\bm e_2,\bm e_3\)。由 \(B\) 的对角元顺序可知
+\[
+B\bm e_2=\bm e_2,\qquad B\bm e_3=2\bm e_3,\qquad
+B\bm e_1=3\bm e_1.
+\]
+这三个特征值对应的特征空间均为一维，故可取
+\[
+P=(a\bm e_2,b\bm e_3,c\bm e_1)
+=\begin{pmatrix}0&0&c\\a&0&0\\0&b&0\end{pmatrix}.
+\]
+由 \(\det P=abc\) 知，\(abc\ne0\) 时上述矩阵可逆，且满足 \(PA=BP\)，这就给出了全部解。特别地，取 \(a=b=c=1\)，得
+\[
+P=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}.
+\]
 
 \exercise{23}
-$A,B$ 同阶且 $A$ 可逆，证明 $AB\sim BA$。
+设 \(A,B\) 为同阶方阵，且 \(A\) 可逆。证明 \(AB\) 与 \(BA\) 相似。
 \solution
-$A^{-1}(AB)A=BA$，由相似定义得结论。
+由矩阵乘法的结合律，\((AB)A=A(BA)\)。因 \(A\) 可逆，在等式两边左乘 \(A^{-1}\)，得
+\[
+A^{-1}(AB)A=(A^{-1}A)(BA)=BA.
+\]
+因此取可逆矩阵 \(P=A\)，就有 \(P^{-1}(AB)P=BA\)。由相似的定义，\(AB\) 与 \(BA\) 相似。
 
 \exercise{24}
-证明 $A\sim B,\ C\sim D$ 蕴含 $\diag(A,C)\sim\diag(B,D)$，判断逆命题。
+设 \(A\) 与 \(B\) 相似，\(C\) 与 \(D\) 相似。证明 \(\operatorname{diag}(A,C)\) 与 \(\operatorname{diag}(B,D)\) 相似。反之是否成立？
 \solution
-若 $P^{-1}AP=B,Q^{-1}CQ=D$，就用 $\diag(P,Q)$ 作相似变换，其逆为 $\diag(P^{-1},Q^{-1})$。逆命题不成立，如 $A=D=(1),B=C=(2)$ 时，两个准对角阵通过交换标准基相似，但 $A$ 与 $B$ 不相似。
+由相似的定义，存在可逆矩阵 \(P,Q\)，使得
+\[
+P^{-1}AP=B,\qquad Q^{-1}CQ=D.
+\]
+令 \(T=\operatorname{diag}(P,Q)\)。由于 \(P,Q\) 都可逆，\(T\) 也可逆，且 \(T^{-1}=\operatorname{diag}(P^{-1},Q^{-1})\)。按分块矩阵的乘法法则，有
+\[
+\begin{aligned}
+T^{-1}\operatorname{diag}(A,C)T
+&=\begin{pmatrix}P^{-1}&0\\0&Q^{-1}\end{pmatrix}
+  \begin{pmatrix}A&0\\0&C\end{pmatrix}
+  \begin{pmatrix}P&0\\0&Q\end{pmatrix}\\
+&=\begin{pmatrix}P^{-1}AP&0\\0&Q^{-1}CQ\end{pmatrix}
+=\operatorname{diag}(B,D).
+\end{aligned}
+\]
+故 \(\operatorname{diag}(A,C)\) 与 \(\operatorname{diag}(B,D)\) 相似。
+
+反之不成立。取一阶矩阵 \(A=D=(0)\)，\(B=C=(1)\)。令
+\[
+S=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\]
+则 \(S^{-1}=S\)，且
+\[
+S^{-1}\begin{pmatrix}0&0\\0&1\end{pmatrix}S
+=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\]
+因此两个分块对角矩阵相似。然而对任意非零数 \(p\)，都有 \(p^{-1}0p=0\)，故 \((0)\) 与 \((1)\) 不相似。此时 \(A\) 与 \(B\) 不相似，\(C\) 与 \(D\) 也不相似。
 
 \exercise{25}
-若 $A$ 相似于 $B$，证明其同次幂、同一多项式值也相似。
+设方阵 \(A\) 与 \(B\) 相似，证明下列结论。
+
+（1）对每个正整数 \(k\)，\(A^k\) 相似于 \(B^k\)。
+
+（2）对每个多项式 \(f\)，\(f(A)\) 相似于 \(f(B)\)。
 \solution
-从 $B=P^{-1}AP$ 出发，乘 $k$ 次时中间的 $PP^{-1}$ 相消，故 $B^k=P^{-1}A^kP$，常数项同样因 $P^{-1}IP=I$ 成立。按多项式系数逐项相加得到 $f(B)=P^{-1}f(A)P$。
+（1）由 \(A\) 与 \(B\) 相似，存在可逆矩阵 \(P\)，使得 \(B=P^{-1}AP\)。用数学归纳法证明对任意正整数 \(k\) 都有 \(B^k=P^{-1}A^kP\)。
+
+当 \(k=1\) 时，等式成立。假设当 \(k=m\) 时等式成立，则
+\[
+\begin{aligned}
+B^{m+1}&=B^mB=(P^{-1}A^mP)(P^{-1}AP)\\
+&=P^{-1}A^m(PP^{-1})AP=P^{-1}A^{m+1}P.
+\end{aligned}
+\]
+故等式对每个正整数 \(k\) 都成立，从而 \(A^k\) 相似于 \(B^k\)。
+
+（2）设 \(f(t)=\sum_{j=0}^{n}a_jt^j\)。记单位矩阵为 \(E\)，则 \(B^0=E=P^{-1}EP=P^{-1}A^0P\)。结合（1），对 \(j=0,1,\ldots,n\) 均有 \(B^j=P^{-1}A^jP\)，且各项所用的 \(P\) 相同。因此
+\[
+\begin{aligned}
+f(B)&=\sum_{j=0}^{n}a_jB^j
+=\sum_{j=0}^{n}a_jP^{-1}A^jP\\
+&=P^{-1}\left(\sum_{j=0}^{n}a_jA^j\right)P
+=P^{-1}f(A)P.
+\end{aligned}
+\]
+故对每个多项式 \(f\)，\(f(A)\) 相似于 \(f(B)\)。
 
 \exercise{26}
-求 $A=\m{0&0&1\\x&1&y\\1&0&0}$ 有三个无关特征向量的参数条件。
+设矩阵
+\[
+A=\begin{pmatrix}0&0&1\\x&1&y\\1&0&0\end{pmatrix}
+\]
+有三个线性无关的特征向量，求 \(x\) 和 \(y\) 应满足的条件。
 \solution
-沿 $\lambda I-A$ 第二列展开，特征多项式为 $(\lambda-1)^2(\lambda+1)$。$\lambda=1$ 时方程要求 $z=u$，且 $xu+yz=0$（向量分量写作 $(u,v,z)$），即 $(x+y)u=0$。要有二维特征空间必须且只须 $x+y=0$，加上 $\lambda=-1$ 的一维空间即得三个无关特征向量。
+将特征行列式按第二列展开，得
+\[
+|\lambda E-A|
+=\begin{vmatrix}
+\lambda&0&-1\\
+-x&\lambda-1&-y\\
+-1&0&\lambda
+\end{vmatrix}
+=(\lambda-1)(\lambda^2-1)
+=(\lambda-1)^2(\lambda+1).
+\]
+特征值 \(-1\) 是单根，其特征子空间的维数为 \(1\)。因此，\(A\) 有三个线性无关的特征向量，当且仅当二重特征值 \(1\) 对应的特征子空间的维数为 \(2\)。
+
+设 \(\bm{\xi}=(u,v,w)^{\mathrm T}\)，则
+\[
+(A-E)\bm{\xi}=\bm{0}
+\quad\Longleftrightarrow\quad
+\begin{cases}
+w=u,\\
+(x+y)u=0.
+\end{cases}
+\]
+若 \(x+y\ne 0\)，则 \(u=w=0\)，仅 \(v\) 可自由取值，解空间的维数为 \(1\)。若 \(x+y=0\)，则 \(u,v\) 均可自由取值，解空间有一组基
+\[
+(1,0,1)^{\mathrm T},\quad (0,1,0)^{\mathrm T}.
+\]
+故所求充要条件为 \(x+y=0\)。
 
 \exercise{27}
-若 $A=\m{-2&0&0\\2&x&2\\3&1&1}$ 与 $B=\diag(-1,2,y)$ 相似，求参数及 $T$ 使 $T^{-1}AT=B$。
+设矩阵 \(A\) 与 \(B\) 相似，其中
+\[
+A=\begin{pmatrix}-2&0&0\\2&x&2\\3&1&1\end{pmatrix},
+\qquad B=\begin{pmatrix}-1&0&0\\0&2&0\\0&0&y\end{pmatrix}.
+\]
+（1）求 \(x\) 和 \(y\) 的值。
+
+（2）求可逆矩阵 \(T\)，使得 \(T^{-1}AT=B\)。
 \solution
-$-2$ 是 $A$ 的特征值，故 $y=-2$。余下二阶块的迹须为 $-1+2=1$，故 $x=0$。此时二阶块的特征方程为 $(t+1)(t-2)=0$。按 $-1,2,-2$ 顺序解方程，取 $T$ 的列为 $(0,-2,1)^T,(0,1,1)^T,(-1,0,1)^T$。逐列有 $AT=TB$，且列对应互异特征值，故 $T$ 可逆。
+（1）沿第一行展开 \(A\) 的特征行列式，由相似性得
+\[
+\begin{aligned}
+(\lambda+2)[(\lambda-x)(\lambda-1)-2]
+&=\det(\lambda I-A)\\
+&=\det(\lambda I-B)\\
+&=(\lambda+1)(\lambda-2)(\lambda-y).
+\end{aligned}
+\]
+代入 \(\lambda=-2\)，得 \(0=4(-2-y)\)，故 \(y=-2\)。再代入 \(\lambda=2\)，得 \(4[(2-x)-2]=0\)，故 \(x=0\)。
+
+（2）由 \(AT=TB\) 可知，\(T\) 的三列应依次取为 \(A\) 对应于特征值 \(-1,2,-2\) 的特征向量。将 \(x=0\) 代入，令 \(\bm v=(a,b,c)^{\mathrm T}\)，则 \(A\bm v=\lambda\bm v\) 等价于
+\[
+\begin{cases}
+(-2-\lambda)a=0,\\
+2a-\lambda b+2c=0,\\
+3a+b+(1-\lambda)c=0.
+\end{cases}
+\]
+当 \(\lambda=-1\) 或 \(2\) 时，第一式给出 \(a=0\)，第三式给出 \(b=(\lambda-1)c\)，此时第二式也成立。分别取 \(c=1\)，得到
+\[
+\bm v_1=(0,-2,1)^{\mathrm T},\qquad
+\bm v_2=(0,1,1)^{\mathrm T}.
+\]
+当 \(\lambda=-2\) 时，后两式化为 \(a+b+c=0\) 和 \(3a+b+3c=0\)。消去 \(a,c\) 得 \(b=0\)，从而 \(c=-a\)。取 \(a=1\)，得 \(\bm v_3=(1,0,-1)^{\mathrm T}\)。
+
+三个特征值互异，故这三个特征向量线性无关。于是
+\[
+T=(\bm v_1,\bm v_2,\bm v_3)
+=\begin{pmatrix}0&0&1\\-2&1&0\\1&1&-1\end{pmatrix}
+\]
+可逆，且由 \(AT=TB\) 得 \(T^{-1}AT=B\)。
 
 \exercise{28}
-对 $A\ne0,\ A^m=0$，求特征值、讨论对角化并求 $\det(I+A)$。
+设 \(n\) 阶方阵 \(A\ne 0\)，满足 \(A^m=0\)，其中 \(m\ge 2\) 为正整数。
+
+（1）求 \(A\) 的特征值。
+
+（2）证明 \(A\) 不能相似于对角阵。
+
+（3）证明 \(|I+A|=1\)。
 \solution
-（1）对任一特征向量有 $\lambda^m x=A^mx=0$，故只有 $0$。（2）若可对角化，对角阵必须为零阵，从而 $A=0$，矛盾。（3）将 $A$ 在复数域上相似化为对角为零的上三角阵，则 $I+A$ 相似于对角为 $1$ 的上三角阵，故行列式为 $1$。
+（1）设 \(\lambda\) 为 \(A\) 的任一复特征值，\(\bm{x}\ne 0\) 为相应的特征向量。由 \(A\bm{x}=\lambda\bm{x}\) 反复左乘 \(A\)，得
+\[
+0=A^m\bm{x}=\lambda^m\bm{x}.
+\]
+因 \(\bm{x}\ne 0\)，故 \(\lambda^m=0\)，即 \(\lambda=0\)。特征多项式 \(p_A(\lambda)=|\lambda I-A|\) 是首项系数为 \(1\) 的 \(n\) 次多项式，在复数域中按重数计有 \(n\) 个根，故 \(p_A(\lambda)=\lambda^n\)。因此 \(A\) 的唯一特征值为 \(0\)，代数重数为 \(n\)。
+
+（2）若存在可逆矩阵 \(T\) 使 \(T^{-1}AT=D\) 为对角阵，则 \(D\) 的各对角元都是 \(A\) 的特征值。由（1）知这些对角元全为 \(0\)，故 \(D=0\)，从而 \(A=TDT^{-1}=0\)，与题设矛盾。因此 \(A\) 不能相似于对角阵。
+
+（3）在（1）所得的特征多项式中令 \(\lambda=-1\)，得
+\[
+(-1)^n=p_A(-1)=|-I-A|=(-1)^n|I+A|.
+\]
+两边同除以 \((-1)^n\)，即得 \(|I+A|=1\)。
 
 \exercise{29}
-判断四个给定矩阵能否对角化，并在可以时给出变换矩阵。
+判断下列矩阵 \(A\) 是否可对角化。若可以，试求变换矩阵 \(T\)，使得 \(T^{-1}AT\) 为对角阵。
+\[
+\begin{aligned}
+(1)\quad A&=\begin{pmatrix}-2&0&0\\3&1&1\\2&2&0\end{pmatrix},
+&(2)\quad A&=\begin{pmatrix}1&-1&1\\2&4&-2\\-3&-3&5\end{pmatrix},\\
+(3)\quad A&=\begin{pmatrix}3&0&1\\4&-2&-8\\-4&0&-1\end{pmatrix},
+&(4)\quad A&=\begin{pmatrix}2&1&1\\1&2&1\\1&1&2\end{pmatrix}.
+\end{aligned}
+\]
 \solution
-\begin{enumerate}
-\item $A=\m{-2&0&0\\3&1&1\\2&2&0}$ 的特征多项式为 $(t+2)(t+1)(t-2)$，取对应的列 $(-1,1,0),(0,-1,2),(0,1,1)$，所得 $T$ 可逆，且对角阵为 $\diag(-2,-1,2)$。
-\item $A=\m{1&-1&1\\2&4&-2\\-3&-3&5}$ 的特征多项式为 $(t-2)^2(t-6)$。解两组核方程得 $T$ 的列可取 $(-1,1,0),(1,0,1),(1,-2,3)$，前两列为 $2$ 的特征空间的基，末列对应 $6$，故可对角化为 $\diag(2,2,6)$。
-\item $A=\m{3&0&1\\4&-2&-8\\-4&0&-1}$ 的特征方程为 $(t+2)(t-1)^2=0$。$\lambda=1$ 的核方程给 $z=-2x$，$20x-3y=0$，只有一个自由变量，故不可以对角化。
-\item $A=I+ee^T,\ e=(1,1,1)^T$，与第 13 题（5）相同。取 $T$ 的列为 $(1,-1,0),(0,1,-1),e$，三个向量独立，得到 $\diag(1,1,4)$。
-\end{enumerate}
+设 \(\bm v=(x,y,z)^{\mathrm T}\)。若以三个线性无关的特征向量为列组成 \(T\)，则 \(AT=TD\)，其中 \(D\) 的对角元按列的顺序取对应的特征值，故 \(T^{-1}AT=D\)。
+
+（1）按第一行展开得
+\[
+p_A(\lambda)=(\lambda+2)[(\lambda-1)\lambda-2]
+=(\lambda+2)(\lambda+1)(\lambda-2).
+\]
+三个特征值互异，故可对角化。当 \(\lambda=-2\) 时，方程 \((A+2I)\bm v=0\) 化为
+\[
+3x+3y+z=0,\qquad x+y+z=0,
+\]
+故 \(y=-x,\ z=0\)。当 \(\lambda=-1,2\) 时，第一行给出 \(x=0\)，第二行给出 \(z=(\lambda-1)y\)，第三行由 \(\lambda(\lambda-1)=2\) 自动成立。依次取 \(x=1\) 或 \(y=1\)，得
+\[
+T=\begin{pmatrix}1&0&0\\-1&1&1\\0&-2&1\end{pmatrix},
+\qquad T^{-1}AT=\operatorname{diag}(-2,-1,2).
+\]
+
+（2）观察 \(A-2I\) 的三行成比例，得
+\[
+(A-2I)\bm v=(-x-y+z)\begin{pmatrix}1\\-2\\3\end{pmatrix}.
+\]
+故特征值 \(2\) 对应的特征子空间为平面 \(z=x+y\)，可取一组基为 \((1,0,1)^{\mathrm T},(0,1,1)^{\mathrm T}\)。又取 \(\bm u=(1,-2,3)^{\mathrm T}\)，由上式得 \((A-2I)\bm u=4\bm u\)，即 \(A\bm u=6\bm u\)。因此可对角化，取
+\[
+T=\begin{pmatrix}1&0&1\\0&1&-2\\1&1&3\end{pmatrix},
+\qquad T^{-1}AT=\operatorname{diag}(2,2,6).
+\]
+
+（3）按第二列展开得
+\[
+p_A(\lambda)=(\lambda+2)[(\lambda-3)(\lambda+1)+4]
+=(\lambda+2)(\lambda-1)^2.
+\]
+对二重特征值 \(1\)，方程 \((A-I)\bm v=0\) 化为
+\[
+2x+z=0,\qquad 4x-3y-8z=0.
+\]
+由此 \(z=-2x,\ y=20x/3\)，只有一个自由变量，故特征值 \(1\) 的特征子空间维数为 \(1\)，小于其代数重数 \(2\)。因此 \(A\) 不可对角化。
+
+（4）由
+\[
+(A-I)\bm v=(x+y+z)\begin{pmatrix}1\\1\\1\end{pmatrix}
+\]
+知特征值 \(1\) 的特征子空间为平面 \(x+y+z=0\)，可取一组基为 \((1,0,-1)^{\mathrm T},(0,1,-1)^{\mathrm T}\)。令 \(\bm u=(1,1,1)^{\mathrm T}\)，则 \((A-I)\bm u=3\bm u\)，即 \(A\bm u=4\bm u\)。因此可对角化，取
+\[
+T=\begin{pmatrix}1&0&1\\0&1&1\\-1&-1&1\end{pmatrix},
+\qquad T^{-1}AT=\operatorname{diag}(1,1,4).
+\]
 
 \exercise{30}
-若 $A$ 有 $n$ 个互异的特征值且 $AB=BA$，证明 $B$ 可对角化。
+设 \(A,B\) 均为 \(n\) 阶方阵，\(A\) 有 \(n\) 个互异的特征值且 \(AB=BA\)。证明 \(B\) 相似于对角阵。
 \solution
-$A$ 的每个特征空间为一维。若 $Ax_i=\lambda_i x_i$，$A(Bx_i)=\lambda_i Bx_i$，故 $Bx_i$ 在同一空间中，等于 $x_i$ 的某个倍数（可以为零）。$A$ 的这组特征向量形成基，也使 $B$ 对角化。
+设 \(A\) 的 \(n\) 个互异的特征值为 \(\lambda_1,\ldots,\lambda_n\)，对每个 \(\lambda_i\) 取一个对应的特征向量 \(\bm{x}_i\)。由于这些特征向量线性无关，它们构成一组基。
+
+固定 \(i\)，由 \(AB=BA\) 得
+\[
+A(B\bm{x}_i)=B(A\bm{x}_i)=\lambda_i B\bm{x}_i.
+\]
+将 \(B\bm{x}_i\) 按上述基展开，写成 \(B\bm{x}_i=\sum_{j=1}^n c_j\bm{x}_j\)。代入上式并移项，得
+\[
+0=(A-\lambda_i I)B\bm{x}_i
+=\sum_{j=1}^n c_j(\lambda_j-\lambda_i)\bm{x}_j.
+\]
+由基向量的线性无关性，\(c_j(\lambda_j-\lambda_i)=0\)。当 \(j\ne i\) 时，\(\lambda_j\ne\lambda_i\)，故 \(c_j=0\)。于是 \(B\bm{x}_i=\mu_i\bm{x}_i\)，其中 \(\mu_i=c_i\) 可以为零。
+
+这对每个 \(i\) 都成立。令 \(T=(\bm{x}_1,\ldots,\bm{x}_n)\)，则 \(T\) 可逆，且
+\[
+BT=(\mu_1\bm{x}_1,\ldots,\mu_n\bm{x}_n)
+=T\operatorname{diag}(\mu_1,\ldots,\mu_n).
+\]
+因此 \(T^{-1}BT=\operatorname{diag}(\mu_1,\ldots,\mu_n)\)，即 \(B\) 相似于对角阵。
 
 \exercise{31}
-若 $A^2=I$，证明 $A\sim\diag(I_r,-I_{n-r})$。
+设 \(n\) 阶方阵 \(A\) 满足 \(A^2=I\)，证明 \(A\) 相似于
+\[
+\begin{pmatrix}I_r&0\\0&-I_{n-r}\end{pmatrix},
+\qquad 0\le r\le n.
+\]
 \solution
-对任意 $v$，$v=(v+Av)/2+(v-Av)/2$，前后分量分别在 $\ker(A-I)$ 和 $\ker(A+I)$ 中。公共向量满足 $v=Av=-v$，只能为零，故两空间的基合为全空间的一组基。令前者维数为 $r$，即可得到所给对角阵。
+令
+\[
+V_+=\{\bm{x}\in F^n\mid A\bm{x}=\bm{x}\},\qquad
+V_-=\{\bm{x}\in F^n\mid A\bm{x}=-\bm{x}\}.
+\]
+对任意 \(\bm{x}\in F^n\)，令
+\[
+\bm{x}_+=\frac{\bm{x}+A\bm{x}}{2},\qquad
+\bm{x}_-=\frac{\bm{x}-A\bm{x}}{2}.
+\]
+由 \(A^2=I\) 得
+\[
+\begin{aligned}
+A\bm{x}_+&=\frac{A\bm{x}+\bm{x}}{2}=\bm{x}_+,\\
+A\bm{x}_-&=\frac{A\bm{x}-\bm{x}}{2}=-\bm{x}_-.
+\end{aligned}
+\]
+于是 \(\bm{x}=\bm{x}_++\bm{x}_-\in V_++V_-\)。又若 \(\bm{y}\in V_+\cap V_-\)，则 \(\bm{y}=A\bm{y}=-\bm{y}\)，故 \(\bm{y}=\bm{0}\)。因此
+\[
+F^n=V_+\oplus V_-.
+\]
+令 \(r=\dim V_+\)，则 \(0\le r\le n\)，且 \(\dim V_-=n-r\)。依次取 \(V_+\) 和 \(V_-\) 的基作为矩阵 \(T\) 的列向量。由于这些列向量构成 \(F^n\) 的一组基，\(T\) 可逆。左乘 \(A\) 后，\(T\) 的前 \(r\) 列保持不变，后 \(n-r\) 列均变号，故
+\[
+AT=T\begin{pmatrix}I_r&0\\0&-I_{n-r}\end{pmatrix},
+\qquad
+T^{-1}AT=\begin{pmatrix}I_r&0\\0&-I_{n-r}\end{pmatrix}.
+\]
+当 \(r=0\) 或 \(r=n\) 时，省去零阶分块，分别得到 \(A=-I\) 或 \(A=I\)。
 
 \exercise{32}
-三阶实阵若不实相似于上三角阵，是否一定复相似于对角阵？
+设 \(A\) 为 \(3\) 阶实方阵，若 \(A\) 不实相似于上三角阵，问 \(A\) 是否一定复相似于对角阵？
 \solution
-是。若三个根全实，可选实特征向量并扩充成实基，得到一个一阶主块和两个实根的二阶块，再对后二阶块作同样处理，所以可实上三角化。故题设意味着有一个实根及一对非实共轭根。三根互异，因而在复数域有三个无关特征向量。
+一定。记 \(p_A(\lambda)=\det(\lambda I-A)\)。若 \(p_A(\lambda)\) 的三个根（按重数计）都是实数，则 \(A\) 在实数域上相似于上三角阵，与题设矛盾。因此 \(p_A(\lambda)\) 至少有一个非实根 \(a+bi\)，其中 \(a,b\in\mathbb R\)，\(b\ne 0\)。
+
+由于 \(A\) 是实矩阵，\(p_A(\lambda)\) 的系数都是实数，故 \(a-bi\) 也是它的根。除去这两个根对应的因式之积 \((\lambda-a)^2+b^2\) 后，所得商是实系数首一一次多项式。于是存在 \(c\in\mathbb R\)，使得
+\[
+p_A(\lambda)=(\lambda-c)(\lambda-a-bi)(\lambda-a+bi).
+\]
+这三个根互不相同。依次取属于 \(c,a+bi,a-bi\) 的特征向量 \(\bm v_1,\bm v_2,\bm v_3\)，它们在 \(\mathbb C\) 上线性无关。因此 \(T=(\bm v_1,\bm v_2,\bm v_3)\) 可逆，且
+\[
+T^{-1}AT=\operatorname{diag}(c,a+bi,a-bi).
+\]
+故 \(A\) 一定复相似于对角阵。
 
 \exercise{33}
-证明 $f(A)$ 的全部特征值为 $f(\lambda_i)$（按重数计），并求其行列式。
+设 \(n\) 阶复方阵 \(A\) 的全部特征值为 \(\lambda_1,\lambda_2,\ldots,\lambda_n\)，\(f(\lambda)\) 为多项式。证明 \(f(A)\) 的全部特征值为 \(f(\lambda_1),f(\lambda_2),\ldots,f(\lambda_n)\)，并由此推出
+\[
+\det(f(A))=f(\lambda_1)f(\lambda_2)\cdots f(\lambda_n).
+\]
 \solution
-在复数域取上三角阵 $P^{-1}AP=T$，对角元是 $\lambda_i$。则 $P^{-1}f(A)P=f(T)$ 为上三角阵，其对角元由各次幂逐项求和为 $f(\lambda_i)$，故特征值按代数重数计正是这些数，行列式为 $\prod_i f(\lambda_i)$。
+取可逆复矩阵 \(T\)，使 \(U=T^{-1}AT\) 为上三角矩阵。由于
+\[
+\prod_{i=1}^{n}(\lambda-\lambda_i)
+=\det(\lambda I-U)=\prod_{i=1}^{n}(\lambda-u_{ii}),
+\]
+适当调整特征值的编号后，可设 \(u_{ii}=\lambda_i\)。
+
+写 \(f(\lambda)=\sum_{k=0}^{m}a_k\lambda^k\)。对每个非负整数 \(k\)，都有 \(T^{-1}A^kT=U^k\)，其中 \(A^0=U^0=I\)。因此
+\[
+T^{-1}f(A)T=\sum_{k=0}^{m}a_kT^{-1}A^kT
+=\sum_{k=0}^{m}a_kU^k=f(U).
+\]
+两个上三角矩阵的乘积仍为上三角矩阵，且其主对角元为两矩阵对应主对角元的乘积。故 \(U^k\) 的第 \(i\) 个主对角元为 \(\lambda_i^k\)，其中 \(k=0\) 时该项取 \(1\)。于是 \(f(U)\) 也是上三角矩阵，第 \(i\) 个主对角元为 \(\sum_{k=0}^{m}a_k\lambda_i^k=f(\lambda_i)\)。从而
+\[
+\det(\lambda I-f(A))=\det(\lambda I-f(U))
+=\prod_{i=1}^{n}\bigl(\lambda-f(\lambda_i)\bigr).
+\]
+可见 \(f(A)\) 的全部特征值为 \(f(\lambda_1),\ldots,f(\lambda_n)\)，其中相同的值按出现次数计重。令上式中的 \(\lambda=0\)，两边约去 \((-1)^n\)，即得
+\[
+\det(f(A))=\prod_{i=1}^{n}f(\lambda_i).
+\]
 
 \exercise{34}
-若 $p_A(t)=(t-1)^2(t-2)$，求 $A^3-2A+3I$ 的特征值和行列式。
+设三阶方阵 \(A\) 的特征多项式为 \(p_A(\lambda)=(\lambda-1)^2(\lambda-2)\)。求多项式矩阵 \(A^3-2A+3I\) 的特征值与行列式。
 \solution
-令 $f(t)=t^3-2t+3$，由第 33 题结果，特征值为 $f(1),f(1),f(2)$，即 $2,2,7$，行列式为 $28$。
+由 \(p_A(\lambda)=(\lambda-1)^2(\lambda-2)\) 知，按代数重数计，\(A\) 的三个特征值为 \(1,1,2\)。令 \(f(\lambda)=\lambda^3-2\lambda+3\)，则所求矩阵为 \(f(A)\)。由第 33 题，\(f(A)\) 的三个特征值为 \(f(1),f(1),f(2)\)。计算得
+\[
+f(1)=1-2+3=2,\qquad f(2)=8-4+3=7.
+\]
+因此 \(A^3-2A+3I\) 的特征值为 \(2\)（二重）和 \(7\)（单重），其行列式为
+\[
+\det(A^3-2A+3I)=2^2\cdot 7=28.
+\]
 
 \exercise{35}
-判断 $X\mapsto AX-XB$ 及 $v\mapsto\alpha$ 是否为线性变换。
+判断下列变换哪些是线性的，哪些不是线性的。
+
+（1）取定 \(A,B\in M_n(F)\)，对每个 \(\bm{x}\in M_n(F)\)，定义 \(\mathcal A(\bm{x})=A\bm{x}-\bm{x}B\)。
+
+（2）在线性空间 \(V\) 中，定义 \(\mathcal A(x)=\alpha\)，其中 \(\alpha\) 为 \(V\) 中的一个固定向量。
 \solution
-（1）将 $\lambda X+\mu Y$ 代入，用矩阵乘法分配律得到 $\lambda(AX-XB)+\mu(AY-YB)$，故线性。（2）线性必须将 $0$ 映至 $0$，故当且仅当 $\alpha=0$。
+（1）任取 \(\bm{x},\bm{y}\in M_n(F)\) 及 \(s,t\in F\)，有
+\[
+\begin{aligned}
+\mathcal A(s\bm{x}+t\bm{y})
+&=A(s\bm{x}+t\bm{y})-(s\bm{x}+t\bm{y})B\\
+&=s(A\bm{x}-\bm{x}B)+t(A\bm{y}-\bm{y}B)\\
+&=s\mathcal A(\bm{x})+t\mathcal A(\bm{y}).
+\end{aligned}
+\]
+故无论怎样选取固定矩阵 \(A,B\)，\(\mathcal A\) 都是线性变换。
+
+（2）若 \(\mathcal A\) 是线性变换，则 \(\mathcal A(0)=0\)。而由定义有 \(\mathcal A(0)=\alpha\)，故必有 \(\alpha=0\)。
+
+反之，若 \(\alpha=0\)，则对任意 \(x,y\in V\) 及任意标量 \(s,t\)，都有
+\[
+\mathcal A(sx+ty)=0=s\mathcal A(x)+t\mathcal A(y).
+\]
+此时 \(\mathcal A\) 是零变换。因此 \(\mathcal A\) 当且仅当 \(\alpha=0\) 时是线性变换。
 
 \exercise{36}
-分别求三个给定线性变换的表示矩阵。
-\solution
-\begin{enumerate}
-\item 对 $e_j=x^j/j!$，微分使 $e_j\mapsto e_{j-1}$（$j\ge1$），$e_0\mapsto0$。题列基截至 $e_{n-1}$，矩阵为 $n$ 阶，只有紧邻上副对角线为 $1$。若沿用第五章 $F_n[x]$ 的最高次数 $n$ 约定，则补 $e_n=x^n/n!$，矩阵按同一规则扩至 $n+1$ 阶。
-\item 题中四基函数的导数依次为 $a\alpha_1-b\alpha_2,\ b\alpha_1+a\alpha_2,\ \alpha_1+a\alpha_3-b\alpha_4,\ \alpha_2+b\alpha_3+a\alpha_4$，故矩阵为 $\m{a&b&1&0\\-b&a&0&1\\0&0&a&b\\0&0&-b&a}$。
-\item 若 $A=\m{a&b\\c&d}$，依次代入 $E_{11},E_{12},E_{21},E_{22}$，将每个结果按此顺序读出系数列，得
+求下列线性变换在所指定的基下的矩阵。
+
+（1）在 \(F_n[x]\) 中，\(\mathcal A(P(x))=P'(x)\)，基为
 \[
-\m{0&-c&b&0\\-b&a-d&0&b\\c&0&d-a&-c\\0&c&-b&0}.
+e_0=1,\quad e_1=x,\quad \ldots,\quad e_{n-1}=\frac{x^{n-1}}{(n-1)!}.
 \]
-\end{enumerate}
+
+（2）在以四个线性无关的函数
+\[
+\begin{aligned}
+\alpha_1&=e^{ax}\cos bx,&\alpha_2&=e^{ax}\sin bx,\\
+\alpha_3&=xe^{ax}\cos bx,&\alpha_4&=xe^{ax}\sin bx
+\end{aligned}
+\]
+为基的四维空间中，线性变换为微分变换。
+
+（3）给定二阶实方阵 \(A\)，在二阶实方阵构成的线性空间中，线性变换为 \(\mathcal A(\bm x)=A\bm x-\bm x A\)，基为
+\[
+e_1=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+e_2=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
+e_3=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad
+e_4=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+\solution
+（1）先按题列的 \(n\) 个基向量计算。令 \(e_k=x^k/k!\)，则
+\[
+\mathcal A(e_0)=0,\qquad
+\mathcal A(e_k)=\frac{kx^{k-1}}{k!}=e_{k-1}
+\quad(1\le k\le n-1).
+\]
+故第一列全为零，第 \(k+1\) 列只有第 \(k\) 行为 \(1\)，其余各行为零。记
+\[
+N_m=(u_{ij})_{m\times m},\qquad
+u_{ij}=\begin{cases}1,&j=i+1,\\0,&j\ne i+1.\end{cases}
+\]
+题列基张成次数不超过 \(n-1\) 的多项式空间 \(F_{n-1}[x]\)，微分变换在这组基下的矩阵为 \(N_n\)。
+
+按教材第 159 页的记号，\(F_n[x]\) 包含次数不超过 \(n\) 的所有多项式，维数为 \(n+1\)。题列向量的任一线性组合都不能表示 \(x^n\)。若保留题设空间 \(F_n[x]\)，在原序列末尾补上 \(e_n=x^n/n!\) 即得一组基。由 \(\mathcal A(e_n)=e_{n-1}\)，此时矩阵为 \(N_{n+1}\)。
+
+（2）将四个函数分别求导，利用 \(\alpha_3=x\alpha_1,\ \alpha_4=x\alpha_2\)，得
+\[
+\begin{aligned}
+\alpha_1'&=a\alpha_1-b\alpha_2,\\
+\alpha_2'&=b\alpha_1+a\alpha_2,\\
+\alpha_3'&=\alpha_1+x\alpha_1'=\alpha_1+a\alpha_3-b\alpha_4,\\
+\alpha_4'&=\alpha_2+x\alpha_2'=\alpha_2+b\alpha_3+a\alpha_4.
+\end{aligned}
+\]
+依次将各式右端的系数排成列，得所求矩阵
+\[
+\begin{pmatrix}
+a&b&1&0\\
+-b&a&0&1\\
+0&0&a&b\\
+0&0&-b&a
+\end{pmatrix}.
+\]
+
+（3）设 \(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\)。按题给的基，矩阵的四个元素依次按行排列即得其坐标分量。逐一计算得
+\[
+\begin{aligned}
+\mathcal A(e_1)&=\begin{pmatrix}0&-b\\c&0\end{pmatrix}=-be_2+ce_3,\\
+\mathcal A(e_2)&=\begin{pmatrix}-c&a-d\\0&c\end{pmatrix}=-ce_1+(a-d)e_2+ce_4,\\
+\mathcal A(e_3)&=\begin{pmatrix}b&0\\d-a&-b\end{pmatrix}=be_1+(d-a)e_3-be_4,\\
+\mathcal A(e_4)&=\begin{pmatrix}0&b\\-c&0\end{pmatrix}=be_2-ce_3.
+\end{aligned}
+\]
+故所求矩阵为
+\[
+\begin{pmatrix}
+0&-c&b&0\\
+-b&a-d&0&b\\
+c&0&d-a&-c\\
+0&c&-b&0
+\end{pmatrix}.
+\]
 
 \exercise{37}
-求 $(x,y,z)\mapsto(x+2y,x-3z,2y-z)$ 在自然基下的矩阵。
+在 \(\mathbb{R}^3\) 中定义线性变换
+\[
+\mathcal A(x,y,z)^T=(x+2y,x-3z,2y-z)^T.
+\]
+求 \(\mathcal A\) 在基 \(\bm e_1=(1,0,0)^T,\ \bm e_2=(0,1,0)^T,\ \bm e_3=(0,0,1)^T\) 下的矩阵。
 \solution
-取三个自然基向量的像依次作列，得 $\m{1&2&0\\1&0&-3\\0&2&-1}$。
+将三个基向量依次代入线性变换的定义，得
+\[
+\begin{aligned}
+\mathcal A(\bm e_1)&=(1,1,0)^T=\bm e_1+\bm e_2,\\
+\mathcal A(\bm e_2)&=(2,0,2)^T=2\bm e_1+2\bm e_3,\\
+\mathcal A(\bm e_3)&=(0,-3,-1)^T=-3\bm e_2-\bm e_3.
+\end{aligned}
+\]
+将上述三个像在所给基下的坐标列依次排成矩阵，即得所求矩阵
+\[
+\begin{pmatrix}
+1&2&0\\
+1&0&-3\\
+0&2&-1
+\end{pmatrix}.
+\]
 
 \exercise{38}
-线性变换把 $(0,0,1),(0,1,1),(1,1,1)$ 分别变为 $(2,3,5),(1,0,0),(0,1,-1)$，求在自然基和原基下的矩阵。
+设 \(\mathbb R^3\) 中的线性变换 \(\mathcal A\) 将
+\[
+\bm\alpha_1=(0,0,1)^T,\quad \bm\alpha_2=(0,1,1)^T,\quad \bm\alpha_3=(1,1,1)^T
+\]
+依次变换到
+\[
+\bm\beta_1=(2,3,5)^T,\quad \bm\beta_2=(1,0,0)^T,\quad \bm\beta_3=(0,1,-1)^T.
+\]
+求 \(\mathcal A\) 在自然基和基 \(\bm\alpha_1,\bm\alpha_2,\bm\alpha_3\) 下的矩阵。
 \solution
-令 $P$ 的列为原基，$Q$ 的列为其像。由 $MP=Q$，自然基下矩阵为
-$M=QP^{-1}=\m{-1&-1&2\\1&-3&3\\-1&-5&5}$。
-原基下矩阵为 $P^{-1}Q=\m{2&0&-2\\1&-1&1\\2&1&0}$，每列是对应像在原基下的坐标。
+记自然基为 \(\bm e_1,\bm e_2,\bm e_3\)。由题设得
+\[
+\bm e_1=\bm\alpha_3-\bm\alpha_2,\qquad
+\bm e_2=\bm\alpha_2-\bm\alpha_1,\qquad
+\bm e_3=\bm\alpha_1.
+\]
+利用线性性，得
+\[
+\begin{aligned}
+\mathcal A(\bm e_1)&=\bm\beta_3-\bm\beta_2=(-1,1,-1)^T,\\
+\mathcal A(\bm e_2)&=\bm\beta_2-\bm\beta_1=(-1,-3,-5)^T,\\
+\mathcal A(\bm e_3)&=\bm\beta_1=(2,3,5)^T.
+\end{aligned}
+\]
+将这三个列向量依次排列，得 \(\mathcal A\) 在自然基下的矩阵为
+\[
+\begin{pmatrix}
+-1&-1&2\\
+1&-3&3\\
+-1&-5&5
+\end{pmatrix}.
+\]
+
+再将各 \(\bm\beta_i\) 用 \(\bm\alpha_1,\bm\alpha_2,\bm\alpha_3\) 表示。由上述自然基的表达式，有
+\[
+(x,y,z)^T=(z-y)\bm\alpha_1+(y-x)\bm\alpha_2+x\bm\alpha_3.
+\]
+代入三个像向量，得
+\[
+\begin{aligned}
+\mathcal A(\bm\alpha_1)&=2\bm\alpha_1+\bm\alpha_2+2\bm\alpha_3,\\
+\mathcal A(\bm\alpha_2)&=-\bm\alpha_2+\bm\alpha_3,\\
+\mathcal A(\bm\alpha_3)&=-2\bm\alpha_1+\bm\alpha_2.
+\end{aligned}
+\]
+故 \(\mathcal A\) 在基 \(\bm\alpha_1,\bm\alpha_2,\bm\alpha_3\) 下的矩阵为
+\[
+\begin{pmatrix}
+2&0&-2\\
+1&-1&1\\
+2&1&0
+\end{pmatrix}.
+\]
 
 \exercise{39}
-已知在基 $(1,-1),(1,1)$ 下矩阵为 $M=\m{2&3\\0&1}$，求在基 $(2,0),(-1,1)$ 下的矩阵。
+设线性变换 \(\mathcal A\) 在基 \(\alpha_1=(1,-1),\ \alpha_2=(1,1)\) 下的矩阵为
+\(\begin{pmatrix}2&3\\0&1\end{pmatrix}\)，求 \(\mathcal A\) 在基 \(\beta_1=(2,0),\ \beta_2=(-1,1)\) 下的矩阵。
 \solution
-新基在旧基中的坐标列为 $(1,1),(-1,0)$，故过渡阵 $P=\m{1&-1\\1&0}$，$\det P=1$。相似变换给 $P^{-1}MP=\m{1&0\\-4&2}$。
+由已知矩阵的两列得
+\[
+\mathcal A(\alpha_1)=2\alpha_1,\qquad
+\mathcal A(\alpha_2)=3\alpha_1+\alpha_2.
+\]
+由两组基向量的分量可得
+\[
+\beta_1=\alpha_1+\alpha_2,\qquad \beta_2=-\alpha_1.
+\]
+利用线性性，将两个新基向量的像分别用新基表示，得
+\[
+\begin{aligned}
+\mathcal A(\beta_1)
+&=\mathcal A(\alpha_1)+\mathcal A(\alpha_2)\\
+&=5\alpha_1+\alpha_2
+=(\alpha_1+\alpha_2)+4\alpha_1
+=\beta_1-4\beta_2,\\
+\mathcal A(\beta_2)
+&=-\mathcal A(\alpha_1)=-2\alpha_1=2\beta_2.
+\end{aligned}
+\]
+将上述两个像的坐标依次排成列，得到 \(\mathcal A\) 在基 \(\beta_1,\beta_2\) 下的矩阵为
+\[
+\begin{pmatrix}1&0\\-4&2\end{pmatrix}.
+\]
 
 \exercise{40}
-已知 $\alpha$ 基下矩阵为 $M=\m{2&3&1\\-1&0&3\\2&1&5}$，求两种 $\beta$ 基下的矩阵。
+设线性变换 \(\mathcal A\) 在基 \(\bm\alpha_1,\bm\alpha_2,\bm\alpha_3\) 下的矩阵为
+\[
+A=\begin{pmatrix}1&2&3\\-1&0&3\\2&1&5\end{pmatrix}.
+\]
+分别求 \(\mathcal A\) 在下列两组基 \(\bm\beta_1,\bm\beta_2,\bm\beta_3\) 下的矩阵。
+
+（1）\(\bm\beta_1=\bm\alpha_3,\ \bm\beta_2=\bm\alpha_1,\ \bm\beta_3=\bm\alpha_2\)。
+
+（2）\(\bm\beta_1=\bm\alpha_1,\ \bm\beta_2=\bm\alpha_2+\bm\alpha_3,\ \bm\beta_3=\bm\alpha_2-\bm\alpha_3\)。
 \solution
-（1）按 $\beta=(\alpha_3,\alpha_1,\alpha_2)$ 对行、列作同一换位，得 $\m{5&2&1\\1&2&3\\3&-1&0}$。
-（2）新基列为 $e_1,e_2+e_3,e_2-e_3$，过渡阵 $P$ 的行列式为 $-2$。用 $P^{-1}MP$ 得
-$\m{2&4&2\\1/2&9/2&-7/2\\-3/2&-3/2&1/2}$。
+设 \((\bm\beta_1,\bm\beta_2,\bm\beta_3)=(\bm\alpha_1,\bm\alpha_2,\bm\alpha_3)P\)，则 \(P\) 的第 \(j\) 列是 \(\bm\beta_j\) 在原基下的坐标。矩阵 \(AP\) 的各列给出 \(\mathcal A(\bm\beta_j)\) 在原基下的坐标，左乘 \(P^{-1}\) 即得这些向量在新基下的坐标，故所求矩阵为 \(B=P^{-1}AP\)。
+
+（1）新基依次为原基的第 \(3,1,2\) 个向量，故
+\[
+P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix},
+\qquad
+AP=\begin{pmatrix}3&1&2\\3&-1&0\\5&2&1\end{pmatrix}.
+\]
+左乘 \(P^{-1}\) 将 \(AP\) 的各行按第 \(3,1,2\) 行的顺序重排，得
+\[
+B=\begin{pmatrix}5&2&1\\3&1&2\\3&-1&0\end{pmatrix}.
+\]
+
+（2）由新基的表达式得
+\[
+P=\begin{pmatrix}1&0&0\\0&1&1\\0&1&-1\end{pmatrix},
+\qquad
+AP=\begin{pmatrix}1&5&-1\\-1&3&-3\\2&6&-4\end{pmatrix}.
+\]
+由 \(\bm\alpha_1=\bm\beta_1\)，\(\bm\alpha_2=(\bm\beta_2+\bm\beta_3)/2\)，\(\bm\alpha_3=(\bm\beta_2-\bm\beta_3)/2\) 可写出 \(P^{-1}\)，从而
+\[
+B=\frac12\begin{pmatrix}2&0&0\\0&1&1\\0&1&-1\end{pmatrix}
+\begin{pmatrix}1&5&-1\\-1&3&-3\\2&6&-4\end{pmatrix}
+=\frac12\begin{pmatrix}2&10&-2\\1&9&-7\\-3&-3&1\end{pmatrix}.
+\]
 
 \exercise{41}
-教材给出 $\alpha$ 基的列为 $(1,0,1),(2,1,0),(1,1,1)$，$\beta$ 基的列为 $(2,3,1),(7,9,5),(3,4,3)$。求 $A\alpha_i=\beta_i$ 在两基下的矩阵。
-\solution
-令 $P_\alpha,P_\beta$ 依次由各基的自然坐标列组成，过渡阵为
+在 $\mathbb R^3$ 中给定两组基
 \[
-T=P_\alpha^{-1}P_\beta=\m{-3/2&-3&-1\\1/2&1&0\\5/2&8&4}.
+\begin{aligned}
+\bm\alpha_1&=(1,0,1)^T,&\bm\alpha_2&=(2,1,0)^T,&\bm\alpha_3&=(1,1,1)^T,\\
+\bm\beta_1&=(2,3,1)^T,&\bm\beta_2&=(7,9,5)^T,&\bm\beta_3&=(3,4,3)^T.
+\end{aligned}
 \]
-在 $\alpha$ 基下，$A$ 的第 $i$ 列是 $[\beta_i]_\alpha$，所以矩阵为 $T$。在 $\beta$ 基下，矩阵为 $T^{-1}TT=T$，其中 $T$ 可逆是因为两组均为基。
+定义线性变换 $\mathcal A(\bm\alpha_i)=\bm\beta_i$（$i=1,2,3$）。
+
+（1）求 $\mathcal A$ 在基 $\bm\alpha_1,\bm\alpha_2,\bm\alpha_3$ 下的矩阵。
+
+（2）求 $\mathcal A$ 在基 $\bm\beta_1,\bm\beta_2,\bm\beta_3$ 下的矩阵。
+\solution
+（1）先求任意向量 $(x,y,z)^T$ 在第一组基下的坐标。设
+\[
+(x,y,z)^T=a\bm\alpha_1+b\bm\alpha_2+c\bm\alpha_3.
+\]
+比较分量得
+\[
+a+2b+c=x,\qquad b+c=y,\qquad a+c=z.
+\]
+第一式减去第三式得 $2b=x-z$，再依次求出 $c$ 和 $a$，得
+\[
+\begin{pmatrix}a\\b\\c\end{pmatrix}
+=\frac12\begin{pmatrix}x-2y+z\\x-z\\-x+2y+z\end{pmatrix}.
+\]
+将 $\bm\beta_1,\bm\beta_2,\bm\beta_3$ 的分量依次代入上式，所得坐标按列排列，即得 $\mathcal A$ 在第一组基下的矩阵
+\[
+M=\frac12\begin{pmatrix}
+-3&-6&-2\\
+1&2&0\\
+5&16&8
+\end{pmatrix}.
+\]
+
+（2）记 $M=(m_{ij})$。由（1）可知
+\[
+\bm\beta_j=\sum_{i=1}^3 m_{ij}\bm\alpha_i.
+\]
+对等式两端施行 $\mathcal A$，由线性性得
+\[
+\mathcal A(\bm\beta_j)
+=\sum_{i=1}^3 m_{ij}\mathcal A(\bm\alpha_i)
+=\sum_{i=1}^3 m_{ij}\bm\beta_i.
+\]
+因此 $\mathcal A(\bm\beta_j)$ 在第二组基下的坐标恰为 $M$ 的第 $j$ 列，故 $\mathcal A$ 在第二组基下的矩阵仍为
+\[
+M=\frac12\begin{pmatrix}
+-3&-6&-2\\
+1&2&0\\
+5&16&8
+\end{pmatrix}.
+\]
 
 \exercise{42}
-若 $A^{n-1}\alpha\ne0,A^n\alpha=0$，证明有一组基使 $A$ 的矩阵为上副对角全为 $1$ 的零特征值若当块。
+设 \(V\) 为 \(n\) 维线性空间，\(\mathcal A\colon V\to V\) 为线性变换。若存在 \(\alpha\in V\)，使得 \(\mathcal A^{n-1}\alpha\ne0\)，但 \(\mathcal A^n\alpha=0\)，证明 \(\mathcal A\) 在某组基下的矩阵为
+\[
+\begin{pmatrix}
+0&1&0&\cdots&0\\
+ &0&1&\ddots&\vdots\\
+ & &\ddots&\ddots&0\\
+ & & &0&1\\
+ & & & &0
+\end{pmatrix},
+\]
+其中空白处均为零。
 \solution
-考虑 $\alpha,A\alpha,\ldots,A^{n-1}\alpha$。若存在非零关系，取其中最小幂次 $j$ 的非零系数，施加 $A^{n-1-j}$ 后只剩该系数乘 $A^{n-1}\alpha$，矛盾。故它们无关且恰有 $n$ 个。把这一组向量倒序，每个基向量被送到前一个，首个被送到零，矩阵即所求。
+证明：取
+\[
+\alpha_j=\mathcal A^{n-j}\alpha,\qquad j=1,2,\ldots,n,
+\]
+其中 \(\mathcal A^0\) 表示恒等变换。由题设，\(\alpha_1\ne0\)，且
+\[
+\mathcal A\alpha_1=0,\qquad
+\mathcal A\alpha_j=\alpha_{j-1}\quad(2\le j\le n).
+\]
+下面证明 \(\alpha_1,\ldots,\alpha_n\) 线性无关。设
+\[
+c_1\alpha_1+c_2\alpha_2+\cdots+c_n\alpha_n=0.
+\]
+若系数不全为零，取使 \(c_k\ne0\) 的最大下标 \(k\)。对等式两边作用 \(\mathcal A^{k-1}\)。当 \(j<k\) 时，由于 \(\mathcal A^j\alpha_j=\mathcal A^n\alpha=0\)，故 \(\mathcal A^{k-1}\alpha_j=0\)。又 \(\mathcal A^{k-1}\alpha_k=\alpha_1\)，于是得到
+\[
+c_k\alpha_1=0.
+\]
+这与 \(c_k\ne0\) 且 \(\alpha_1\ne0\) 矛盾。因此各系数全为零，所取的 \(n\) 个向量线性无关，从而构成 \(V\) 的一组基。
+
+在这组有序基下，\(\mathcal A\) 的矩阵的第一列为零列，第 \(j\) 列（\(2\le j\le n\)）仅第 \(j-1\) 个元素为 \(1\)，其余元素均为零。故所得矩阵正是题给矩阵。
 
 \exercise{43}
-给定基 $\alpha_1,\ldots,\alpha_n$ 和任意向量 $\beta_i$，证明存在线性变换送 $\alpha_i$ 到 $\beta_i$。
+设 \(\alpha_1,\alpha_2,\ldots,\alpha_n\) 为线性空间 \(V\) 的一组基。证明对于任意 \(\beta_1,\beta_2,\ldots,\beta_n\in V\)，存在线性变换 \(\mathcal A:V\to V\)，使得 \(\mathcal A(\alpha_i)=\beta_i\)（\(i=1,2,\ldots,n\)）。
 \solution
-对 $v=\sum_i x_i\alpha_i$，定义 $A(v)=\sum_i x_i\beta_i$。坐标唯一使定义无歧义，线性组合的坐标按相同系数组合，所以 $A$ 线性，并在各基向量上取题定值。线性性也说明这个变换唯一。
+任取 \(\xi\in V\)。由于 \(\alpha_1,\ldots,\alpha_n\) 是 \(V\) 的一组基，存在唯一的一组数 \(x_1,\ldots,x_n\)，使得
+\[
+\xi=\sum_{i=1}^n x_i\alpha_i.
+\]
+用同一组系数定义
+\[
+\mathcal A(\xi)=\sum_{i=1}^n x_i\beta_i.
+\]
+由于各 \(\beta_i\) 都在 \(V\) 中，且系数由 \(\xi\) 唯一确定，故上式定义了从 \(V\) 到 \(V\) 的映射。
+
+再任取 \(\eta=\sum_{i=1}^n y_i\alpha_i\in V\) 及任意两个数 \(k,l\)。由定义得
+\[
+\begin{aligned}
+\mathcal A(k\xi+l\eta)
+&=\mathcal A\left(\sum_{i=1}^n(kx_i+ly_i)\alpha_i\right)\\
+&=\sum_{i=1}^n(kx_i+ly_i)\beta_i\\
+&=k\mathcal A(\xi)+l\mathcal A(\eta).
+\end{aligned}
+\]
+故 \(\mathcal A\) 是线性变换。对每个 \(i=1,\ldots,n\)，基向量 \(\alpha_i\) 的第 \(i\) 个坐标为 \(1\)，其余坐标均为 \(0\)，所以 \(\mathcal A(\alpha_i)=\beta_i\)。这就证明了所求的线性变换存在。
 
 \exercise{44}
-在次数不超过二的多项式中，$A(1)=x^2+x+3,\ A(x)=2x+1,\ A(x^2)=2x^2+3$。求特征值及空间。
+设 \(V\) 为次数不超过 \(2\) 的多项式构成的线性空间，线性变换 \(\mathcal A:V\to V\) 满足
+\[
+\mathcal A(1)=x^2+x+3,\qquad
+\mathcal A(x)=2x+1,\qquad
+\mathcal A(x^2)=2x^2+3.
+\]
+求 \(\mathcal A\) 的特征值和特征向量。
 \solution
-在 $(1,x,x^2)$ 下矩阵为 $\m{3&1&3\\1&2&0\\1&0&2}$，特征多项式为 $(t-2)(t^2-5t+2)$。$\lambda=2$ 时，常数项系数为零且一次项系数为二次项系数的 $-3$ 倍，特征空间由 $x^2-3x$ 张成；$\lambda=(5\pm\sqrt{17})/2$ 时，两高次项系数相等，常数项系数为其 $\lambda-2$ 倍，空间由 $x^2+x+\lambda-2$ 张成。
+取有序基 \(1,x,x^2\)，将三个基向量的像的坐标依次排成列，得 \(\mathcal A\) 的矩阵
+\[
+A=\begin{pmatrix}3&1&3\\1&2&0\\1&0&2\end{pmatrix}.
+\]
+按第一行展开特征行列式，得
+\[
+\begin{aligned}
+|\lambda I-A|
+&=(\lambda-3)(\lambda-2)^2-(\lambda-2)-3(\lambda-2)\\
+&=(\lambda-2)(\lambda^2-5\lambda+2).
+\end{aligned}
+\]
+故特征值为 \(2\) 和 \(\lambda_\pm=(5\pm\sqrt{17})/2\)。
+
+设 \(p(x)=a+bx+cx^2\ne 0\)。由 \(\mathcal A(p)=\lambda p\)，比较同次项系数，得
+\[
+\begin{cases}
+(3-\lambda)a+b+3c=0,\\
+a=(\lambda-2)b,\\
+a=(\lambda-2)c.
+\end{cases}
+\]
+当 \(\lambda=2\) 时，\(a=0,\ b=-3c\)，故全部特征向量为
+\[
+p(x)=c(x^2-3x),\qquad c\ne0.
+\]
+当 \(\lambda=\lambda_+\) 或 \(\lambda_-\) 时，因 \(\lambda\ne2\)，后两式给出 \(b=c,\ a=(\lambda-2)c\)。代入第一式，左端为
+\[
+[(3-\lambda)(\lambda-2)+4]c=-(\lambda^2-5\lambda+2)c=0.
+\]
+因此分别对应于 \(\lambda_\pm\) 的全部特征向量为
+\[
+p_\pm(x)=c\left(x^2+x+\frac{1\pm\sqrt{17}}{2}\right),\qquad c\ne0,
+\]
+其中正负号与特征值的取法一致。
 
 \exercise{45}
-对 $F^{n\times n}$ 中的转置变换求特征值、特征向量并讨论对角化。
+设 \(V=F^{n\times n}\)。
+
+（1）证明 \(V\) 的变换 \(\mathcal A\colon \bm x\mapsto \bm x^{T}\) 是线性变换。
+
+（2）求 \(\mathcal A\) 的特征值与特征向量，并判断 \(\mathcal A\) 是否可对角化。
 \solution
-（1）$(aX+bY)^T=aX^T+bY^T$，故线性。（2）转置两次为恒等，故特征值只能为 $\pm1$。$1$ 的特征空间为对称阵，以 $E_{ii}$ 和 $E_{ij}+E_{ji}$（$i<j$）为基；$-1$ 的空间为反对称阵，以 $E_{ij}-E_{ji}$（$i<j$）为基。$n=1$ 时后者为空的基，$-1$ 不出现。由 $X=(X+X^T)/2+(X-X^T)/2$ 且两空间交为零，合并得特征基，故可对角化。
+（1）任取 \(\bm x,\bm y\in V\) 和 \(a,b\in F\)，由转置的运算性质得
+\[
+\begin{aligned}
+\mathcal A(a\bm x+b\bm y)
+&=(a\bm x+b\bm y)^T\\
+&=a\bm x^T+b\bm y^T
+=a\mathcal A(\bm x)+b\mathcal A(\bm y).
+\end{aligned}
+\]
+所以 \(\mathcal A\) 是线性变换。
+
+（2）设 \(\bm x\ne 0\) 且 \(\mathcal A(\bm x)=\lambda\bm x\)。再作一次转置，得
+\[
+\bm x=(\bm x^T)^T=\mathcal A^2(\bm x)
+=\lambda^2\bm x.
+\]
+因此 \(\lambda^2=1\)，即 \(\lambda=1\) 或 \(\lambda=-1\)。
+
+当 \(\lambda=1\) 时，特征向量恰为满足 \(\bm x^T=\bm x\) 的所有非零对称矩阵。当 \(\lambda=-1\) 时，特征向量恰为满足 \(\bm x^T=-\bm x\) 的所有非零反对称矩阵。
+
+记 \(E_{ij}\) 为第 \((i,j)\) 个元素是 \(1\)、其余元素都是 \(0\) 的矩阵。对称矩阵的主对角元和上三角部分可任意选取，下三角部分由对称性确定，故对称矩阵空间的一组基为
+\[
+E_{ii}\quad(1\le i\le n),\qquad
+E_{ij}+E_{ji}\quad(1\le i<j\le n).
+\]
+反对称矩阵的主对角元全为零，下三角部分的元素与上三角部分的对应元素互为相反数，故反对称矩阵空间的一组基为
+\[
+E_{ij}-E_{ji}\quad(1\le i<j\le n).
+\]
+每个 \(\bm x\in V\) 均可写成
+\[
+\bm x=\frac{\bm x+\bm x^T}{2}
++\frac{\bm x-\bm x^T}{2},
+\]
+其中第一项对称，第二项反对称。又因同时对称和反对称的矩阵只有零矩阵，故 \(V\) 是这两个子空间的直和。合并上述两组基便得到 \(V\) 的一组特征向量基，所以 \(\mathcal A\) 可对角化。
+
+当 \(n\ge 2\) 时，两个特征值 \(1,-1\) 均存在，对应特征子空间的维数分别为
+\[
+n+\frac{n(n-1)}2=\frac{n(n+1)}2,\qquad
+\frac{n(n-1)}2.
+\]
+当 \(n=1\) 时，\(\mathcal A\) 为恒等变换，只有特征值 \(1\)，所有非零矩阵都是其特征向量。
 
 \exercise{46*}
-求教材四个矩阵的若当标准形。记 $J_k(\lambda)$ 为 $k$ 阶、上副对角元为 $1$ 的若当块。
+求下列矩阵的若当标准形。
+\[
+\begin{aligned}
+(1)\quad A_1&=\begin{pmatrix}2&-2&3\\1&1&1\\1&3&-1\end{pmatrix},
+& (2)\quad A_2&=\begin{pmatrix}4&-9&-4\\6&-12&-5\\-7&13&5\end{pmatrix},\\
+(3)\quad A_3&=\begin{pmatrix}1&2&3&4\\0&1&2&3\\0&0&1&2\\0&0&0&1\end{pmatrix},
+& (4)\quad A_4&=\begin{pmatrix}
+0&1&0&\cdots&0&0\\
+0&0&1&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&0&1\\
+1&0&0&\cdots&0&0
+\end{pmatrix}_{n\times n}.
+\end{aligned}
+\]
 \solution
-\begin{enumerate}
-\item $A=\m{2&-2&3\\1&1&1\\1&3&-1}$。特征多项式为 $(t+2)(t-1)(t-3)$，有三个互异根，故形为 $\diag(-2,1,3)$。
-\item $A=\m{4&-9&-4\\6&-12&-5\\-7&13&5}$。特征多项式为 $(t+1)^3$，$A+I$ 有两个主元，所以该根的特征空间为一维，只能有一个块，故为 $J_3(-1)$。
-\item $A=\m{1&2&3&4\\0&1&2&3\\0&0&1&2\\0&0&0&1}$。$N=A-I$ 为严格上三角，$N^4=0$，且 $N^3$ 的 $(1,4)$ 元为 $2^3$，所以最大块阶数为 $4$，形为 $J_4(1)$。
-\item 循环矩阵 $A$ 送 $(x_1,\ldots,x_n)$ 到 $(x_2,\ldots,x_n,x_1)$。对每个 $\lambda^n=1$，向量 $(1,\lambda,\ldots,\lambda^{n-1})^T$ 是特征向量。这 $n$ 个根在复数域互异，故若当标准形是所有 $n$ 次单位根构成的对角阵。
-\end{enumerate}
+记 \(J_m(a)\) 为主对角元均为 \(a\)、上副对角元均为 \(1\)、其余元素均为 \(0\) 的 \(m\) 阶若当块。
+
+（1）沿第一行展开特征行列式，得
+\[
+\begin{aligned}
+|\lambda I-A_1|
+&=(\lambda-2)(\lambda^2-4)+2(\lambda+2)-3(\lambda+2)\\
+&=(\lambda+2)(\lambda-1)(\lambda-3).
+\end{aligned}
+\]
+三个特征值互异，各对应一个一阶若当块，故若当标准形为
+\[
+\operatorname{diag}(-2,1,3).
+\]
+
+（2）沿第一行展开，得
+\[
+\begin{aligned}
+|\lambda I-A_2|
+&=(\lambda-4)(\lambda^2+7\lambda+5)
++9(6\lambda+5)-4(7\lambda+6)\\
+&=\lambda^3+3\lambda^2+3\lambda+1=(\lambda+1)^3.
+\end{aligned}
+\]
+唯一的特征值为 \(-1\)。矩阵 \(A_2+I\) 的行列式为零，而其左上角的二阶子式为
+\[
+\begin{vmatrix}5&-9\\6&-11\end{vmatrix}=-1\ne0.
+\]
+故 \(\operatorname{rank}(A_2+I)=2\)，相应特征子空间的维数为 \(3-2=1\)。因此只有一个若当块，其阶数为 \(3\)，若当标准形为
+\[
+J_3(-1)=\begin{pmatrix}-1&1&0\\0&-1&1\\0&0&-1\end{pmatrix}.
+\]
+
+（3）\(A_3\) 为上三角矩阵，故特征多项式为 \((\lambda-1)^4\)。在 \(A_3-I\) 中，末行全为零，取前三行和后三列所得的子式为
+\[
+\begin{vmatrix}2&3&4\\0&2&3\\0&0&2\end{vmatrix}=8\ne0.
+\]
+故 \(\operatorname{rank}(A_3-I)=3\)，特征值 \(1\) 对应的若当块只有 \(4-3=1\) 个。所求若当标准形为
+\[
+J_4(1)=\begin{pmatrix}1&1&0&0\\0&1&1&0\\0&0&1&1\\0&0&0&1\end{pmatrix}.
+\]
+
+（4）设 \(x=(x_1,\ldots,x_n)^{\mathrm T}\ne0\)。由 \(A_4x=\lambda x\) 得
+\[
+x_{j+1}=\lambda x_j\quad(1\le j<n),\qquad x_1=\lambda x_n.
+\]
+于是 \(x_j=\lambda^{j-1}x_1\)，且 \(x_1\ne0\)，否则 \(x=0\)。代入最后一个等式得 \(\lambda^n=1\)。反过来，每个满足 \(\lambda^n=1\) 的数都对应特征向量 \((1,\lambda,\ldots,\lambda^{n-1})^{\mathrm T}\)。令 \(\omega=e^{2\pi\mathrm i/n}\)，则 \(1,\omega,\ldots,\omega^{n-1}\) 为 \(n\) 个互异的特征值，故若当标准形为
+\[
+\operatorname{diag}(1,\omega,\ldots,\omega^{n-1}).
+\]
 
 \exercise{47*}
-对 $A=\m{2&-2&3\\10&-4&5\\5&-4&6}$ 求 $T$ 使 $T^{-1}AT$ 为若当标准形。
+设
+\[
+A=\begin{pmatrix}2&-2&3\\10&-4&5\\5&-4&6\end{pmatrix},
+\]
+求方阵 \(T\)，使 \(T^{-1}AT\) 为若当标准形。
 \solution
-特征多项式为 $(t-1)^2(t-2)$。置 $N=A-I$，取 $w=(-1,1,0)^T$，得 $Nw=(-3,-15,-9)^T=v$，$Nv=0$。对 $\lambda=2$，取 $u=(4,15,10)^T$ 并检验 $Au=2u$。因此令 $T=(v,w,u)$，前两列组成长度 $2$ 的链，末列对应另一特征值。直接计算 $\det T=-9\ne0$，且 $AT=T\diag(J_2(1),2)$，所以这就是所求变换。
+计算特征多项式得
+\[
+\begin{aligned}
+|\lambda I-A|
+&=\begin{vmatrix}
+\lambda-2&2&-3\\
+-10&\lambda+4&-5\\
+-5&4&\lambda-6
+\end{vmatrix}\\
+&=\lambda^3-4\lambda^2+5\lambda-2
+=(\lambda-1)^2(\lambda-2).
+\end{aligned}
+\]
+对二重特征值 \(1\)，作初等行变换得
+\[
+A-I=\begin{pmatrix}1&-2&3\\10&-5&5\\5&-4&5\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&0&-1/3\\0&1&-5/3\\0&0&0\end{pmatrix}.
+\]
+故特征子空间只有一维，取特征向量 \(\alpha_1=(1,5,3)^{\mathrm T}\)。对应的若当块为二阶，需再求 \(\alpha_2=(x,y,z)^{\mathrm T}\) 使 \((A-I)\alpha_2=\alpha_1\)。对增广矩阵作初等行变换得
+\[
+\left(\begin{array}{ccc|c}
+1&-2&3&1\\10&-5&5&5\\5&-4&5&3
+\end{array}\right)
+\longrightarrow
+\left(\begin{array}{ccc|c}
+1&0&-1/3&1/3\\0&1&-5/3&-1/3\\0&0&0&0
+\end{array}\right).
+\]
+于是 \(x=(z+1)/3,\ y=(5z-1)/3\)。取 \(z=2\)，得 \(\alpha_2=(1,3,2)^{\mathrm T}\)。
+
+对特征值 \(2\)，方程 \((A-2I)(x,y,z)^{\mathrm T}=0\) 为
+\[
+\begin{cases}
+-2y+3z=0,\\
+10x-6y+5z=0,\\
+5x-4y+4z=0.
+\end{cases}
+\]
+由第一式得 \(y=3z/2\)，代入后两式均得 \(5x=2z\)。取 \(z=10\)，得 \(\alpha_3=(4,15,10)^{\mathrm T}\)。令
+\[
+T=(\alpha_1,\alpha_2,\alpha_3)
+=\begin{pmatrix}1&1&4\\5&3&15\\3&2&10\end{pmatrix}.
+\]
+因 \(|T|=-1\ne0\)，且
+\[
+AT=(\alpha_1,\alpha_1+\alpha_2,2\alpha_3),
+\]
+故
+\[
+T^{-1}AT=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}.
+\]
 
 \exercise{48*}
-设 $A^2=A$，用若当标准形证明 $\tr A=\rank A$。
+设方阵 \(A\) 满足 \(A^2=A\)。用矩阵的若当标准型证明 \(\operatorname{Tr}(A)=\operatorname{rank}(A)\)。
 \solution
-若当块 $J$ 也满足 $J^2=J$，故每个对角元 $\lambda$ 为 $0$ 或 $1$。若块长至少为二，比较紧邻上副对角元，必有 $2\lambda=1$，与 $\lambda=0$ 或 $1$ 矛盾。故只有一阶块。迹与秩在相似下不变，对所得对角阵两者都是 $1$ 的个数。
-\exercise{49*}
-求 $\dot x=2x-2y+3z,\ \dot y=10x-4y+5z,\ \dot z=5x-4y+6z$ 的通解。
-\solution
-系数阵与第 47* 题相同。令 $X=(x,y,z)^T=T\xi$，用该题的列向量 $v,w,u$ 组成 $T$。于是 $\dot\xi_1=\xi_1+\xi_2,\ \dot\xi_2=\xi_2,\ \dot\xi_3=2\xi_3$。先解后两式，再对第一式乘积分因子 $e^{-t}$，得到
+设 \(A\) 为 \(n\) 阶方阵，取可逆矩阵 \(P\)，使 \(J=P^{-1}AP\) 为 \(A\) 的若当标准型。由
 \[
-X(t)=e^t(C_1+C_2t)v+e^tC_2w+e^{2t}C_3u.
+J^2=P^{-1}A^2P=P^{-1}AP=J
 \]
-其中 $C_1,C_2,C_3$ 任意。对表达式求导，用 $Av=v,\ Aw=w+v,\ Au=2u$ 代入，等于 $AX$。
+可知，\(J\) 的每个若当块 \(B=J_m(\lambda)\) 都满足 \(B^2=B\)。
+
+比较主对角元得 \(\lambda^2=\lambda\)，故 \(\lambda=0\) 或 \(\lambda=1\)。若 \(m\ge 2\)，则 \(B\) 的第 \(1\) 行第 \(2\) 列的元素为 \(1\)，而
+\[
+(B^2)_{12}=\lambda\cdot 1+1\cdot\lambda=2\lambda.
+\]
+由 \(B^2=B\) 得 \(2\lambda=1\)，这与 \(\lambda\) 只能取 \(0\) 或 \(1\) 矛盾。因此每个若当块都是一阶的。
+
+设其中有 \(r\) 个块为 \((1)\)，其余 \(n-r\) 个块为 \((0)\)。于是 \(J\) 的主对角元之和为 \(r\)，且它的 \(r\) 个非零列是互不相同的标准单位列向量，故秩也为 \(r\)。由相似变换保持迹和秩，得
+\[
+\operatorname{Tr}(A)=\operatorname{Tr}(J)=r
+=\operatorname{rank}(J)=\operatorname{rank}(A).
+\]
+
+\exercise{49*}
+设 \(x=x(t),\,y=y(t),\,z=z(t)\)，求解常微分方程组
+\[
+\begin{cases}
+\dfrac{\mathrm dx}{\mathrm dt}=2x-2y+3z,\\[4pt]
+\dfrac{\mathrm dy}{\mathrm dt}=10x-4y+5z,\\[4pt]
+\dfrac{\mathrm dz}{\mathrm dt}=5x-4y+6z.
+\end{cases}
+\]
+\solution
+令 \(X=(x,y,z)^{\mathrm T}\)，则原方程组可写成 \(X'=AX\)，其中
+\[
+A=\begin{pmatrix}2&-2&3\\10&-4&5\\5&-4&6\end{pmatrix}.
+\]
+由第47*题，取
+\[
+T=\begin{pmatrix}1&1&4\\5&3&15\\3&2&10\end{pmatrix},
+\qquad
+T^{-1}AT=J=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}.
+\]
+令 \(X=TU\)，其中 \(U=(u,v,w)^{\mathrm T}\)。因 \(T\) 为常矩阵，故 \(TU'=ATU\)，即 \(U'=JU\)。于是
+\[
+u'=u+v,\qquad v'=v,\qquad w'=2w.
+\]
+由后两式得 \(v=C_2e^t,\ w=C_3e^{2t}\)。代入第一式并乘以 \(e^{-t}\)，得
+\[
+(e^{-t}u)'=e^{-t}(u'-u)=C_2,
+\qquad u=(C_1+C_2t)e^t.
+\]
+将 \(u,v,w\) 代回 \(X=TU\)，得原方程组的通解
+\[
+\begin{aligned}
+x(t)&=[C_1+(t+1)C_2]e^t+4C_3e^{2t},\\
+y(t)&=[5C_1+(5t+3)C_2]e^t+15C_3e^{2t},\\
+z(t)&=[3C_1+(3t+2)C_2]e^t+10C_3e^{2t},
+\end{aligned}
+\]
+其中 \(C_1,C_2,C_3\) 为任意常数。
 

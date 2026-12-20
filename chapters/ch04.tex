@@ -3,314 +3,1992 @@
 本章按教材记 $A^*$ 为伴随矩阵，复矩阵的共轭转置写作 $\overline A^{\,T}$。
 
 \exercise{1}
-完成定理 4.2.1（加法与数乘）和 4.2.2（矩阵乘法）的证明。
+完成教材第 94 页定理 4.2.1 和第 97 页定理 4.2.2 的证明。设 \(A,B,C\) 是数域 \(F\) 上使各式有意义的矩阵，\(\lambda,\mu\in F\)，\(O\) 为零矩阵，\(I\) 为单位矩阵。证明矩阵加法和数乘满足
+\[
+\begin{aligned}
+A+B&=B+A,& (A+B)+C&=A+(B+C),\\
+A+O&=O+A=A,& A+(-A)&=(-A)+A=O,\\
+(\lambda+\mu)A&=\lambda A+\mu A,& \lambda(A+B)&=\lambda A+\lambda B,\\
+(\lambda\mu)A&=\lambda(\mu A),& 1A&=A.
+\end{aligned}
+\]
+再证明矩阵乘法满足
+\[
+\begin{aligned}
+(AB)C&=A(BC),& IA&=AI=A,\\
+(A+B)C&=AC+BC,& A(B+C)&=AB+AC,\\
+\lambda(AB)&=(\lambda A)B=A(\lambda B).
+\end{aligned}
+\]
 \solution
-加法交换、结合、零元、负元分别逐项化为 $a+b=b+a,(a+b)+c=a+(b+c),a+0=a,a-a=0$。两个分配律和数乘结合律逐项化为 $(\lambda+\mu)a=\lambda a+\mu a,\lambda(a+b)=\lambda a+\lambda b,(\lambda\mu)a=\lambda(\mu a)$，且 $1a=a$。乘法结合律两边的 $(i,j)$ 元均为有限和 $\sum_{k,\ell}a_{ik}b_{k\ell}c_{\ell j}$；单位矩阵只保留指标相等的一项。将 $\sum_k(a_{ik}+b_{ik})c_{kj}$ 及 $\sum_k a_{ik}(b_{kj}+c_{kj})$ 分成两个和即为两分配律，把常数 $\lambda$ 移入或移出求和即得数乘结合律。
+定理 4.2.1。设 \(A=(a_{ij}),B=(b_{ij}),C=(c_{ij})\) 均为 \(m\times n\) 矩阵。固定任意位置 \((i,j)\)，简记 \(a=a_{ij}, b=b_{ij}, c=c_{ij}\)。矩阵加法与数乘都按对应元素进行，故由数域中的加法运算律得
+\[
+\begin{aligned}
+(A+B)_{ij}&=a+b=b+a=(B+A)_{ij},\\
+((A+B)+C)_{ij}&=(a+b)+c=a+(b+c)=(A+(B+C))_{ij},\\
+(A+O)_{ij}&=a+0=a=0+a=(O+A)_{ij},\\
+(A+(-A))_{ij}&=a+(-a)=0=(-a)+a=((-A)+A)_{ij}.
+\end{aligned}
+\]
+由数域中的分配律、乘法结合律和单位元的性质得
+\[
+\begin{aligned}
+((\lambda+\mu)A)_{ij}&=(\lambda+\mu)a=\lambda a+\mu a=(\lambda A+\mu A)_{ij},\\
+(\lambda(A+B))_{ij}&=\lambda(a+b)=\lambda a+\lambda b=(\lambda A+\lambda B)_{ij},\\
+((\lambda\mu)A)_{ij}&=(\lambda\mu)a=\lambda(\mu a)=(\lambda(\mu A))_{ij},\\
+(1A)_{ij}&=1\cdot a=a=A_{ij}.
+\end{aligned}
+\]
+由于 \((i,j)\) 任意，定理 4.2.1 的八个等式均成立。
+
+定理 4.2.2。以下各式中 \(A,B,C\) 的元素分别记为 \(a_{ij},b_{ij},c_{ij}\)。
+
+（1）设 \(A,B,C\) 的大小依次为 \(m\times n,n\times p,p\times q\)。按乘法定义展开，交换两个有限求和的次序，得
+\[
+\begin{aligned}
+((AB)C)_{ij}
+&=\sum_{\ell=1}^{p}(AB)_{i\ell}c_{\ell j}
+=\sum_{\ell=1}^{p}\sum_{k=1}^{n}a_{ik}b_{k\ell}c_{\ell j}\\
+&=\sum_{k=1}^{n}a_{ik}\left(\sum_{\ell=1}^{p}b_{k\ell}c_{\ell j}\right)
+=\sum_{k=1}^{n}a_{ik}(BC)_{kj}=(A(BC))_{ij}.
+\end{aligned}
+\]
+故 \((AB)C=A(BC)\)。
+
+（2）设 \(A\) 为 \(m\times n\) 矩阵。单位矩阵的主对角元为 \(1\)，其余元素为 \(0\)，所以左乘时只有 \(k=i\) 的项可能非零，右乘时只有 \(k=j\) 的项可能非零。于是
+\[
+(I_mA)_{ij}=\sum_{k=1}^{m}(I_m)_{ik}a_{kj}=a_{ij},
+\qquad
+(AI_n)_{ij}=\sum_{k=1}^{n}a_{ik}(I_n)_{kj}=a_{ij}.
+\]
+故 \(I_mA=AI_n=A\)。
+
+（3）设 \(A,B\) 均为 \(m\times n\) 矩阵，\(C\) 为 \(n\times p\) 矩阵。由数的分配律，
+\[
+\begin{aligned}
+((A+B)C)_{ij}
+&=\sum_{k=1}^{n}(a_{ik}+b_{ik})c_{kj}\\
+&=\sum_{k=1}^{n}a_{ik}c_{kj}+\sum_{k=1}^{n}b_{ik}c_{kj}
+=(AC+BC)_{ij}.
+\end{aligned}
+\]
+故 \((A+B)C=AC+BC\)。
+
+（4）设 \(A\) 为 \(m\times n\) 矩阵，\(B,C\) 均为 \(n\times p\) 矩阵。此时
+\[
+\begin{aligned}
+(A(B+C))_{ij}
+&=\sum_{k=1}^{n}a_{ik}(b_{kj}+c_{kj})\\
+&=\sum_{k=1}^{n}a_{ik}b_{kj}+\sum_{k=1}^{n}a_{ik}c_{kj}
+=(AB+AC)_{ij}.
+\end{aligned}
+\]
+故 \(A(B+C)=AB+AC\)。
+
+（5）设 \(A,B\) 分别为 \(m\times n,n\times p\) 矩阵。因 \(\lambda\) 是数域 \(F\) 中的数，可以将它乘到每一项的任一因子上，故
+\[
+\begin{aligned}
+(\lambda(AB))_{ij}
+&=\lambda\sum_{k=1}^{n}a_{ik}b_{kj}\\
+&=\sum_{k=1}^{n}(\lambda a_{ik})b_{kj}=((\lambda A)B)_{ij}\\
+&=\sum_{k=1}^{n}a_{ik}(\lambda b_{kj})=(A(\lambda B))_{ij}.
+\end{aligned}
+\]
+故 \(\lambda(AB)=(\lambda A)B=A(\lambda B)\)。至此，定理 4.2.2 的五条性质均得证。
 
 \exercise{2}
-将任意方阵写成对称阵与反对称阵之和。
+证明：每个方阵都可以表示为一个对称阵与一个反对称阵之和的形式。
 \solution
-取 $S=(A+A^T)/2,\ K=(A-A^T)/2$，转置得 $S^T=S,\ K^T=-K$，且 $S+K=A$。反过来若 $A=S+K$，则 $A^T=S-K$，故这两个分量唯一。
+任取一个 $n$ 阶方阵 $A$。若 $A=S+K$，其中 $S$ 为对称阵，$K$ 为反对称阵，则
+\[
+A^T=S^T+K^T=S-K.
+\]
+将 $A=S+K$ 与 $A^T=S-K$ 两式分别相加、相减，得
+\[
+2S=A+A^T,\qquad 2K=A-A^T.
+\]
+据此取
+\[
+S=\frac{A+A^T}{2},\qquad K=\frac{A-A^T}{2}.
+\]
+由转置的运算性质，有
+\[
+\begin{aligned}
+S^T&=\frac{A^T+(A^T)^T}{2}=\frac{A^T+A}{2}=S,\\
+K^T&=\frac{A^T-(A^T)^T}{2}=\frac{A^T-A}{2}=-K.
+\end{aligned}
+\]
+故 $S$ 为对称阵，$K$ 为反对称阵，且
+\[
+S+K=\frac{A+A^T}{2}+\frac{A-A^T}{2}=A.
+\]
+因此每个方阵都可以表示为一个对称阵与一个反对称阵之和。
 
 \exercise{3}
-设 $A=\m{-3&-1&-2\\1&3&4}$，$B=\m{2&2&-2\\4&-1&-4\\4&3&-3}$，$C=\m{1&1\\-4&1\\-1&-2}$，求七个矩阵乘积。
+设
+\[
+A=\begin{pmatrix}-3&-1&-2\\1&3&4\end{pmatrix},\quad
+B=\begin{pmatrix}2&2&-2\\4&-1&-4\\4&3&-3\end{pmatrix},\quad
+C=\begin{pmatrix}1&1\\-4&1\\-1&-2\end{pmatrix},
+\]
+计算 \(AB,BC,ABC,B^2,AC,CA\)。
 \solution
-逐个作行与列的配对求和，例如 $(AB)_{11}=-6-4-8=-18$。结果为
-\begin{align*}
-AB&=\m{-18&-11&16\\30&11&-26},&
-BC&=\m{-4&8\\12&11\\-5&13},&
-ABC&=\m{10&-61\\12&93},\\
-B^2&=\m{4&-4&-6\\-12&-3&8\\8&-4&-11},&
-AC&=\m{3&0\\-15&-4},&
-CA&=\m{-2&2&2\\13&7&12\\1&-5&-6}.
-\end{align*}
-分别计算 $(AB)C$ 与 $A(BC)$ 得同一结果。
+左矩阵的第 \(i\) 行与右矩阵的第 \(j\) 列对应元素相乘再求和，就得到乘积的第 \((i,j)\) 个元素。先算
+\[
+\begin{aligned}
+AB&=\begin{pmatrix}
+-6-4-8&-6+1-6&6+4+6\\
+2+12+16&2-3+12&-2-12-12
+\end{pmatrix}
+=\begin{pmatrix}-18&-11&16\\30&11&-26\end{pmatrix},\\
+BC&=\begin{pmatrix}
+2-8+2&2+2+4\\4+4+4&4-1+8\\4-12+3&4+3+6
+\end{pmatrix}
+=\begin{pmatrix}-4&8\\12&11\\-5&13\end{pmatrix}.
+\end{aligned}
+\]
+由结合律，利用已算出的 \(BC\) 得
+\[
+\begin{aligned}
+ABC&=A(BC)=\begin{pmatrix}
+12-12+10&-24-11-26\\
+-4+36-20&8+33+52
+\end{pmatrix}
+=\begin{pmatrix}10&-61\\12&93\end{pmatrix}.
+\end{aligned}
+\]
+将 \(B\) 的各行分别与自身的各列相乘，得
+\[
+\begin{aligned}
+B^2&=\begin{pmatrix}
+4+8-8&4-2-6&-4-8+6\\
+8-4-16&8+1-12&-8+4+12\\
+8+12-12&8-3-9&-8-12+9
+\end{pmatrix}\\
+&=\begin{pmatrix}4&-4&-6\\-12&-3&8\\8&-4&-11\end{pmatrix}.
+\end{aligned}
+\]
+由于 \(A\) 为 \(2\times3\) 矩阵，\(C\) 为 \(3\times2\) 矩阵，故 \(AC\) 为二阶方阵，\(CA\) 为三阶方阵。分别计算得
+\[
+\begin{aligned}
+AC&=\begin{pmatrix}-3+4+2&-3-1+4\\1-12-4&1+3-8\end{pmatrix}
+=\begin{pmatrix}3&0\\-15&-4\end{pmatrix},\\
+CA&=\begin{pmatrix}
+-3+1&-1+3&-2+4\\12+1&4+3&8+4\\3-2&1-6&2-8
+\end{pmatrix}
+=\begin{pmatrix}-2&2&2\\13&7&12\\1&-5&-6\end{pmatrix}.
+\end{aligned}
+\]
 
 \exercise{4}
-求以 $(1,t,\ldots,t^n)$ 为三行（$t=x,y,z$）、以 $(a_i),(b_i),(c_i)$ 为三列的两个矩阵的乘积。
+计算矩阵乘积
+\[
+\begin{pmatrix}
+1&x&x^2&\cdots&x^n\\
+1&y&y^2&\cdots&y^n\\
+1&z&z^2&\cdots&z^n
+\end{pmatrix}
+\begin{pmatrix}
+a_0&b_0&c_0\\
+a_1&b_1&c_1\\
+a_2&b_2&c_2\\
+\vdots&\vdots&\vdots\\
+a_n&b_n&c_n
+\end{pmatrix}.
+\]
 \solution
-设 $p(t)=\sum_{i=0}^n a_it^i,q(t)=\sum_{i=0}^n b_it^i,r(t)=\sum_{i=0}^n c_it^i$。将行中每一幂与对应系数相乘后求和，所以结果为 $\m{p(x)&q(x)&r(x)\\p(y)&q(y)&r(y)\\p(z)&q(z)&r(z)}$。
+左矩阵有 \(3\) 行、\(n+1\) 列，右矩阵有 \(n+1\) 行、\(3\) 列，故乘积为三阶方阵。记
+\[
+p(t)=\sum_{k=0}^n a_k t^k,\qquad
+q(t)=\sum_{k=0}^n b_k t^k,\qquad
+r(t)=\sum_{k=0}^n c_k t^k.
+\]
+左矩阵的第一行与右矩阵的第一列相乘，得
+\[
+1\cdot a_0+x a_1+x^2a_2+\cdots+x^na_n=p(x).
+\]
+同一行与右矩阵的第二、三列相乘，分别得 \(q(x)\)、\(r(x)\)。左矩阵的第二、三行依次由第一行中的 \(x\) 换成 \(y\)、\(z\) 得到，故所求乘积为
+\[
+\begin{pmatrix}
+p(x)&q(x)&r(x)\\
+p(y)&q(y)&r(y)\\
+p(z)&q(z)&r(z)
+\end{pmatrix}.
+\]
 
 \exercise{5}
-求 $(x_1,\ldots,x_m)A(y_1,\ldots,y_n)^T$。
+计算
+\[
+\begin{pmatrix}x_1&x_2&\cdots&x_m\end{pmatrix}
+\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&\ddots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{pmatrix}
+\begin{pmatrix}y_1\\y_2\\\vdots\\y_n\end{pmatrix}.
+\]
 \solution
-先求 $Ay$，其第 $i$ 项为 $\sum_{j=1}^n a_{ij}y_j$，再与行向量相乘得标量 $\sum_{i=1}^m\sum_{j=1}^n x_i a_{ij}y_j$。
+记中间的矩阵为 \(A=(a_{ij})_{m\times n}\)，右端的列向量为 \(\bm y\)。先将 \(A\) 的第 \(i\) 行与 \(\bm y\) 相乘，得到 \(A\bm y\) 的第 \(i\) 个分量
+\[
+(A\bm y)_i=a_{i1}y_1+a_{i2}y_2+\cdots+a_{in}y_n
+=\sum_{j=1}^{n}a_{ij}y_j.
+\]
+再用左端行向量的第 \(i\) 个分量 \(x_i\) 乘这个分量，对 \(i\) 求和，得
+\[
+\begin{aligned}
+\text{原式}
+&=\sum_{i=1}^{m}x_i(A\bm y)_i\\
+&=\sum_{i=1}^{m}x_i\left(\sum_{j=1}^{n}a_{ij}y_j\right)\\
+&=\sum_{i=1}^{m}\sum_{j=1}^{n}a_{ij}x_i y_j.
+\end{aligned}
+\]
 
 \exercise{6}
-构造二阶实矩阵满足（1）$A^2=\m{0&1\\1&0}$，（2）$A^2=\m{0&1\\-1&0}$，（3）$A^3=I,A\ne I$。
+分别举例求满足下列条件的二阶实方阵 \(A\)。
+\[
+\begin{aligned}
+(1)\quad &A^2=\begin{pmatrix}0&1\\1&0\end{pmatrix},\\
+(2)\quad &A^2=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\\
+(3)\quad &A^3=I \text{ 且 } A\ne I.
+\end{aligned}
+\]
 \solution
-\begin{enumerate}
-\item 无解。右端行列式为 $-1$，实数 $\det(A)$ 的平方不能为负。
-\item 取 $R(\pi/4)$，其中 $R(t)=\m{\cos t&\sin t\\-\sin t&\cos t}$。乘法的加角公式给 $R(\pi/4)^2=R(\pi/2)$。
-\item 取 $R(2\pi/3)$，则立方为 $R(2\pi)=I$，而 $\cos(2\pi/3)\ne1$。
-\end{enumerate}
+（1）若存在这样的实方阵 \(A\)，则由行列式的乘法公式得
+\[
+(\det A)^2=\det(A^2)=\begin{vmatrix}0&1\\1&0\end{vmatrix}=-1.
+\]
+但 \(\det A\) 为实数，其平方非负，矛盾。因此不存在满足条件的二阶实方阵。
+
+（2）记 \(J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\)。直接相乘得 \(J^2=-I\)，于是
+\[
+(I+J)^2=I+2J+J^2=2J.
+\]
+故取
+\[
+A=\frac{I+J}{\sqrt{2}}
+=\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\-1&1\end{pmatrix}
+\]
+即有 \(A^2=J\)。
+
+（3）由 \(A^3-I=(A-I)(A^2+A+I)\)，只需找一个异于 \(I\) 且满足 \(A^2=-A-I\) 的实方阵。取
+\[
+A=\begin{pmatrix}0&-1\\1&-1\end{pmatrix}.
+\]
+左上角元素为 \(0\)，故 \(A\ne I\)，且
+\[
+A^2=\begin{pmatrix}-1&1\\-1&0\end{pmatrix}=-A-I,
+\]
+故 \(A^3=I\)。
 
 \exercise{7}
-求教材六种矩阵的正整数次幂。
+计算下列方阵的 \(k\) 次方幂，\(k\) 为正整数。
+\[
+\begin{aligned}
+(1)\;&\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}
+& (2)\;&\begin{pmatrix}a&b\\-b&a\end{pmatrix}\\[4pt]
+(3)\;&\begin{pmatrix}1&a&1&0\\0&1&0&1\\0&0&1&a\\0&0&0&1\end{pmatrix}
+& (4)\;&\begin{pmatrix}a&1&&\\&a&\ddots&\\&&\ddots&1\\&&&a\end{pmatrix}_{n\times n}\\[4pt]
+(5)\;&\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}
+& (6)\;&\begin{pmatrix}
+a_1b_1&a_1b_2&\cdots&a_1b_n\\
+a_2b_1&a_2b_2&\cdots&a_2b_n\\
+\vdots&\vdots&\ddots&\vdots\\
+a_nb_1&a_nb_2&\cdots&a_nb_n
+\end{pmatrix}.
+\end{aligned}
+\]
+第（4）问中空白处均为零。
 \solution
-\begin{enumerate}
-\item 对 $R(\theta)$，加角公式给 $R(\theta)^k=R(k\theta)$。
-\item 设 $(a+ib)^k=u+iv$，则 $\m{a&b\\-b&a}^k=\m{u&v\\-v&u}$，因为此形式的实矩阵乘积与复数乘积的实虚部分别一致。
-\item 写 $A=I+N$，其中 $N_{12}=N_{34}=a,\ N_{13}=N_{24}=1$ 为可能非零元。$N^2=2aE_{14},N^3=0$，故 $A^k=I+kN+2a\binom{k}{2}E_{14}$。
-\item $A=aI+N$，$N$ 的紧邻上副对角线为 $1$。$N^j$ 将非零元向上移至第 $j$ 条副对角线，$N^n=0$。故 $A^k=\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}a^{k-j}N^j$。
-\item $A=\m{1&1&1\\0&1&1\\0&0&1}$。令 $N=A-I$，有 $N^2=E_{13},N^3=0$，所以 $A^k=\m{1&k&k+\binom{k}{2}\\0&1&k\\0&0&1}$。
-\item $A=ab^T$，每两个相邻因子之间可合并出标量 $b^Ta=\sum_i a_i b_i$，所以 $A^k=(b^Ta)^{k-1}ab^T$，$k=1$ 时系数取 $1$。
-\end{enumerate}
+各问分别用 \(A\) 表示所给方阵，\(I\) 表示相应阶数的单位阵。
+
+（1）把所给矩阵记为 \(R(\theta)\)。按行乘列，利用和角公式得到
+\[
+R(\alpha)R(\beta)=
+\begin{pmatrix}
+\cos(\alpha+\beta)&\sin(\alpha+\beta)\\
+-\sin(\alpha+\beta)&\cos(\alpha+\beta)
+\end{pmatrix}=R(\alpha+\beta).
+\]
+因此每多乘一次 \(R(\theta)\)，角度就增加 \(\theta\)，故
+\[
+A^k=R(k\theta)=
+\begin{pmatrix}\cos(k\theta)&\sin(k\theta)\\-\sin(k\theta)&\cos(k\theta)\end{pmatrix}.
+\]
+
+（2）令 \(J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\)，则 \(A=aI+bJ\)，且 \(J^2=-I\)。由于 \(I\) 与 \(J\) 可交换，可按二项式定理展开。将 \(J^{2j}=(-1)^jI\) 和 \(J^{2j+1}=(-1)^jJ\) 分别代入偶数次项和奇数次项，得
+\[
+\begin{aligned}
+A^k&=\sum_{\ell=0}^k\binom{k}{\ell}a^{k-\ell}b^\ell J^\ell
+=u_kI+v_kJ=\begin{pmatrix}u_k&v_k\\-v_k&u_k\end{pmatrix},\\
+u_k&=\sum_{j=0}^{\lfloor k/2\rfloor}(-1)^j\binom{k}{2j}a^{k-2j}b^{2j},\\
+v_k&=\sum_{j=0}^{\lfloor(k-1)/2\rfloor}(-1)^j\binom{k}{2j+1}a^{k-2j-1}b^{2j+1}.
+\end{aligned}
+\]
+
+（3）记 \(E_{ij}\) 为仅在第 \(i\) 行第 \(j\) 列有一个 \(1\)、其余元素均为零的矩阵。令
+\[
+N=A-I=aE_{12}+E_{13}+E_{24}+aE_{34}.
+\]
+计算 \(N^2\) 时，只有 \(aE_{12}E_{24}\) 与 \(aE_{13}E_{34}\) 两项可能非零，故 \(N^2=2aE_{14}\)。又因 \(N\) 的末行全为零，故 \(N^3=2aE_{14}N=O\)。于是
+\[
+A^k=I+kN+\binom{k}{2}N^2
+=\begin{pmatrix}
+1&ka&k&k(k-1)a\\
+0&1&0&k\\
+0&0&1&ka\\
+0&0&0&1
+\end{pmatrix}.
+\]
+
+（4）令 \(N=A-aI\)。任意 \(n\) 阶方阵右乘 \(N\)，其各列均向右移一列，首列补零，原末列舍去。从 \(I\) 出发连续右乘 \(r\) 次 \(N\)，可知 \(N^r\) 仅在 \(j-i=r\) 的位置上元素为 \(1\)，其余均为零，因而 \(N^n=O\)。故
+\[
+A^k=(aI+N)^k=\sum_{r=0}^{\min(k,n-1)}\binom{k}{r}a^{k-r}N^r.
+\]
+逐项读出第 \(i\) 行第 \(j\) 列的元素即得
+\[
+(A^k)_{ij}=
+\begin{cases}
+\displaystyle\binom{k}{j-i}a^{k-(j-i)},&0\le j-i\le k,\\
+0,&\text{其余情形}.
+\end{cases}
+\]
+当 \(j-i=k\) 时该元素为 \(1\)，包括 \(a=0\) 的情形。
+
+（5）令 \(N=A-I=E_{12}+E_{13}+E_{23}\)，则 \(N^2=E_{13}\)，\(N^3=O\)。因此第 \(1\) 行第 \(3\) 列的元素由 \(kN\) 和 \(\binom{k}{2}N^2\) 共同给出，等于 \(k+\binom{k}{2}=k(k+1)/2\)。故
+\[
+A^k=I+kN+\binom{k}{2}N^2
+=\begin{pmatrix}1&k&\frac{k(k+1)}2\\0&1&k\\0&0&1\end{pmatrix}.
+\]
+
+（6）令 \(x=(a_1,\ldots,a_n)^T\)，\(y=(b_1,\ldots,b_n)^T\)，则 \(A=xy^T\)，而 \(y^Tx=\sum_{i=1}^n a_ib_i\) 是一个数。由结合律，
+\[
+A^2=x(y^Tx)y^T=(y^Tx)A.
+\]
+此后每右乘一次 \(A\)，系数就多一个因子 \(y^Tx\)，所以
+\[
+A^k=\left(\sum_{i=1}^n a_ib_i\right)^{k-1}A.
+\]
+当标量 \(\sum_{i=1}^n a_ib_i\) 为零时，\(k=1\) 时仍有 \(A^1=A\)，而 \(k\ge2\) 时 \(A^k=O\)。
 
 \exercise{8}
-将所给矩阵代入两个多项式。
+对下面的多项式 \(f(x)\) 和方阵 \(A\)，求 \(f(A)\)。
+
+（1）\(f(x)=x^2+x+2,\quad A=\begin{pmatrix}0&1\\1&1\end{pmatrix}\)。
+
+（2）\(f(x)=x^2-4x+4,\quad A=\begin{pmatrix}2&1&1\\0&2&1\\0&0&1\end{pmatrix}\)。
 \solution
-（1）$A=\m{0&1\\1&1}$ 满足 $A^2=A+I$，故 $A^2+A+2I=2A+3I=\m{3&2\\2&5}$。（2）$A=\m{2&1&1\\0&2&1\\0&0&1}$，所以 $f(A)=(A-2I)^2=\m{0&0&0\\0&0&-1\\0&0&1}$。
+将多项式中的 \(x\) 换成 \(n\) 阶方阵 \(A\) 时，常数项 \(c\) 应换成 \(cI_n\)。
+
+（1）先算出
+\[
+A^2=\begin{pmatrix}0&1\\1&1\end{pmatrix}
+\begin{pmatrix}0&1\\1&1\end{pmatrix}
+=\begin{pmatrix}1&1\\1&2\end{pmatrix}=A+I_2.
+\]
+因此
+\[
+f(A)=A^2+A+2I_2=2A+3I_2
+=\begin{pmatrix}3&2\\2&5\end{pmatrix}.
+\]
+
+（2）由 \(f(x)=(x-2)^2\)，得 \(f(A)=(A-2I_3)^2\)。从 \(A\) 的各个主对角元中减去 \(2\)，得
+\[
+A-2I_3=\begin{pmatrix}0&1&1\\0&0&1\\0&0&-1\end{pmatrix}.
+\]
+这个矩阵的第一列为零，第二列为 \((1,0,0)^T\)，所以平方后前两列均为零。第三列由原矩阵的第二列减去第三列得到，故
+\[
+f(A)=\begin{pmatrix}0&1&1\\0&0&1\\0&0&-1\end{pmatrix}^{\!2}
+=\begin{pmatrix}0&0&0\\0&0&-1\\0&0&1\end{pmatrix}.
+\]
 
 \exercise{9}
-实对称矩阵 $A$ 满足 $A^2=O$，证明 $A=O$。
+设 \(A\) 为 \(n\) 阶实对称方阵，且 \(A^2=O\)。证明 \(A=O\)。
 \solution
-第 $i$ 个对角元 $0=(A^2)_{ii}=\sum_j a_{ij}a_{ji}=\sum_j a_{ij}^2$。实数平方非负，所以 $A$ 的每一项均为零。
+设 \(A=(a_{ij})_{n\times n}\)。由 \(A\) 对称，知 \(a_{ki}=a_{ik}\)。对任意 \(i=1,2,\ldots,n\)，考察 \(A^2\) 的第 \(i\) 个对角元。由 \(A^2=O\) 得
+\[
+0=(A^2)_{ii}
+=\sum_{k=1}^{n}a_{ik}a_{ki}
+=\sum_{k=1}^{n}a_{ik}^{2}.
+\]
+由于每个 \(a_{ik}\) 都是实数，上式中各项均非负，故每一项都为零，即 \(a_{i1}=a_{i2}=\cdots=a_{in}=0\)。这说明 \(A\) 的第 \(i\) 行全为零。由 \(i\) 的任意性，\(A\) 的每一行都全为零，故 \(A=O\)。
 
 \exercise{10}
-若对称矩阵 $A,B$ 可交换，证明 $AB$ 对称。
+设 \(A,B\) 都是 \(n\) 阶对称方阵，且 \(AB=BA\)。证明 \(AB\) 也是对称方阵。
 \solution
-由乘积转置公式，$(AB)^T=B^TA^T=BA=AB$。
+由 \(A,B\) 都是 \(n\) 阶对称方阵，知 \(A^T=A\)，\(B^T=B\)，且 \(AB\) 是 \(n\) 阶方阵。将乘积转置时，两个因子的次序要颠倒，故
+\[
+(AB)^T=B^TA^T=BA.
+\]
+再由题设 \(BA=AB\)，得 \((AB)^T=AB\)，所以 \(AB\) 是对称方阵。
 
 \exercise{11}
-证明两个上三角（或两个下三角）矩阵的乘积仍同型。
+证明两个 \(n\) 阶上三角方阵的乘积仍是上三角方阵，两个 \(n\) 阶下三角方阵的乘积仍是下三角方阵。
 \solution
-上三角情形，$(AB)_{ij}=\sum_k a_{ik}b_{kj}$ 的非零项要求 $i\le k\le j$，故 $i>j$ 时该元为零。下三角要求 $i\ge k\ge j$，从而 $i<j$ 时为零。
+设 \(A=(a_{ij})\)、\(B=(b_{ij})\) 都是 \(n\) 阶方阵，记 \(C=AB=(c_{ij})\)。由矩阵乘法的定义，
+\[
+c_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+\]
+若 \(A,B\) 都是上三角方阵，任取 \(i>j\)。当 \(k<i\) 时，\(a_{ik}=0\)；当 \(k\ge i\) 时，由 \(k\ge i>j\) 得 \(b_{kj}=0\)。因此上式中每一项均为零，故 \(c_{ij}=0\)。这说明 \(AB\) 的主对角线下方的元素全为零，即 \(AB\) 是上三角方阵。
+
+若 \(A,B\) 都是下三角方阵，任取 \(i<j\)。当 \(k>i\) 时，\(a_{ik}=0\)；当 \(k\le i\) 时，由 \(k\le i<j\) 得 \(b_{kj}=0\)。因此仍有 \(c_{ij}=0\)，即 \(AB\) 的主对角线上方的元素全为零，故 \(AB\) 是下三角方阵。
 
 \exercise{12}
-证明与所有同阶方阵可交换的矩阵是数量阵。
+证明：与任意 \(n\) 阶方阵都乘法可交换的方阵一定是数量阵。
 \solution
-与 $E_{ii}$ 交换意味着第 $i$ 行和第 $i$ 列的非对角元均为零。于是 $A=\diag(d_1,\ldots,d_n)$。比较 $AE_{ij}=d_iE_{ij}$ 与 $E_{ij}A=d_jE_{ij}$，得 $d_i=d_j$，故 $A=d_1I$。
+设 \(A=(a_{ij})_{n\times n}\) 对任意 \(n\) 阶方阵 \(B\) 都满足 \(AB=BA\)。记 \(E_{ij}\) 为第 \(i\) 行第 \(j\) 列的元素是 \(1\)、其余元素都是 \(0\) 的 \(n\) 阶方阵。
+
+先取 \(B=E_{ii}\)。右乘 \(E_{ii}\) 只保留 \(A\) 的第 \(i\) 列，其余各列都变为零。左乘 \(E_{ii}\) 只保留 \(A\) 的第 \(i\) 行，其余各行都变为零。因此，当 \(k\ne i\) 时，比较两边第 \(k\) 行第 \(i\) 列的元素，得
+\[
+a_{ki}=(AE_{ii})_{ki}=(E_{ii}A)_{ki}=0.
+\]
+令 \(i\) 依次取 \(1,2,\ldots,n\)，可知 \(A\) 的非对角元素全为零。
+
+再取 \(B=E_{1j}\)，其中 \(1\le j\le n\)。由于 \(A\) 是对角阵，有
+\[
+a_{11}E_{1j}=AE_{1j}=E_{1j}A=a_{jj}E_{1j}.
+\]
+比较第 \(1\) 行第 \(j\) 列的元素，得 \(a_{jj}=a_{11}\)。故 \(A=a_{11}I_n\)，即 \(A\) 是数量阵。
 
 \exercise{13}
-证明定理 4.2.5 的三个逆矩阵公式。
+完成教材第 102 页定理 4.2.5 的证明。设 \(A,B\) 是任意两个同阶可逆方阵，证明
+\[
+\begin{aligned}
+&\text{(1)}\quad (A^{-1})^{-1}=A,\\
+&\text{(2)}\quad (\lambda A)^{-1}=\lambda^{-1}A^{-1}\quad(\lambda\ne 0),\\
+&\text{(3)}\quad (AB)^{-1}=B^{-1}A^{-1}.
+\end{aligned}
+\]
 \solution
-$A$ 与 $A^{-1}$ 的双侧积为 $I$，故 $(A^{-1})^{-1}=A$；当 $\lambda\ne0$，$\lambda A$ 与 $\lambda^{-1} A^{-1}$ 双侧相乘为 $I$。最后 $ABB^{-1}A^{-1}=I$ 且 $B^{-1}A^{-1}AB=I$，得所求公式。
+证明。由逆矩阵的定义，只要证明同阶方阵 \(M,N\) 满足 \(MN=NM=I\)，就可断定 \(M\) 可逆且 \(M^{-1}=N\)。
+
+（1）由 \(A\) 可逆，得
+\[
+A^{-1}A=AA^{-1}=I.
+\]
+把 \(A^{-1}\) 看作待求逆的矩阵，可知它的逆矩阵就是 \(A\)，故 \((A^{-1})^{-1}=A\)。
+
+（2）因 \(\lambda\ne 0\)，数 \(\lambda^{-1}\) 存在。由
+\[
+\begin{aligned}
+(\lambda A)(\lambda^{-1}A^{-1})
+&=(\lambda\lambda^{-1})(AA^{-1})=I,\\
+(\lambda^{-1}A^{-1})(\lambda A)
+&=(\lambda^{-1}\lambda)(A^{-1}A)=I
+\end{aligned}
+\]
+可知 \(\lambda A\) 可逆，且 \((\lambda A)^{-1}=\lambda^{-1}A^{-1}\)。
+
+（3）为使 \(B\) 与 \(B^{-1}\) 相邻，先在 \(AB\) 右边乘 \(B^{-1}\)，再乘 \(A^{-1}\)。由结合律得
+\[
+\begin{aligned}
+(AB)(B^{-1}A^{-1})
+&=A(BB^{-1})A^{-1}=AA^{-1}=I,\\
+(B^{-1}A^{-1})(AB)
+&=B^{-1}(A^{-1}A)B=B^{-1}B=I.
+\end{aligned}
+\]
+故 \(AB\) 可逆，且 \((AB)^{-1}=B^{-1}A^{-1}\)。
 
 \exercise{14}
-对可逆的 $A_1,\ldots,A_k$，证明乘积的逆等于逆矩阵反序相乘。
+设 \(A_1,A_2,\ldots,A_k\) 都是 \(n\) 阶可逆方阵。证明
+\[
+(A_1A_2\cdots A_k)^{-1}=A_k^{-1}\cdots A_2^{-1}A_1^{-1}.
+\]
 \solution
-候选式为 $A_k^{-1}\cdots A_1^{-1}$。与 $A_1\cdots A_k$ 相乘，从相邻的一对开始向外逐对消去，两种乘法次序均得到 $I$。
+令 \(P=A_1A_2\cdots A_k\)，\(B=A_k^{-1}\cdots A_2^{-1}A_1^{-1}\)。
+当 \(k=1\) 时，由逆矩阵的定义有 \(PB=BP=I\)。设 \(k\ge 2\)。由矩阵乘法的结合律，在 \(PB\) 中可以先将相邻的 \(A_k\) 与 \(A_k^{-1}\) 相乘，再依次将 \(A_{k-1}\) 与 \(A_{k-1}^{-1}\) 等相乘，得
+\[
+\begin{aligned}
+PB
+&=(A_1\cdots A_{k-1})(A_kA_k^{-1})
+  (A_{k-1}^{-1}\cdots A_1^{-1})\\
+&=(A_1\cdots A_{k-1})(A_{k-1}^{-1}\cdots A_1^{-1})\\
+&=\cdots=A_1A_1^{-1}=I.
+\end{aligned}
+\]
+在 \(BP\) 中，从 \(A_1^{-1}A_1\) 开始，按下标从小到大的顺序依次相乘，得
+\[
+\begin{aligned}
+BP
+&=(A_k^{-1}\cdots A_2^{-1})(A_1^{-1}A_1)(A_2\cdots A_k)\\
+&=(A_k^{-1}\cdots A_2^{-1})(A_2\cdots A_k)\\
+&=\cdots=A_k^{-1}A_k=I.
+\end{aligned}
+\]
+因此 \(PB=BP=I\)。由逆矩阵的定义，\(P\) 可逆，且
+\[
+(A_1A_2\cdots A_k)^{-1}=A_k^{-1}\cdots A_2^{-1}A_1^{-1}.
+\]
 
 \exercise{15}
-若 $A^k=0$，求 $(I+A)^{-1}$。
+设方阵 \(A\) 满足 \(A^k=O\)，其中 \(k\) 为正整数。证明 \(I+A\) 可逆，并求 \((I+A)^{-1}\)。
 \solution
-取 $S=\sum_{j=0}^{k-1}(-A)^j$。与 $I+A=I-(-A)$ 相乘，中间次幂逐项相消，余 $I-(-A)^k=I$。$S$ 是 $A$ 的多项式，故两种乘法次序相同，$S$ 为逆。
+将 \(I+A\) 写成 \(I-(-A)\)，取
+\[
+B=\sum_{j=0}^{k-1}(-A)^j.
+\]
+把 \(B\) 左乘以 \(-A\) 后，每一项的幂次都增加 \(1\)。因此两式相减时，幂次从 \(1\) 到 \(k-1\) 的项逐项抵消，得到
+\[
+\begin{aligned}
+(I+A)B
+&=B-(-A)B\\
+&=\sum_{j=0}^{k-1}(-A)^j-\sum_{j=1}^{k}(-A)^j\\
+&=I-(-A)^k=I,
+\end{aligned}
+\]
+其中最后一步用了 \((-A)^k=(-1)^kA^k=O\)。又因 \(B\) 的每一项都与 \(A\) 可交换，故 \(B(I+A)=(I+A)B=I\)。由逆矩阵的定义，\(I+A\) 可逆，且
+\[
+(I+A)^{-1}=\sum_{j=0}^{k-1}(-1)^j A^j.
+\]
 
 \exercise{16}
-若 $I-2A-3A^2+4A^3+5A^4-6A^5=0$，求 $(I-A)^{-1}$。
+设方阵 \(A\) 满足
+\[
+I-2A-3A^2+4A^3+5A^4-6A^5=O.
+\]
+证明 \(I-A\) 可逆，并求 \((I-A)^{-1}\)。
 \solution
-给定的标量多项式 $p(t)$ 满足 $p(1)=-1$，所以 $p(t)+1$ 可除以 $1-t$。除法得 $(1-t)(2-3t^2+t^3+6t^4)=p(t)+1$。代入矩阵得逆矩阵 $2I-3A^2+A^3+6A^4$，它和 $I-A$ 交换，故为双侧逆。
+令 \(f(x)=1-2x-3x^2+4x^3+5x^4-6x^5\)，则题设为 \(f(A)=O\)。为凑出因子 \(I-A\)，先在多项式中提取因子 \(1-x\)。由 \(f(1)=-1\)，得
+\[
+\begin{aligned}
+f(x)-f(1)
+&=2-2x-3x^2+4x^3+5x^4-6x^5\\
+&=2(1-x)-3x^2(1-x)+x^3(1-x)+6x^4(1-x)\\
+&=(1-x)(2-3x^2+x^3+6x^4).
+\end{aligned}
+\]
+以 \(A\) 代入，常数项 \(c\) 对应于 \(cI\)，故
+\[
+(I-A)(2I-3A^2+A^3+6A^4)=f(A)+I=I.
+\]
+两个因子都是 \(A\) 的多项式，交换乘法次序后乘积仍为 \(I\)。因此 \(I-A\) 可逆，且
+\[
+(I-A)^{-1}=2I-3A^2+A^3+6A^4.
+\]
 
 \exercise{17}
-完成定理 4.2.6（转置）、4.2.7（迹）和 4.2.8（分块运算）的证明。
+完成定理 4.2.6、定理 4.2.7、定理 4.2.8 的证明。设 \(\lambda\) 为数，矩阵 \(A,B\) 的阶数和分块方式均使相应运算有意义。具体要证明下列性质。
+
+定理 4.2.6（转置）：
+\[
+\begin{aligned}
+&(1)\ (A^T)^T=A,\qquad (2)\ (A+B)^T=A^T+B^T,\\
+&(3)\ (\lambda A)^T=\lambda A^T,\qquad (4)\ (AB)^T=B^TA^T,\\
+&(5)\ (A^{-1})^T=(A^T)^{-1}\quad (A\text{ 可逆}).
+\end{aligned}
+\]
+定理 4.2.7（迹）：
+\[
+\begin{aligned}
+&(1)\ \operatorname{tr}(A+B)=\operatorname{tr}(A)+\operatorname{tr}(B),\\
+&(2)\ \operatorname{tr}(\lambda A)=\lambda\operatorname{tr}(A),\\
+&(3)\ \operatorname{tr}(A^T)=\operatorname{tr}(A),\qquad
+\operatorname{tr}(\overline A)=\overline{\operatorname{tr}(A)},\\
+&(4)\ \operatorname{tr}(AB)=\operatorname{tr}(BA).
+\end{aligned}
+\]
+定理 4.2.8（分块运算）：设 \(A=(A_{ij})_{r\times s}\)。
+
+（1）若 \(B=(B_{ij})_{r\times s}\) 与 \(A\) 分块相同，则 \(A+B=(A_{ij}+B_{ij})_{r\times s}\)。
+
+（2）\(\lambda A=(\lambda A_{ij})_{r\times s}\)。
+
+（3）若 \(B=(B_{ij})_{s\times t}\)，且 \(A\) 的列分块与 \(B\) 的行分块一致，则 \(AB=(C_{ij})_{r\times t}\)，其中 \(C_{ij}=\sum_{k=1}^s A_{ik}B_{kj}\)。
+
+（4）\(A^T=(A_{ji}^T)_{s\times r}\)。
+
+（5）若 \(A\) 为复方阵，则 \(\overline A=(\overline{A_{ij}})_{r\times s}\)。
+
+（6）若 \(r=s\) 且各 \(A_{ii}\) 均为方阵，则 \(\operatorname{tr}(A)=\sum_{i=1}^r\operatorname{tr}(A_{ii})\)。
+
+（7）若 \(A_1,\ldots,A_r\) 均可逆，则
+\[
+\bigl(\operatorname{diag}(A_1,\ldots,A_r)\bigr)^{-1}
+=\operatorname{diag}(A_1^{-1},\ldots,A_r^{-1}).
+\]
 \solution
-转置交换行列指标，故二次转置恢复原阵，又 $(A+B)^T=A^T+B^T,(\lambda A)^T=\lambda A^T$。$(AB)^T_{ij}=\sum_k a_{jk}b_{ki}=(B^TA^T)_{ij}$。可逆时转置 $AA^{-1}=A^{-1}A=I$，得 $(A^{-1})^T=(A^T)^{-1}$。
-迹是对角元之和，故保持加法、与数乘及共轭可交换，且转置不改迹。若 $AB,BA$ 均有意义，交换有限求和的次序即得 $\tr(AB)=\sum_{i,j}a_{ij}b_{ji}=\tr(BA)$。
-分块时，加法、数乘与共轭逐元进行，故也逐块进行；相容分块下把乘法中的求和按中间的指标区间分段，得到 $(AB)_{ij}=\sum_k A_{ik}B_{kj}$。转置交换块的位置并转置其内部，即新块 $(i,j)$ 为 $A_{ji}^T$。若各对角块为方阵，则全阵对角元由各对角块的对角元接续组成，故迹为各对角块迹之和。
+定理 4.2.6。记 \(A=(a_{ij}),B=(b_{ij})\)。由转置的定义，对各式中任意合法的行、列指标 \(i,j\)，有
+\[
+\begin{aligned}
+ (1)\quad ((A^T)^T)_{ij}&=(A^T)_{ji}=a_{ij},\\
+ (2)\quad ((A+B)^T)_{ij}&=a_{ji}+b_{ji}=(A^T+B^T)_{ij},\\
+ (3)\quad ((\lambda A)^T)_{ij}&=\lambda a_{ji}=(\lambda A^T)_{ij}.
+\end{aligned}
+\]
+因此前三式两边对应元素分别相等。
+
+（4）设 \(A\) 为 \(m\times n\) 矩阵，\(B\) 为 \(n\times p\) 矩阵。两边都是 \(p\times m\) 矩阵，且
+\[
+\begin{aligned}
+ ((AB)^T)_{ij}&=(AB)_{ji}=\sum_{k=1}^n a_{jk}b_{ki}\\
+ &=\sum_{k=1}^n(B^T)_{ik}(A^T)_{kj}=(B^TA^T)_{ij}.
+\end{aligned}
+\]
+故 \((AB)^T=B^TA^T\)。
+
+（5）设 \(A\) 可逆。分别将 \(AA^{-1}=I\) 和 \(A^{-1}A=I\) 转置，由（4）得
+\[
+ (A^{-1})^TA^T=I,\qquad A^T(A^{-1})^T=I.
+\]
+故 \(A^T\) 可逆，且 \((A^T)^{-1}=(A^{-1})^T\)。
+
+定理 4.2.7。前三条中，设 \(A\) 为 \(n\) 阶方阵，（1）中的 \(B\) 也为 \(n\) 阶方阵。按主对角元求和，得
+\[
+\begin{aligned}
+ (1)\quad \operatorname{tr}(A+B)
+ &=\sum_{i=1}^n(a_{ii}+b_{ii})
+ =\operatorname{tr}(A)+\operatorname{tr}(B),\\
+ (2)\quad \operatorname{tr}(\lambda A)
+ &=\sum_{i=1}^n\lambda a_{ii}=\lambda\operatorname{tr}(A).
+\end{aligned}
+\]
+（3）转置保持主对角元不变，共轭则将每个主对角元换成其共轭，故
+\[
+\begin{aligned}
+ \operatorname{tr}(A^T)&=\sum_{i=1}^n a_{ii}=\operatorname{tr}(A),\\
+ \operatorname{tr}(\overline A)&=\sum_{i=1}^n\overline{a_{ii}}
+ =\overline{\sum_{i=1}^n a_{ii}}=\overline{\operatorname{tr}(A)}.
+\end{aligned}
+\]
+（4）设 \(A\) 为 \(m\times n\) 矩阵，\(B\) 为 \(n\times m\) 矩阵。交换有限求和的次序，得
+\[
+\begin{aligned}
+ \operatorname{tr}(AB)&=\sum_{i=1}^m\sum_{j=1}^n a_{ij}b_{ji}\\
+ &=\sum_{j=1}^n\sum_{i=1}^m b_{ji}a_{ij}
+ =\operatorname{tr}(BA).
+\end{aligned}
+\]
+
+定理 4.2.8。对分块矩阵 \(X\)，用 \([X]_{ij}\) 表示其第 \(i\) 个块行、第 \(j\) 个块列交处的子矩阵。记 \(A\) 的第 \(i\) 个块行有 \(m_i\) 行，第 \(j\) 个块列有 \(n_j\) 列。
+
+（1）（2）加法和数乘逐个元素进行。取块内任意位置 \((u,v)\)，有
+\[
+\begin{aligned}
+ ([A+B]_{ij})_{uv}&=(A_{ij})_{uv}+(B_{ij})_{uv}
+ =(A_{ij}+B_{ij})_{uv},\\
+ ([\lambda A]_{ij})_{uv}&=\lambda(A_{ij})_{uv}
+ =(\lambda A_{ij})_{uv}.
+\end{aligned}
+\]
+故相应的块分别为 \(A_{ij}+B_{ij}\) 和 \(\lambda A_{ij}\)。
+
+（3）令 \(C_{ij}=[AB]_{ij}\)。计算该块第 \(u\) 行、第 \(v\) 列的元素时，将行与列相乘所得的和按 \(A\) 的列分块分成 \(s\) 段。第 \(k\) 段对应 \(A_{ik}\) 的 \(n_k\) 列和 \(B_{kj}\) 的 \(n_k\) 行，因而
+\[
+\begin{aligned}
+ (C_{ij})_{uv}
+ &=\sum_{k=1}^s\sum_{\ell=1}^{n_k}
+ (A_{ik})_{u\ell}(B_{kj})_{\ell v}\\
+ &=\sum_{k=1}^s(A_{ik}B_{kj})_{uv}
+ =\left(\sum_{k=1}^s A_{ik}B_{kj}\right)_{uv}.
+\end{aligned}
+\]
+故 \(AB\) 有 \(r\) 个块行、\(t\) 个块列，且 \(C_{ij}=\sum_{k=1}^s A_{ik}B_{kj}\)。
+
+（4）转置将第 \(j\) 个块行与第 \(i\) 个块列交处的块移至第 \(i\) 个块行与第 \(j\) 个块列交处，同时交换块内行列。因此
+\[
+ ([A^T]_{ij})_{uv}=(A_{ji})_{vu}=(A_{ji}^T)_{uv},
+ \qquad A^T=(A_{ji}^T)_{s\times r}.
+\]
+（5）共轭运算保持元素位置不变，故
+\[
+ ([\overline A]_{ij})_{uv}=\overline{(A_{ij})_{uv}},
+ \qquad \overline A=(\overline{A_{ij}})_{r\times s}.
+\]
+（6）因各 \(A_{ii}\) 都是方阵，故 \(m_i=n_i\)。每个对角块之前的行数与列数相等，所以各对角块的主对角线依次拼成 \(A\) 的主对角线。于是
+\[
+ \operatorname{tr}(A)=\sum_{i=1}^r\sum_{u=1}^{m_i}(A_{ii})_{uu}
+ =\sum_{i=1}^r\operatorname{tr}(A_{ii}).
+\]
+（7）令 \(D=\operatorname{diag}(A_1,\ldots,A_r)\)，\(E=\operatorname{diag}(A_1^{-1},\ldots,A_r^{-1})\)。由（3），\(DE\) 和 \(ED\) 的非对角块都是零块，第 \(i\) 个对角块分别为 \(A_iA_i^{-1}\) 和 \(A_i^{-1}A_i\)，均为相应阶数的单位矩阵。因此 \(DE=ED=I\)，即 \(D^{-1}=E\)。
 
 \exercise{18}
-证明可乘的矩阵串转置后各因子反序。
+设矩阵 \(A_1,A_2,\ldots,A_k\) 的乘积 \(A_1A_2\cdots A_k\) 有意义。证明
+\[
+(A_1A_2\cdots A_k)^T=A_k^T\cdots A_2^TA_1^T.
+\]
 \solution
-从二因子公式出发，假设前 $k-1$ 个成立，则
-$(A_1\cdots A_k)^T=A_k^T(A_1\cdots A_{k-1})^T=A_k^T\cdots A_1^T$。
+设 \(A_i\) 为 \(n_{i-1}\times n_i\) 矩阵，则 \(A_i^T\) 为 \(n_i\times n_{i-1}\) 矩阵，故按相反次序相乘时各相邻矩阵的维数相容。
+
+对矩阵的个数 \(k\) 作数学归纳。\(k=1\) 时两边都是 \(A_1^T\)。假设对 \(k\) 个矩阵结论成立。对于 \(k+1\) 个矩阵，将前 \(k\) 个矩阵的乘积视为一个矩阵，先用两矩阵的转置公式，再用归纳假设，得
+\[
+\begin{aligned}
+(A_1\cdots A_kA_{k+1})^T
+&=\bigl((A_1\cdots A_k)A_{k+1}\bigr)^T\\
+&=A_{k+1}^T(A_1\cdots A_k)^T\\
+&=A_{k+1}^TA_k^T\cdots A_1^T.
+\end{aligned}
+\]
+故对任意正整数 \(k\)，都有 \((A_1\cdots A_k)^T=A_k^T\cdots A_1^T\)。
 
 \exercise{19}
-求满足 $A^2=O,\ B^2=I,\ \overline C^{\,T}C=I$ 的二阶复方阵。
+求所有满足 \(A^2=O\)、\(B^2=I\)、\(\overline{C}^{\,T}C=I\) 的 \(2\) 阶复方阵 \(A\)、\(B\)、\(C\)。
 \solution
-\begin{enumerate}
-\item 除 $A=0$ 外，取 $v$ 使 $Av\ne0$，则 $(Av,v)$ 是基：若 $v$ 与 $Av$ 成比例便有 $Av=0$。该基下矩阵为 $\m{0&1\\0&0}$，故所有非零解为该阵的任意相似矩阵。
-\item 将每个 $v$ 分为 $(v+Bv)/2+(v-Bv)/2$，两分量分别满足 $Bu=u,Bw=-w$。两子空间交为零，因此解为 $\pm I$ 或 $\diag(1,-1)$ 的任意相似矩阵。
-\item 设首列为 $(u,v)^T$，须 $|u|^2+|v|^2=1$。与其正交的单位列恰为 $e^{it}(-\bar v,\bar u)^T$（$t\in\R$），两列的内积和模验证 $\overline C^{\,T}C=I$。
-\end{enumerate}
+前两式可一并求解。设 \(X=\begin{pmatrix}a&b\\c&d\end{pmatrix}\)，其中 \(a,b,c,d\in\mathbb C\)。对 \(\varepsilon=0,1\)，由
+\[
+X^2=\begin{pmatrix}
+a^2+bc & b(a+d)\\
+c(a+d)&d^2+bc
+\end{pmatrix}
+\]
+可知 \(X^2=\varepsilon I\) 当且仅当
+\[
+a^2+bc=d^2+bc=\varepsilon,\qquad b(a+d)=c(a+d)=0.
+\]
+若 \(a+d=0\)，则 \(d=-a\)，上式只要求 \(a^2+bc=\varepsilon\)。若 \(a+d\ne0\)，则 \(b=c=0\)，又由 \((a-d)(a+d)=0\) 得 \(a=d\ne0\)。此时 \(a^2=\varepsilon\)，故只能有 \(\varepsilon=1\)，相应地 \(X=\pm I\)。
+
+分别取 \(\varepsilon=0,1\)，得到全部解
+\[
+\begin{aligned}
+ A&=\begin{pmatrix}a&b\\c&-a\end{pmatrix},
+ &&a^2+bc=0,\\
+ B&=\pm I\quad\text{或}\quad
+ \begin{pmatrix}a&b\\c&-a\end{pmatrix},
+ &&a^2+bc=1\quad\text{（后一种情形）}.
+\end{aligned}
+\]
+两式中的参数各自独立。具体地，若 \(b\ne0\)，可任取 \(a\) 和非零的 \(b\)，令 \(c=(\varepsilon-a^2)/b\)；若 \(b=0\)，则 \(a^2=\varepsilon\)，\(c\) 任意。
+
+再设 \(C=\begin{pmatrix}u&x\\v&y\end{pmatrix}\)。由于 \(\overline C^{\,T}C\) 的两个非对角元互为共轭，故 \(\overline C^{\,T}C=I\) 等价于
+\[
+|u|^2+|v|^2=1,\qquad
+\bar u x+\bar v y=0,\qquad
+|x|^2+|y|^2=1.
+\]
+由第一式知 \(u,v\) 不全为零，故第二式是一个非零的二元齐次线性方程。它有非零解 \((-\bar v,\bar u)^T\)，因而通解为
+\[
+\begin{pmatrix}x\\y\end{pmatrix}
+=\lambda\begin{pmatrix}-\bar v\\\bar u\end{pmatrix},
+\qquad \lambda\in\mathbb C.
+\]
+代入第三式得 \(1=|\lambda|^2(|v|^2+|u|^2)=|\lambda|^2\)。因此所有的 \(C\) 为
+\[
+C=\begin{pmatrix}u&-\lambda\bar v\\v&\lambda\bar u\end{pmatrix},
+\qquad u,v,\lambda\in\mathbb C,\quad |u|^2+|v|^2=1,\quad |\lambda|=1.
+\]
 
 \exercise{20}
-证明复方阵不可能满足 $AB-BA=I_n$。
+证明不存在 \(n\) 阶复方阵 \(A,B\) 满足 \(AB-BA=I_n\)。
 \solution
-取迹，$\tr AB=\tr BA$ 给左侧为零，右侧为 $n$，矛盾。
+假设存在满足题设的 \(n\) 阶复方阵 \(A=(a_{ij})\)、\(B=(b_{ij})\)。由矩阵乘法的定义，交换求和次序得
+\[
+\begin{aligned}
+\sum_{i=1}^{n}(AB)_{ii}
+&=\sum_{i=1}^{n}\sum_{j=1}^{n}a_{ij}b_{ji}\\
+&=\sum_{j=1}^{n}\sum_{i=1}^{n}b_{ji}a_{ij}
+=\sum_{j=1}^{n}(BA)_{jj}.
+\end{aligned}
+\]
+所以 \(AB-BA\) 的主对角线元素之和为 \(0\)。而 \(I_n\) 的主对角线元素全为 \(1\)，其和为 \(n\)。由 \(AB-BA=I_n\) 得 \(0=n\)，这与 \(n\) 为正整数且在复数域中非零矛盾。故这样的复方阵 \(A,B\) 不存在。
 
 \exercise{21}
-证明可逆的上三角、下三角、准对角、对称、反对称阵的逆分别具有原类型。
+证明：可逆上（下）三角、准对角、对称、反对称方阵的逆矩阵仍然分别是上（下）三角、准对角、对称、反对称的。
 \solution
-对上三角矩阵，解 $Ax=e_j$ 时从末行回代得到 $x_{j+1}=\cdots=x_n=0$；对下三角从首行顺次求解得到 $x_1=\cdots=x_{j-1}=0$。准对角矩阵各块可逆，逐块取逆后相乘即得单位阵。若 $A^T=\pm A$，则 $(A^{-1})^T=(A^T)^{-1}=\pm A^{-1}$。
+设 \(A=(a_{ij})\) 为可逆的 \(n\) 阶方阵，记 \(B=A^{-1}=(b_{ij})\)。将 \(AB=BA=I_n\) 转置，得
+\[
+B^TA^T=A^TB^T=I_n,
+\qquad B^T=(A^T)^{-1}.
+\]
+
+（1）若 \(A\) 为上三角矩阵，则 \(\det A=a_{11}\cdots a_{nn}\ne 0\)，故各 \(a_{ii}\ne 0\)。固定列标 \(j<n\)，由 \(AB=I_n\) 的第 \(j\) 列得
+\[
+a_{ii}b_{ij}+\sum_{k=i+1}^{n}a_{ik}b_{kj}=0,
+\qquad i=n,n-1,\ldots,j+1.
+\]
+先由 \(a_{nn}b_{nj}=0\) 得 \(b_{nj}=0\)。依次向上回代，每一步中求和项都已为零，故 \(b_{ij}=0\) 对一切 \(i>j\) 成立，即 \(B\) 为上三角矩阵。若 \(A\) 为下三角矩阵，则 \(A^T\) 为上三角矩阵，故 \(B^T=(A^T)^{-1}\) 为上三角矩阵，从而 \(B\) 为下三角矩阵。
+
+（2）若 \(A=\operatorname{diag}(A_1,\ldots,A_s)\) 为准对角矩阵，其中各 \(A_i\) 为方阵，则
+\[
+\det A=\prod_{i=1}^{s}\det A_i\ne 0.
+\]
+故各 \(A_i\) 均可逆。令 \(C=\operatorname{diag}(A_1^{-1},\ldots,A_s^{-1})\)，按分块乘法有
+\[
+AC=\operatorname{diag}(A_1A_1^{-1},\ldots,A_sA_s^{-1})=I_n.
+\]
+两边左乘 \(A^{-1}\) 得 \(B=C\)，故逆矩阵仍为准对角矩阵，且分块方式不变。
+
+（3）若 \(A\) 对称，则 \(A^T=A\)，故
+\[
+B^T=(A^T)^{-1}=A^{-1}=B,
+\]
+即 \(B\) 对称。
+
+（4）若 \(A\) 反对称，则 \(A^T=-A\)。由 \((-A)(-B)=AB=I_n\) 得 \((-A)^{-1}=-B\)，于是
+\[
+B^T=(A^T)^{-1}=(-A)^{-1}=-B,
+\]
+即 \(B\) 反对称。
 
 \exercise{22}
-对 $A=\m{2&1&0\\1&2&1\\2&-1&1}$ 作 $LU$ 分解并解 $Ax=(1,-2,1)^T$。
-\solution
-首列的消元乘数为 $1/2,1$，第二列消元乘数为 $-4/3$，所以
+设
 \[
-L=\m{1&0&0\\1/2&1&0\\1&-4/3&1},\qquad
-U=\m{2&1&0\\0&3/2&1\\0&0&7/3}.
+A=\begin{pmatrix}2&1&0\\1&2&1\\2&-1&1\end{pmatrix},
+\qquad \bm b=(1,-2,1)^T.
 \]
-先由 $Ly=b$ 得 $y=(1,-5/2,-10/3)^T$，再由 $Ux=y$ 得 $x=(6,-5,-10)^T/7$。代入原矩阵三行分别得 $1,-2,1$。
+求 \(A\) 的 \(LU\) 分解，并基于此分解求解线性方程组 \(A\bm x=\bm b\)。
+\solution
+先用第一行消去第一列主元下方的两个元素，作
+\(R_2\leftarrow R_2-\tfrac12R_1\)，\(R_3\leftarrow R_3-R_1\)，得到
+\[
+\begin{pmatrix}
+2&1&0\\
+0&\tfrac32&1\\
+0&-2&1
+\end{pmatrix}.
+\]
+第二列的消元乘数为 \((-2)/(\tfrac32)=-\tfrac43\)，故作
+\(R_3\leftarrow R_3+\tfrac43R_2\) 即得 \(U\)。
+把三次消元的乘数依次填入 \(L\) 的第 \((2,1),(3,1),(3,2)\) 个位置，得到
+\[
+A=LU,\qquad
+L=\begin{pmatrix}
+1&0&0\\
+\tfrac12&1&0\\
+1&-\tfrac43&1
+\end{pmatrix},\qquad
+U=\begin{pmatrix}
+2&1&0\\
+0&\tfrac32&1\\
+0&0&\tfrac73
+\end{pmatrix}.
+\]
+令 \(\bm y=U\bm x\)。先由 \(L\bm y=\bm b\) 自上而下求得
+\[
+y_1=1,\qquad
+y_2=-2-\tfrac12y_1=-\tfrac52,\qquad
+y_3=1-y_1+\tfrac43y_2=-\tfrac{10}{3}.
+\]
+再由 \(U\bm x=\bm y\) 自下而上回代，得
+\[
+x_3=\tfrac37y_3=-\tfrac{10}{7},\qquad
+x_2=\tfrac23(y_2-x_3)=-\tfrac57,\qquad
+x_1=\tfrac12(y_1-x_2)=\tfrac67.
+\]
+由于两个三角矩阵的对角元均非零，原方程组的唯一解为
+\[
+\bm x=\frac17(6,-5,-10)^T.
+\]
 
 \exercise{23}
-求两个矩阵方程的解。
+求解下列矩阵方程。
+
+（1）\[
+X\begin{pmatrix}-2&-2&1\\1&4&-3\\1&-1&1\end{pmatrix}
+=\begin{pmatrix}2&-1&3\\-3&2&5\\-1&5&4\end{pmatrix}.
+\]
+
+（2）\[
+\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}X
+-X\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}
+=\begin{pmatrix}1&2&3\\2&4&6\\3&6&9\end{pmatrix}.
+\]
 \solution
-\begin{enumerate}
-\item $XM=D$，$M=\m{-2&-2&1\\1&4&-3\\1&-1&1}$，$D=\m{2&-1&3\\-3&2&5\\-1&5&4}$。$\det M=1$，以初等行变换求得逆后右乘，得 $X=DM^{-1}=\m{-9&-7&-9\\-36&-29&-46\\-41&-32&-51}$。
-\item 令 $L=\m{0&1&0\\0&0&1\\1&0&0},\ N=\m{0&1&0\\0&0&1\\0&0&0}$，$D=(1,2,3)^T(1,2,3)$。由 $LX-XN=D$，$X=L^{-1}D+L^{-1}XN$。代入右侧两次，因 $N^3=0$，得到唯一候选
-$X=L^{-1}D+L^{-2}DN+L^{-3}DN^2=\m{3&8&14\\1&5&11\\2&5&11}$。把这三项代入原式，中间项消去，余 $D$。
-\end{enumerate}
+（1）把方程记为 \(XA=B\)。按第一行展开得
+\[
+\det A=(-2)\cdot 1+(-2)\cdot(-4)+1\cdot(-5)=1.
+\]
+故 \(A\) 可逆。将各元素的代数余子式组成的矩阵转置，得
+\[
+A^{-1}=\frac{A^*}{\det A}
+=\begin{pmatrix}1&1&2\\-4&-3&-5\\-5&-4&-6\end{pmatrix}.
+\]
+在原方程两端右乘 \(A^{-1}\)，得唯一解
+\[
+X=BA^{-1}=\begin{pmatrix}-9&-7&-9\\-36&-29&-46\\-41&-32&-51\end{pmatrix}.
+\]
+
+（2）把方程记为 \(PX-XN=(\bm b,2\bm b,3\bm b)\)，其中 \(\bm b=(1,2,3)^T\)。设 \(X=(\bm x_1,\bm x_2,\bm x_3)\)。由 \(XN=(\bm 0,\bm x_1,\bm x_2)\)，比较对应列得
+\[
+P\bm x_1=\bm b,\qquad
+P\bm x_2=2\bm b+\bm x_1,\qquad
+P\bm x_3=3\bm b+\bm x_2.
+\]
+由于 \(P(u,v,w)^T=(v,w,u)^T\)，故 \(P^{-1}(u,v,w)^T=(w,u,v)^T\)。依次求得
+\[
+\begin{aligned}
+\bm x_1&=P^{-1}(1,2,3)^T=(3,1,2)^T,\\
+\bm x_2&=P^{-1}(5,5,8)^T=(8,5,5)^T,\\
+\bm x_3&=P^{-1}(11,11,14)^T=(14,11,11)^T.
+\end{aligned}
+\]
+各列均唯一确定，故原方程的唯一解为
+\[
+X=\begin{pmatrix}3&8&14\\1&5&11\\2&5&11\end{pmatrix}.
+\]
 
 \exercise{24}
-证明伴随矩阵的三个恒等式。
+设 \(A,B\) 是 \(n\) 阶方阵，\(\lambda\) 是数，星号表示伴随矩阵。证明下列等式。
+
+（1）\((\lambda A)^*=\lambda^{n-1}A^*\)。
+
+（2）\((AB)^*=B^*A^*\)。
+
+（3）\(\det(A^*)=(\det A)^{n-1}\)。
 \solution
-（1）每个余子式是 $n-1$ 阶，逐行提取 $\lambda$ 即得 $(\lambda A)^*=\lambda^{n-1}A^*$。（2）$A,B$ 可逆时，由 $A^*=(\det A)A^{-1}$、乘积行列式及逆公式得 $(AB)^*=B^*A^*$。（3）同一公式取行列式给 $\det(A^*)=(\det A)^{n-1}$。为延拓至奇异情形，取 $A+tI,B+tI$ 代入，除有限个 $t$ 外可逆（各行列式是首项为 $t^n$ 的多项式），两边关于 $t$ 均为多项式，故在 $t=0$ 等式也成立。$n=1$ 时空余子式取 $1$。
+若 \(n=1\)，一阶方阵的伴随矩阵恒为 \((1)\)，按零次幂恒为 \(1\) 的约定，三式均成立。以下设 \(n\ge 2\)。
+
+（1）记 \(A\) 中元素 \(a_{ij}\) 的代数余子式为 \(C_{ij}(A)\)。从 \(\lambda A\) 中删去第 \(i\) 行、第 \(j\) 列，所得矩阵的每一行都是从 \(A\) 中作同样删行、删列后相应行的 \(\lambda\) 倍。从这 \(n-1\) 行中各提出一个因子 \(\lambda\)，而符号因子 \((-1)^{i+j}\) 不变，故
+\[
+  \bigl((\lambda A)^*\bigr)_{ji}
+  =C_{ij}(\lambda A)
+  =\lambda^{n-1}C_{ij}(A)
+  =\lambda^{n-1}(A^*)_{ji}.
+\]
+于是 \((\lambda A)^*=\lambda^{n-1}A^*\)。
+
+（2）当 \(A,B\) 都可逆时，由 \(A^*=(\det A)A^{-1}\) 得
+\[
+\begin{aligned}
+  (AB)^*&=\det(AB)(AB)^{-1}\\
+         &=(\det B)B^{-1}(\det A)A^{-1}=B^*A^*.
+\end{aligned}
+\]
+对任意 \(A,B\)，令 \(A_t=A+tI_n,\ B_t=B+tI_n\)。由于 \(\det A_t,\det B_t\) 都是关于 \(t\) 的首项为 \(t^n\) 的多项式，除有限个 \(t\) 外，\(A_t,B_t\) 都可逆。因而
+\[
+  (A_tB_t)^*-B_t^*A_t^*=O
+\]
+对无穷多个 \(t\) 成立。由代数余子式的定义，左边每个元素都是 \(t\) 的多项式，故均恒为零。取 \(t=0\)，即得 \((AB)^*=B^*A^*\)。
+
+（3）当 \(A\) 可逆时，在 \(AA^*=(\det A)I_n\) 两边取行列式，得
+\[
+  (\det A)\det(A^*)=(\det A)^n.
+\]
+约去非零因子 \(\det A\)，得 \(\det(A^*)=(\det A)^{n-1}\)。对任意 \(A\)，沿用（2）中的 \(A_t\)，则多项式
+\[
+  \det(A_t^*)-(\det A_t)^{n-1}
+\]
+在所有使 \(A_t\) 可逆的 \(t\) 处都为零，故恒为零。取 \(t=0\)，得 \(\det(A^*)=(\det A)^{n-1}\)，这也包括 \(A\) 不可逆的情形。
 
 \exercise{25}
-若 $A^{-1}=\m{1&1&1\\1&2&1\\1&1&3}$，求 $A^*$。
+设方阵 \(A\) 的逆矩阵为
+\[
+A^{-1}=\begin{pmatrix}
+1&1&1\\
+1&2&1\\
+1&1&3
+\end{pmatrix},
+\]
+求 \(A^*\)。
 \solution
-后两行各减第一行得到 $\det(A^{-1})=2$。故 $\det A=1/2$，且 $A^*=\tfrac12\m{1&1&1\\1&2&1\\1&1&3}$。
+将 \(\det(A^{-1})\) 的第二、三行分别减去第一行，得
+\[
+\det(A^{-1})
+=\begin{vmatrix}
+1&1&1\\
+1&2&1\\
+1&1&3
+\end{vmatrix}
+=\begin{vmatrix}
+1&1&1\\
+0&1&0\\
+0&0&2
+\end{vmatrix}
+=2.
+\]
+因此 \(\det(A)=1/\det(A^{-1})=\frac12\)。在 \(AA^*=\det(A)I\) 两边左乘 \(A^{-1}\)，即得
+\[
+A^*=\det(A)A^{-1}
+=\frac12\begin{pmatrix}
+1&1&1\\
+1&2&1\\
+1&1&3
+\end{pmatrix}.
+\]
 
 \exercise{26}
-若 $A^*=\m{0&0&0&1\\0&0&2&0\\0&-1&0&0\\4&0&0&0}$，求 $A$。
-\solution
-反对角排列符号为 $(-1)^6=1$，故 $\det A^*=-8$。实数域内由 $\det A^*=(\det A)^3$ 得 $\det A=-2$。于是
+设方阵 \(A\) 的伴随矩阵
 \[
-A=-2(A^*)^{-1}=\m{0&0&0&-1/2\\0&0&2&0\\0&-1&0&0\\-2&0&0&0}.
+A^*=\begin{pmatrix}
+0&0&0&1\\
+0&0&2&0\\
+0&-1&0&0\\
+4&0&0&0
+\end{pmatrix},
 \]
-若允许复矩阵，每个满足 $d^3=-8$ 的 $d$ 均给出 $A=d(A^*)^{-1}$，且 $\det A=d^4/(-8)=d$，其伴随矩阵正是题给矩阵。
+求 \(A\)。
+\solution
+令 \(B=A^*\)，\(d=\det A\)。将 \(B\) 的第一行与第四行、第二行与第三行分别对换，所得对角矩阵的行列式与原行列式相等，故
+\[
+d^3=\det B=4\cdot(-1)\cdot 2\cdot 1=-8.
+\]
+于是 \(B\) 可逆，由 \(AB=dI_4\) 得 \(A=dB^{-1}\)。为求 \(B^{-1}\)，将上述两次行对换同时作用于增广矩阵 \((B\mid I_4)\)，再将各行分别除以 \(4,-1,2,1\)，得到
+\[
+B^{-1}=\begin{pmatrix}
+0&0&0&\tfrac14\\
+0&0&-1&0\\
+0&\tfrac12&0&0\\
+1&0&0&0
+\end{pmatrix}.
+\]
+反过来，对任一满足 \(d^3=-8\) 的数 \(d\)，取 \(A=dB^{-1}\)，则
+\[
+\det A=\frac{d^4}{\det B}=d,\qquad
+A^*=(\det A)A^{-1}=d\cdot d^{-1}B=B.
+\]
+因此在实数域上，\(d=-2\)，唯一解为
+\[
+A_0=\begin{pmatrix}
+0&0&0&-\tfrac12\\
+0&0&2&0\\
+0&-1&0&0\\
+-2&0&0&0
+\end{pmatrix}.
+\]
+若允许复数矩阵，则 \(d=-2\omega\)，其中 \(\omega^3=1\)，故全部解为 \(A=\omega A_0\)。
 
 \exercise{27}
-若 $A$ 各行、各列元素之和均为零，证明 $A^*$ 诸元素相等。
+设 \(n\) 阶方阵 \(A\) 的每行、每列元素之和都是 \(0\)，证明 \(A\) 的伴随矩阵 \(A^*\) 的所有元素都相等。
 \solution
-令 $e=(1,\ldots,1)^T$，则 $Ae=0,\ e^TA=0$。若 $\rank A\le n-2$，所有 $n-1$ 阶子式为零。否则 $\rank A=n-1$，左右零空间各为一维，分别由 $e,e^T$ 张成。因 $AA^*=A^*A=0$，$A^*$ 每列为 $e$ 的倍数，每行为 $e^T$ 的倍数，故所有元素相等。
+记 \(A=(a_{ij})\)，\(a_{ij}\) 的代数余子式为 \(A_{ij}\)。当 \(n=1\) 时，伴随矩阵只有一个元素，结论成立。以下设 \(n\geq 2\)。
+
+固定 \(i\)，将 \(A\) 的第 \(i\) 行换成 \((x_1,\ldots,x_n)\)，所得行列式记为 \(D_i\)。第 \(i\) 行各元素的代数余子式都与这一行的取值无关，故沿第 \(i\) 行展开得
+\[
+D_i=\sum_{j=1}^n x_j A_{ij}.
+\]
+另一方面，将第 \(2\) 至第 \(n\) 列都加到第 \(1\) 列上。由于原矩阵各行元素之和为 \(0\)，新第 \(1\) 列只有第 \(i\) 个元素可能非零，其值为 \(x_1+\cdots+x_n\)。沿该列展开得
+\[
+D_i=(x_1+\cdots+x_n)A_{i1}.
+\]
+令 \(x_j=1\)，其余分量为 \(0\)，比较两式可得 \(A_{ij}=A_{i1}\)。
+
+再将原矩阵 \(A\) 的第 \(1\) 列换成 \((y_1,\ldots,y_n)^T\)，所得行列式记为 \(E\)。直接沿第 \(1\) 列展开得
+\[
+E=\sum_{i=1}^n y_i A_{i1}.
+\]
+将第 \(2\) 至第 \(n\) 行都加到第 \(1\) 行上。由于原矩阵各列元素之和为 \(0\)，新第 \(1\) 行为 \((y_1+\cdots+y_n,0,\ldots,0)\)。沿该行展开得
+\[
+E=(y_1+\cdots+y_n)A_{11}.
+\]
+令 \(y_i=1\)，其余分量为 \(0\)，便得 \(A_{i1}=A_{11}\)。于是对任意 \(i,j\)，都有
+\[
+(A^*)_{ji}=A_{ij}=A_{i1}=A_{11},
+\]
+故 \(A^*\) 的所有元素都相等。
 
 \exercise{28}
-证明 $Ax=0$ 有非零解当且仅当 $\det A=0$。
+设 \(A\) 是方阵，证明线性方程组 \(A\bm{x}=\bm{0}\) 有非零解当且仅当 \(\det(A)=0\)。
 \solution
-可逆时乘 $A^{-1}$ 只得到零解。若只有零解，则 Gauss 消元无自由变量，即阶梯形有 $n$ 个主元，故 $A$ 可逆，$\det A\ne0$。取逆否即证明另一方向。
+设 \(A\) 为 \(n\) 阶方阵，对 \(A\) 作初等行变换，将它化为行阶梯形矩阵 \(U\)。由于齐次方程组的右端经这些变换后仍为零向量，\(A\bm{x}=\bm{0}\) 与 \(U\bm{x}=\bm{0}\) 同解。又因每次行变换只使行列式乘以非零常数，故
+\[
+\det(A)=0\quad\Longleftrightarrow\quad\det(U)=0.
+\]
+
+若 \(U\) 有 \(n\) 个主元，则每行、每列各有一个主元。由阶梯形可知，主元依次位于主对角线上，故 \(U\) 为上三角矩阵，且
+\[
+\det(U)=u_{11}u_{22}\cdots u_{nn}\ne 0.
+\]
+从最后一行向上逐行回代，依次得到 \(x_n=x_{n-1}=\cdots=x_1=0\)，所以原方程组只有零解。
+
+若 \(U\) 的主元少于 \(n\) 个，则 \(U\) 至少有一行全为零，故 \(\det(U)=0\)。此时至少有一个不含主元的列，其对应的未知量是自由未知量。令其中一个自由未知量为 \(1\)，其余自由未知量均为 \(0\)，再从最后一个非零行开始向上回代，便可求出所有主元对应的未知量。所得解中有一个分量为 \(1\)，因而是原方程组的非零解。
+
+综上，\(A\bm{x}=\bm{0}\) 有非零解当且仅当 \(\det(A)=0\)。
 
 \exercise{29}
-证明定理 4.3.1 与 4.3.2 的初等矩阵公式。
+完成教材第 113--114 页定理 4.3.1、定理 4.3.2 的证明。
+
+设 \(A\) 是 \(m\times n\) 矩阵。将单位矩阵的第 \(i,j\) 两行互换得到 \(S_{ij}\)，将第 \(i\) 行乘以非零数 \(\lambda\) 得到 \(D_i(\lambda)\)，将第 \(j\) 行的 \(\lambda\) 倍加到第 \(i\) 行得到 \(T_{ij}(\lambda)\)，其中涉及两行时 \(i\ne j\)。证明定理4.3.1，即对 \(A\) 作初等行变换或初等列变换，分别相当于左乘或右乘相应的初等方阵。再证明定理4.3.2，即 \(S_{ij}\)、\(D_i(\lambda)\)、\(T_{ij}(\lambda)\) 分别为对称方阵、对角方阵、三角方阵，且
+\[
+S_{ij}^{-1}=S_{ij},\qquad
+D_i(\lambda)^{-1}=D_i(\lambda^{-1}),\qquad
+T_{ij}(\lambda)^{-1}=T_{ij}(-\lambda).
+\]
 \solution
-左乘 $E_{ij}$ 将第 $j$ 行复制到第 $i$ 行，其余置零；右乘 $E_{ij}$ 将第 $i$ 列复制到第 $j$ 列，其余置零。故左、右乘 $I+\lambda E_{ij}$ 分别实施相应的行、列倍加。左、右乘 $S_{ij}$ 分别交换行、列，左、右乘 $D_i(\lambda)$ 分别缩放行、列，可直接用矩阵单位的作用验证。
-$S_{ij}$ 为对称阵且两次交换恢复原状；$D_i(\lambda)$ 为对角阵且与 $D_i(1/\lambda)$ 互逆（$\lambda\ne0$）；$T_{ij}(\lambda)=I+\lambda E_{ij}$ 是三角阵，因 $E_{ij}^2=0$，其逆为 $I-\lambda E_{ij}$。
+定理4.3.1。记 \(A\) 的第 \(k\) 行为 \(\bm r_k\)，第 \(k\) 列为 \(\bm c_k\)。设 \(P=(p_{ks})\) 为 \(m\) 阶方阵，\(Q=(q_{sk})\) 为 \(n\) 阶方阵。按矩阵乘法的定义，
+\[
+\begin{aligned}
+PA\text{ 的第 }k\text{ 行}&=\sum_{s=1}^{m}p_{ks}\bm r_s,\\
+AQ\text{ 的第 }k\text{ 列}&=\sum_{s=1}^{n}q_{sk}\bm c_s.
+\end{aligned}
+\]
+因此，若 \(P\) 的第 \(k\) 行或 \(Q\) 的第 \(k\) 列与单位矩阵的相应行或列相同，则乘积中相应的行或列保持不变。下面只需考察发生变化的行或列。
+
+（1）\(S_{ij}\) 的第 \(i,j\) 行由单位矩阵的第 \(j,i\) 行依次给出，其第 \(i,j\) 列也由单位矩阵的第 \(j,i\) 列依次给出。故 \(S_{ij}A\) 的第 \(i,j\) 行依次为 \(\bm r_j,\bm r_i\)，而 \(AS_{ij}\) 的第 \(i,j\) 列依次为 \(\bm c_j,\bm c_i\)。
+
+（2）\(D_i(\lambda)\) 只把单位矩阵的第 \((i,i)\) 个元素改为 \(\lambda\)。故 \(D_i(\lambda)A\) 的第 \(i\) 行为 \(\lambda\bm r_i\)，而 \(AD_i(\lambda)\) 的第 \(i\) 列为 \(\lambda\bm c_i\)。
+
+（3）\(T_{ij}(\lambda)\) 只把单位矩阵的第 \((i,j)\) 个元素改为 \(\lambda\)。该元素位于第 \(i\) 行、第 \(j\) 列，故
+\[
+\begin{aligned}
+T_{ij}(\lambda)A\text{ 的第 }i\text{ 行}
+&=\bm r_i+\lambda\bm r_j,\\
+AT_{ij}(\lambda)\text{ 的第 }j\text{ 列}
+&=\bm c_j+\lambda\bm c_i.
+\end{aligned}
+\]
+特别地，要将第 \(j\) 列的 \(\lambda\) 倍加到第 \(i\) 列，应右乘 \(T_{ji}(\lambda)\)。三类初等行、列变换均已得到，定理4.3.1得证。
+
+定理4.3.2。以下各初等方阵均与单位矩阵 \(I\) 同阶。
+
+（1）\(S_{ij}\) 的主对角线以外只有第 \((i,j)\)、\((j,i)\) 两个元素为 \(1\)，其余均为 \(0\)，故 \(S_{ij}^{T}=S_{ij}\)。将 \(I\) 的第 \(i,j\) 两行连续互换两次便恢复原状，故 \(S_{ij}^2=I\)，从而 \(S_{ij}^{-1}=S_{ij}\)。
+
+（2）\(D_i(\lambda)\) 是对角方阵，主对角线上除第 \(i\) 个元素为 \(\lambda\) 外，其余均为 \(1\)。因 \(\lambda\ne0\)，有
+\[
+D_i(\lambda)D_i(\lambda^{-1})
+=D_i(\lambda^{-1})D_i(\lambda)=I,
+\]
+故 \(D_i(\lambda)^{-1}=D_i(\lambda^{-1})\)。
+
+（3）\(T_{ij}(\lambda)\) 的主对角线外只有第 \((i,j)\) 个元素可能非零，故当 \(i<j\) 时为上三角方阵，当 \(i>j\) 时为下三角方阵。将第 \(j\) 行的 \(\lambda\) 倍加到第 \(i\) 行时，第 \(j\) 行保持不变，因此再加上第 \(j\) 行的 \(-\lambda\) 倍便恢复原状。交换两次变换的次序也一样，故
+\[
+T_{ij}(-\lambda)T_{ij}(\lambda)
+=T_{ij}(\lambda)T_{ij}(-\lambda)=I.
+\]
+于是 \(T_{ij}(\lambda)^{-1}=T_{ij}(-\lambda)\)，定理4.3.2得证。
 
 \exercise{30}
-设 $A=\m{1&-1&0&0\\0&1&0&0\\1&0&1&-1\\0&1&0&1}$，求 $A^n,A^{-1}$。
+设
+\[
+A=\begin{pmatrix}
+1&-1&0&0\\
+0&1&0&0\\
+1&0&1&-1\\
+0&1&0&1
+\end{pmatrix}.
+\]
+计算 \(A^n\) 及 \(A^{-1}\)。
 \solution
-设 $N=A-I$，算得 $N^2=-2E_{32},\,N^3=0$。故 $A^n=I+nN-2\binom{n}{2}E_{32}$，$A^{-1}=I-N-2E_{32}$。乘以 $I+N$ 后余 $I+N^3=I$。
+令 \(N=A-I_4\)，则
+\[
+N=\begin{pmatrix}
+0&-1&0&0\\
+0&0&0&0\\
+1&0&0&-1\\
+0&1&0&0
+\end{pmatrix},\qquad
+N^2=\begin{pmatrix}
+0&0&0&0\\
+0&0&0&0\\
+0&-2&0&0\\
+0&0&0&0
+\end{pmatrix}.
+\]
+由于 \(N^2\) 的非零元只在第 \(2\) 列，而 \(N\) 的第 \(2\) 行为零，故 \(N^3=O\)。于是对任意非负整数 \(n\)，由二项式定理得
+\[
+\begin{aligned}
+A^n&=(I_4+N)^n=I_4+nN+\frac{n(n-1)}{2}N^2\\
+&=\begin{pmatrix}
+1&-n&0&0\\
+0&1&0&0\\
+n&-n(n-1)&1&-n\\
+0&n&0&1
+\end{pmatrix}.
+\end{aligned}
+\]
+又因 \((I_4+N)(I_4-N+N^2)=I_4+N^3=I_4\)，故
+\[
+A^{-1}=I_4-N+N^2
+=\begin{pmatrix}
+1&1&0&0\\
+0&1&0&0\\
+-1&-2&1&1\\
+0&-1&0&1
+\end{pmatrix}.
+\]
 
 \exercise{31}
-当 $AB=BA$，求 $\m{A&B\\0&A}^n$。
+设 \(A,B\) 为同阶方阵，且满足 \(AB=BA\)。计算
+\[
+\begin{pmatrix}A&B\\O&A\end{pmatrix}^{n}.
+\]
 \solution
-把它拆成对角块阵 $\diag(A,A)$ 与只有右上块 $B$ 的矩阵。二者交换，后者平方为零。二项式展开留下 $\m{A^n&nA^{n-1}B\\0&A^n}$（$n\ge1$）。
+将原矩阵拆成两个分块矩阵之和，令
+\[
+D=\begin{pmatrix}A&O\\O&A\end{pmatrix},\qquad
+N=\begin{pmatrix}O&B\\O&O\end{pmatrix}.
+\]
+由分块乘法及 \(AB=BA\)，得
+\[
+DN=\begin{pmatrix}O&AB\\O&O\end{pmatrix}
+=\begin{pmatrix}O&BA\\O&O\end{pmatrix}=ND.
+\]
+又 \(N^2=O\)，故在 \((D+N)^n\) 的二项展开式中，含 \(N\) 的二次及更高次幂的项均为零。于是
+\[
+\begin{aligned}
+\begin{pmatrix}A&B\\O&A\end{pmatrix}^{n}
+&=D^n+nD^{n-1}N\\
+&=\begin{pmatrix}A^n&O\\O&A^n\end{pmatrix}
++n\begin{pmatrix}O&A^{n-1}B\\O&O\end{pmatrix}\\
+&=\begin{pmatrix}A^n&nA^{n-1}B\\O&A^n\end{pmatrix}.
+\end{aligned}
+\]
 
 \exercise{32}
-若 $A^3=I_n$，求 $\m{0&I_n\\A&0}^{2024}$。
+设 \(A\) 为 \(n\) 阶方阵，且满足 \(A^3=I_n\)。计算
+\[
+\begin{pmatrix}O&I_n\\ A&O\end{pmatrix}^{2024}.
+\]
 \solution
-平方为 $\diag(A,A)$，故 $2024$ 次幂为 $\diag(A^{1012},A^{1012})=\diag(A,A)$，因为 $1012$ 除以 $3$ 的余数为 $1$。
+记 \(M=\begin{pmatrix}O&I_n\\ A&O\end{pmatrix}\)。按分块矩阵乘法，有
+\[
+M^2=\begin{pmatrix}O&I_n\\ A&O\end{pmatrix}
+    \begin{pmatrix}O&I_n\\ A&O\end{pmatrix}
+   =\begin{pmatrix}A&O\\ O&A\end{pmatrix}.
+\]
+由于 \(M^2\) 是分块对角矩阵，对它乘方只需分别对两个对角块乘方。由 \(A^3=I_n\)，得
+\[
+M^6=(M^2)^3=\begin{pmatrix}A^3&O\\ O&A^3\end{pmatrix}
+=I_{2n}.
+\]
+又 \(2024=6\cdot337+2\)，故
+\[
+M^{2024}=(M^6)^{337}M^2=M^2
+=\begin{pmatrix}A&O\\ O&A\end{pmatrix}.
+\]
 
 \exercise{33}
-当 $A,B$ 可逆时，求 $\m{A&0\\C&B}^{-1}$。
+设 \(A\in F^{m\times m}\)，\(B\in F^{n\times n}\)，\(C\in F^{n\times m}\)，且 \(A,B\) 可逆。求分块矩阵 \(\begin{pmatrix}A&O\\ C&B\end{pmatrix}\) 的逆。
 \solution
-求解 $Ax=u,\ Cx+By=v$，依次给 $x=A^{-1}u$，$y=B^{-1}v-B^{-1}CA^{-1}u$。因此逆为 $\m{A^{-1}&0\\-B^{-1}CA^{-1}&B^{-1}}$。
+按原矩阵的分块方式，求矩阵 \(X\) 使
+\[
+\begin{pmatrix}A&O\\ C&B\end{pmatrix}
+\begin{pmatrix}X_{11}&X_{12}\\ X_{21}&X_{22}\end{pmatrix}
+=\begin{pmatrix}I_m&O\\ O&I_n\end{pmatrix}.
+\]
+比较第一行的两个分块，得 \(AX_{11}=I_m\)，\(AX_{12}=O\)。用 \(A^{-1}\) 左乘这两个等式，得 \(X_{11}=A^{-1}\)，\(X_{12}=O\)。
+
+再比较第二行的两个分块，代入上面的结果，得
+\[
+CA^{-1}+BX_{21}=O,\qquad BX_{22}=I_n.
+\]
+由 \(B\) 可逆，解得 \(X_{21}=-B^{-1}CA^{-1}\)，\(X_{22}=B^{-1}\)。这样求得的 \(X\) 就是原方阵的逆，故
+\[
+\begin{pmatrix}A&O\\ C&B\end{pmatrix}^{-1}
+=\begin{pmatrix}A^{-1}&O\\ -B^{-1}CA^{-1}&B^{-1}\end{pmatrix}.
+\]
 
 \exercise{34}
-证明教材所列的初等矩阵乘积恒等式。
+证明初等方阵具有以下性质。
+
+（1）\(T_{ij}(\lambda)T_{ij}(\mu)=T_{ij}(\lambda+\mu)\)。
+
+（2）当 \(i\ne q\) 且 \(j\ne p\) 时，\(T_{ij}(\lambda)T_{pq}(\mu)=T_{pq}(\mu)T_{ij}(\lambda)\)。
+
+（3）\(D_i(-1)S_{ij}=S_{ij}D_j(-1)=T_{ji}(1)T_{ij}(-1)T_{ji}(1)\)。
 \solution
-（1）$(I+\lambda E_{ij})(I+\mu E_{ij})=I+(\lambda+\mu)E_{ij}$，因为 $i\ne j$。（2）$E_{ij}E_{pq}=\delta_{jp}E_{iq}$，反向积为 $\delta_{qi}E_{pj}$，均为零时两矩阵可交换。（3）只需看 $i,j$ 两坐标。$D_i(-1)S_{ij}$ 和 $S_{ij}D_j(-1)$ 的子块同为 $\m{0&-1\\1&0}$，且
-$\m{1&0\\1&1}\m{1&-1\\0&1}\m{1&0\\1&1}=\m{0&-1\\1&0}$，其余坐标不动。
+设 \(I\) 为单位矩阵，\(E_{ab}\) 为仅在第 \(a\) 行第 \(b\) 列有元素 \(1\)、其余元素均为 \(0\) 的矩阵。由矩阵乘法的定义，
+\[
+E_{ab}E_{cd}=
+\begin{cases}
+E_{ad},&b=c,\\
+O,&b\ne c.
+\end{cases}
+\]
+又 \(T_{ij}(\lambda)=I+\lambda E_{ij}\)。
+
+（1）由 \(i\ne j\) 得 \(E_{ij}^2=O\)，故
+\[
+\begin{aligned}
+T_{ij}(\lambda)T_{ij}(\mu)
+&=I+(\lambda+\mu)E_{ij}+\lambda\mu E_{ij}^2\\
+&=I+(\lambda+\mu)E_{ij}=T_{ij}(\lambda+\mu).
+\end{aligned}
+\]
+
+（2）由 \(j\ne p\) 得 \(E_{ij}E_{pq}=O\)，由 \(i\ne q\) 得 \(E_{pq}E_{ij}=O\)。于是
+\[
+\begin{aligned}
+T_{ij}(\lambda)T_{pq}(\mu)
+&=(I+\lambda E_{ij})(I+\mu E_{pq})\\
+&=I+\lambda E_{ij}+\mu E_{pq}\\
+&=(I+\mu E_{pq})(I+\lambda E_{ij})\\
+&=T_{pq}(\mu)T_{ij}(\lambda).
+\end{aligned}
+\]
+
+（3）各因子只改变第 \(i,j\) 个坐标，其余坐标保持不变。按 \(i,j\) 的顺序取出相应的两行两列，只需比较所得的二阶方阵。前两个乘积对应的二阶方阵为
+\[
+\begin{pmatrix}-1&0\\0&1\end{pmatrix}
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+第三个乘积对应的二阶方阵为
+\[
+\begin{aligned}
+\begin{pmatrix}1&0\\1&1\end{pmatrix}
+\begin{pmatrix}1&-1\\0&1\end{pmatrix}
+\begin{pmatrix}1&0\\1&1\end{pmatrix}
+&=\begin{pmatrix}1&-1\\1&0\end{pmatrix}
+\begin{pmatrix}1&0\\1&1\end{pmatrix}\\
+&=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\end{aligned}
+\]
+因此 \(D_i(-1)S_{ij}=S_{ij}D_j(-1)=T_{ji}(1)T_{ij}(-1)T_{ji}(1)\)。
 
 \exercise{35}
-证明置换矩阵可由列交换得到，刻画其行列，并证明乘积、逆、转置封闭。
+将单位矩阵做一系列（有限次）行与行的对换得到的矩阵称为置换矩阵。证明：
+
+（1）将单位矩阵做一系列的列与列的对换得到的矩阵也为置换矩阵；
+
+（2）置换矩阵可以通过按某种次序排列单位阵的行（或列）得到；
+
+（3）置换矩阵的乘积仍为置换矩阵；
+
+（4）置换矩阵的逆、转置也是置换矩阵。
 \solution
-交换单位阵的行或列，都保持每行每列恰有一个 $1$、其余为零。这类矩阵的各行恰为标准行向量的一个排列，各列也是标准列向量的一个排列，因此能分别通过有限次行交换或列交换得到。它们作用在标准基上的结果是相应置换，乘积对应置换复合。两列的点积为 $\delta_{ij}$，故 $P^{-1}=P^T$，且转置仍满足上述行列条件。
+设 \(S_{ij}\) 为交换 \(I_n\) 的第 \(i,j\) 两行得到的初等矩阵。交换 \(I_n\) 的第 \(i,j\) 两列也得到 \(S_{ij}\)，因为这两种操作都只把原来位于 \((i,i),(j,j)\) 的两个 \(1\) 移到 \((i,j),(j,i)\) 处。以下用 \(S_1,\ldots,S_m\) 表示按操作次序选取的对换矩阵。
+
+（1）依次交换单位矩阵的列，所得矩阵为
+\[
+I_nS_1S_2\cdots S_m=S_1S_2\cdots S_m I_n.
+\]
+从右端可见，只要从 \(I_n\) 出发，依次左乘 \(S_m,S_{m-1},\ldots,S_1\)，即按相反的次序交换相应的行，就得到同一个矩阵。故它是置换矩阵。
+
+（2）设 \(P\) 是置换矩阵，则
+\[
+P=S_m\cdots S_2S_1I_n=I_nS_m\cdots S_2S_1.
+\]
+每次交换两行只改变行的次序，因而由第一个等式知，\(P\) 的各行是 \(I_n\) 的各行按某种次序重新排列得到的。由第二个等式，\(P\) 又可由 \(I_n\) 依次交换相应的列得到，故其各列也是 \(I_n\) 的各列的一个排列。
+
+（3）设 \(P=S_m\cdots S_1\)，\(Q=T_k\cdots T_1\)，其中 \(S_i,T_j\) 均为同阶对换矩阵。则
+\[
+PQ=S_m\cdots S_1T_k\cdots T_1 I_n.
+\]
+从 \(I_n\) 出发，先进行得到 \(Q\) 的各次行对换，再按得到 \(P\) 时的次序进行各次行对换，即得 \(PQ\)。故 \(PQ\) 仍为置换矩阵。依次相乘即可得任意有限个同阶置换矩阵的乘积仍为置换矩阵。
+
+（4）同一对行连续交换两次就恢复原状，故 \(S_{ij}^2=I_n\)。又由 \(S_{ij}\) 中各个 \(1\) 的位置可知它关于主对角线对称，所以 \(S_{ij}^{-1}=S_{ij}=S_{ij}^{\mathrm T}\)。因此对 \(P=S_m\cdots S_1\) 有
+\[
+\begin{aligned}
+P^{-1}&=S_1^{-1}\cdots S_m^{-1}=S_1\cdots S_m,\\
+P^{\mathrm T}&=S_1^{\mathrm T}\cdots S_m^{\mathrm T}=S_1\cdots S_m.
+\end{aligned}
+\]
+由（3）知，\(P^{-1}\) 和 \(P^{\mathrm T}\) 都是置换矩阵，且二者相等。
 
 \exercise{36}
-求教材给出的五个逆矩阵。
-\solution
-\begin{enumerate}
-\item 对 $A=\m{1&0&-4&1\\-1&-3&-4&-2\\2&-1&4&4\\2&3&-3&2}$，对 $[A\mid I]$ 从首列依次选主元消元至左块为 $I$，右块为
-$\displaystyle \frac1{23}\m{-98&65&21&72\\8&-10&-5&-4\\-14&6&3&7\\65&-41&-9&-44}$。
-\item 同样对 $A=\m{1&4&-1&-1\\1&-2&-1&1\\-3&3&-4&-2\\0&1&-1&-1}$ 作消元得
-$\displaystyle A^{-1}=\frac1{14}\m{2&3&-3&7\\4&-1&1&-7\\-1&-5&-2&0\\5&4&3&-21}$。
-\item 单位下三角阵的所有下三角元素均为 $1$。它将 $x$ 变为 $y_i=x_1+\cdots+x_i$，故逆操作是 $x_1=y_1,\ x_i=y_i-y_{i-1}$，逆阵的对角为 $1$、紧邻下副对角为 $-1$。
-\item 准对角矩阵 $\diag(A_1,\ldots,A_k)$，各块可逆，所以其逆为 $\diag(A_1^{-1},\ldots,A_k^{-1})$。
-\item 设 $M=\diag(a_i)+ee^T$，$e=(1,\ldots,1)^T$。解 $Mx=y$ 时设 $s=\sum_i x_i$，逐行给 $a_ix_i+s=y_i$。若所有 $a_i\ne0$，则
+计算下列矩阵的逆矩阵。
 \[
-s=\frac{\sum_i y_i/a_i}{1+\sum_i1/a_i},\qquad x_i=(y_i-s)/a_i .
+(1)\ A=\begin{pmatrix}
+1&0&1&-4\\-1&-3&-4&-2\\2&-1&4&4\\2&3&-3&2
+\end{pmatrix},\qquad
+(2)\ B=\begin{pmatrix}
+1&4&-1&-1\\1&-2&-1&1\\-3&3&-4&-2\\0&1&-1&-1
+\end{pmatrix}.
 \]
-分母非零时此公式给出逆；分母为零时，取 $s=1,y=0$ 得非零齐次解。若恰有一个 $a_j=0$，先取 $s=y_j$，求所有 $i\ne j$ 的 $x_i=(y_i-y_j)/a_i$，再取 $x_j=y_j-\sum_{i\ne j}x_i$，即逆作用。若至少有两个零对角参数，则取对应位置为 $1,-1$、其余为零的向量，可得非零齐次解。
-\end{enumerate}
+（3）\(n\) 阶方阵 \(C=(c_{ij})\)，其中 \(i+j\ge n+1\) 时 \(c_{ij}=1\)，其余元素均为零。
+
+（4）分块方阵 \(M\) 的第 \(i\) 个块行在第 \(k+1-i\) 个块列上的块为可逆方阵 \(A_i\)（\(1\le i\le k\)），其余块均为零。
+
+（5）\(n\) 阶方阵 \(H\) 的第 \(i\) 个对角元为 \(1+a_i\)，其余非对角元均为 \(1\)。
+\solution
+（1）对 \((A\mid I_4)\) 作行变换。记 \(R_i\) 为第 \(i\) 行。先将 \(R_1\) 的 \(1,-2,-2\) 倍依次加到第 \(2,3,4\) 行，再作
+\[
+R_3\gets 3R_3-R_2,\qquad R_4\gets R_4+R_2,
+\]
+得到
+\[
+\left(\begin{array}{rrrr|rrrr}
+1&0&1&-4&1&0&0&0\\
+0&-3&-3&-6&1&1&0&0\\
+0&0&9&42&-7&-1&3&0\\
+0&0&-8&4&-1&1&0&1
+\end{array}\right).
+\]
+作 \(R_4\gets 9R_4+8R_3\)，末行变为
+\[
+(0,0,0,372\mid -65,1,24,9).
+\]
+从末行向上，依次作
+\[
+\begin{aligned}
+R_4&\gets R_4/372,\qquad R_3\gets (R_3-42R_4)/9,\\
+R_2&\gets -R_2/3-R_3-2R_4,\qquad R_1\gets R_1-R_3+4R_4.
+\end{aligned}
+\]
+左半部化为 \(I_4\)，右半部即为
+\[
+A^{-1}=\frac1{372}\begin{pmatrix}
+98&50&84&78\\
+-8&-80&-60&24\\
+14&-46&12&-42\\
+-65&1&24&9
+\end{pmatrix}.
+\]
+
+（2）对 \((B\mid I_4)\) 先作 \(R_2\gets R_2-R_1,\ R_3\gets R_3+3R_1\)，再作 \(R_3\gets 2R_3+5R_2,\ R_4\gets 6R_4+R_2\)，得到
+\[
+\left(\begin{array}{rrrr|rrrr}
+1&4&-1&-1&1&0&0&0\\
+0&-6&0&2&-1&1&0&0\\
+0&0&-14&0&1&5&2&0\\
+0&0&-6&-4&-1&1&0&6
+\end{array}\right).
+\]
+作 \(R_4\gets 7R_4-3R_3\)，末行变为
+\[
+(0,0,0,-28\mid -10,-8,-6,42).
+\]
+依次作
+\[
+\begin{aligned}
+R_4&\gets -R_4/28,\qquad R_3\gets -R_3/14,\\
+R_2&\gets (2R_4-R_2)/6,\qquad R_1\gets R_1-4R_2+R_3+R_4.
+\end{aligned}
+\]
+左半部化为 \(I_4\)，故
+\[
+B^{-1}=\frac1{14}\begin{pmatrix}
+2&3&-3&7\\
+4&-1&1&-7\\
+-1&-5&-2&0\\
+5&4&3&-21
+\end{pmatrix}.
+\]
+
+（3）令 \(C\bm{x}=\bm{y}\)，并约定 \(y_0=0\)。由第 \(i\) 行得
+\[
+y_i=x_{n+1-i}+\cdots+x_n,\qquad
+y_i-y_{i-1}=x_{n+1-i}.
+\]
+故 \(x_i=y_{n+1-i}-y_{n-i}\)，从而
+\[
+(C^{-1})_{ij}=
+\begin{cases}
+1,&i+j=n+1,\\
+-1,&i+j=n,\\
+0,&\text{其他情形}.
+\end{cases}
+\]
+
+（4）若 \(A_i\) 的阶数为 \(n_i\)，则将 \(\bm{y}\) 按 \(n_1,\ldots,n_k\) 分块，将 \(\bm{x}\) 按 \(n_k,\ldots,n_1\) 分块。由 \(M\bm{x}=\bm{y}\) 得
+\[
+A_i\bm{x}_{k+1-i}=\bm{y}_i,\qquad
+\bm{x}_{k+1-i}=A_i^{-1}\bm{y}_i.
+\]
+因此 \(M^{-1}\) 的第 \(k+1-i\) 个块行、第 \(i\) 个块列上的块为 \(A_i^{-1}\)，其余块为零，即
+\[
+M^{-1}=\begin{pmatrix}
+O&\cdots&O&A_k^{-1}\\
+O&\cdots&A_{k-1}^{-1}&O\\
+\vdots&\cdots&\vdots&\vdots\\
+A_1^{-1}&\cdots&O&O
+\end{pmatrix}.
+\]
+
+（5）设 \(H\bm{x}=\bm{y}\)，令 \(s=\sum_{i=1}^n x_i\)。各行方程为
+\[
+a_i x_i+s=y_i\qquad (1\le i\le n).
+\]
+当所有 \(a_i\ne0\) 时，由 \(x_i=(y_i-s)/a_i\) 求和得
+\[
+\left(1+\sum_{i=1}^n\frac1{a_i}\right)s
+=\sum_{i=1}^n\frac{y_i}{a_i}.
+\]
+令 \(d=1+\sum_{i=1}^n 1/a_i\)。若 \(d\ne0\)，则
+\[
+x_i=\frac{y_i}{a_i}-\frac1{a_i d}\sum_{j=1}^n\frac{y_j}{a_j},
+\qquad
+(H^{-1})_{ij}=\frac{\delta_{ij}}{a_i}-\frac1{d a_i a_j},
+\]
+其中 \(i=j\) 时 \(\delta_{ij}=1\)，否则 \(\delta_{ij}=0\)。若 \(d=0\)，取 \(x_i=1/a_i\)，则 \(s=-1\)，故 \(H\bm{x}=\bm{0}\) 有非零解，\(H\) 不可逆。
+
+当仅有 \(a_r=0\) 时，第 \(r\) 行给出 \(s=y_r\)，于是
+\[
+x_i=\frac{y_i-y_r}{a_i}\quad(i\ne r),\qquad
+x_r=\left(1+\sum_{j\ne r}\frac1{a_j}\right)y_r
+-\sum_{j\ne r}\frac{y_j}{a_j}.
+\]
+对任意 \(\bm{y}\) 解唯一，故
+\[
+(H^{-1})_{ij}=
+\begin{cases}
+1+\displaystyle\sum_{\ell\ne r}\frac1{a_\ell},&i=j=r,\\
+1/a_i,&i=j\ne r,\\
+-1/a_i,&i\ne r,\ j=r,\\
+-1/a_j,&i=r,\ j\ne r,\\
+0,&i\ne j,\ i\ne r,\ j\ne r.
+\end{cases}
+\]
+当至少两个 \(a_i\) 为零时，对应的两行全为 \(1\)，故 \(H\) 不可逆。
 
 \exercise{37}
-用初等矩阵证明行列式的乘积公式。
+本题给出定理 4.2.3 的另一个证明。设 \(A,B\) 均为 \(n\) 阶方阵。
+
+（1）若 \(A\) 或者 \(B\) 不可逆，证明 \(AB\) 也不可逆。
+
+（2）设 \(P\) 为初等方阵，证明 \(\det(PB)=\det(P)\det(B)\)。
+
+（3）证明 \(\det(AB)=\det(A)\det(B)\)。
 \solution
-（1）若 $B$ 有非零零向量，该向量也在 $AB$ 的零空间中；若 $A$ 不可逆，则列空间 $\im(AB)\subset\im A$ 无法充满全空间。（2）左乘初等矩阵实施一次行操作，行列式分别乘 $-1,\lambda,1$，这三个数正是相应初等矩阵的行列式。（3）若有因子奇异，两边均为零。否则将 $A=P_1\cdots P_s$ 分解为初等矩阵乘积，对 $AB$ 和 $A$ 分别迭代（2），消去共同乘积便得公式。
+（1）若 \(B\) 不可逆，则存在非零列向量 \(\bm{x}\) 使 \(B\bm{x}=\bm{0}\)，从而
+\[
+(AB)\bm{x}=A(B\bm{x})=\bm{0}.
+\]
+故 \(AB\) 不可逆。
+
+若 \(B\) 可逆而 \(A\) 不可逆，则存在非零列向量 \(\bm{y}\) 使 \(A\bm{y}=\bm{0}\)。令 \(\bm{x}=B^{-1}\bm{y}\)，由 \(B\bm{x}=\bm{y}\ne\bm{0}\) 知 \(\bm{x}\ne\bm{0}\)，且
+\[
+(AB)\bm{x}=A\bm{y}=\bm{0}.
+\]
+故此时 \(AB\) 也不可逆。
+
+（2）左乘 \(P\) 对 \(B\) 和 \(I_n\) 实施同一种初等行变换。记该变换使行列式乘上的因子为 \(c\)。交换两行时 \(c=-1\)，将某行乘以非零数 \(\lambda\) 时 \(c=\lambda\)，将一行的若干倍加到另一行时 \(c=1\)。于是
+\[
+\det(PB)=c\det(B),\qquad
+\det(P)=\det(PI_n)=c\det(I_n)=c.
+\]
+故 \(\det(PB)=\det(P)\det(B)\)。
+
+（3）若 \(A\) 或 \(B\) 不可逆，由（1）知 \(AB\) 不可逆，因而
+\[
+\det(AB)=0=\det(A)\det(B).
+\]
+若 \(A,B\) 均可逆，则可用初等行变换将 \(A\) 化为 \(I_n\)。由于初等方阵的逆仍为初等方阵，逆向施行这些变换便得 \(A=P_1\cdots P_k\)，其中各 \(P_i\) 均为初等方阵。对任意 \(n\) 阶方阵 \(X\)，反复应用（2）得
+\[
+\begin{aligned}
+\det(AX)
+&=\det(P_1\cdots P_kX)\\
+&=\det(P_1)\det(P_2\cdots P_kX)\\
+&=\cdots=\left(\prod_{i=1}^{k}\det(P_i)\right)\det(X).
+\end{aligned}
+\]
+取 \(X=I_n\) 得 \(\prod_{i=1}^{k}\det(P_i)=\det(A)\)，再取 \(X=B\) 即得
+\[
+\det(AB)=\det(A)\det(B).
+\]
 
 \exercise{38}
-对可逆 $A$，证明 $\det(A-aa^T)=(1-a^TA^{-1}a)\det A$。
+设 \(A\) 是 \(n\) 阶可逆方阵，\(\bm a\) 为 \(n\) 维列向量。证明
+\[
+\det(A-\bm a\bm a^T)=(1-\bm a^T A^{-1}\bm a)\det(A).
+\]
 \solution
-令 $u=A^{-1}a$，提出 $A$ 后只须算 $\det(I-ua^T)$。按列展开，取两列 $u$ 的项为零，只取一列 $u$ 的第 $i$ 项为 $-a_i u_i$，全取单位阵列的项为 $1$。相加即为 $1-a^Tu$。
+将 \(\bm a\) 和 \(\bm a^T\) 分别作为附加的列和行，构造 \(n+1\) 阶行列式
+\[
+D=\begin{vmatrix}A&\bm a\\ \bm a^T&1\end{vmatrix}.
+\]
+设 \(\bm a=(a_1,\ldots,a_n)^T\)。对每个 \(i=1,\ldots,n\)，从第 \(i\) 行减去末行的 \(a_i\) 倍，消去末列上方的各元素，得
+\[
+D=\begin{vmatrix}A-\bm a\bm a^T&\bm 0\\ \bm a^T&1\end{vmatrix}
+=\det(A-\bm a\bm a^T).
+\]
+另一方面，由于 \(A\) 可逆，行向量 \(\bm a^T A^{-1}\) 满足
+\((\bm a^T A^{-1})A=\bm a^T\)。因此，在原行列式中，以 \(\bm a^T A^{-1}\) 的各分量为系数，将前 \(n\) 行的相应线性组合从末行减去，得
+\[
+\begin{aligned}
+D&=\begin{vmatrix}A&\bm a\\ \bm 0^T&1-\bm a^T A^{-1}\bm a\end{vmatrix}\\
+&=\det(A)(1-\bm a^T A^{-1}\bm a).
+\end{aligned}
+\]
+比较两式即得
+\[
+\det(A-\bm a\bm a^T)=(1-\bm a^T A^{-1}\bm a)\det(A).
+\]
 
 \exercise{39}
-讨论 $A+ab^T$ 的可逆性并求逆，其中 $A$ 可逆。
-\solution
-按第 38 题的列展开法，可得 $\det(I+A^{-1}ab^T)=1+b^TA^{-1}a$。令 $d$ 为这个标量。$d\ne0$ 时，
+设 \(A\) 是 \(n\) 阶可逆方阵，\(\bm a,\bm b\) 为 \(n\) 维列向量。证明 \(A+\bm a\bm b^T\) 可逆当且仅当 \(1+\bm b^TA^{-1}\bm a\ne 0\)，且 \(A+\bm a\bm b^T\) 可逆时，
 \[
-(I+ub^T)(I-ub^T/d)
-=I+\bigl(1-1/d-b^Tu/d\bigr)ub^T=I,\quad u=A^{-1}a.
+(A+\bm a\bm b^T)^{-1}
+=A^{-1}-\frac{A^{-1}\bm a\bm b^TA^{-1}}{1+\bm b^TA^{-1}\bm a}.
 \]
-于是逆为 $(I-ub^T/d)A^{-1}$，即 $A^{-1}-A^{-1}ab^TA^{-1}/d$。$d=0$ 时行列式为零，不能求逆。
+\solution
+记 \(d=1+\bm b^TA^{-1}\bm a\)。对任意 \(n\) 维列向量 \(\bm y\)，考虑方程组
+\[
+(A+\bm a\bm b^T)\bm x=\bm y.
+\]
+左乘 \(A^{-1}\)，再引入标量 \(t=\bm b^T\bm x\)，原方程组等价于
+\[
+\begin{cases}
+\bm x=A^{-1}\bm y-tA^{-1}\bm a,\\
+t=\bm b^T\bm x.
+\end{cases}
+\]
+将第一式代入第二式，得
+\[
+t=\bm b^TA^{-1}\bm y-t\bm b^TA^{-1}\bm a,
+\qquad dt=\bm b^TA^{-1}\bm y.
+\]
+若 \(d\ne 0\)，则 \(t\) 唯一确定，代回第一式即得唯一解
+\[
+\begin{aligned}
+\bm x
+&=A^{-1}\bm y-\frac{\bm b^TA^{-1}\bm y}{d}A^{-1}\bm a\\
+&=\left(A^{-1}-\frac{A^{-1}\bm a\bm b^TA^{-1}}{d}\right)\bm y.
+\end{aligned}
+\]
+由 \(\bm y\) 的任意性知 \(A+\bm a\bm b^T\) 可逆，且
+\[
+(A+\bm a\bm b^T)^{-1}
+=A^{-1}-\frac{A^{-1}\bm a\bm b^TA^{-1}}{1+\bm b^TA^{-1}\bm a}.
+\]
+若 \(d=0\)，则 \(\bm b^TA^{-1}\bm a=-1\)，故 \(A^{-1}\bm a\ne\bm 0\)。又
+\[
+(A+\bm a\bm b^T)A^{-1}\bm a
+=\bm a(1+\bm b^TA^{-1}\bm a)=\bm 0.
+\]
+此时齐次方程组有非零解，故 \(A+\bm a\bm b^T\) 不可逆。综上，所求充要条件为 \(1+\bm b^TA^{-1}\bm a\ne 0\)。
 
 \exercise{40}
-对 $A=A^T$ 可逆，构造可逆 $P$ 使 $P\m{A&C^T\\C&B}P^T$ 准对角。
+设 \(A\in F^{m\times m}\)，\(B\in F^{n\times n}\)，\(C\in F^{n\times m}\)，且 \(A\) 为对称可逆方阵。证明存在可逆方阵 \(P\)，使得
+\[
+P\begin{pmatrix} A&C^T\\ C&B\end{pmatrix}P^T
+\]
+为准对角阵。
 \solution
-令 $P=\m{I&0\\-CA^{-1}&I}$，下块倍加消掉 $C$，其逆由左下块变号得到。因 $(A^{-1})^T=A^{-1}$，右乘 $P^T$ 又消掉右上块，结果为 $\diag(A,B-CA^{-1}C^T)$。
+为消去左下角的 \(C\)，将第一块行左乘 \(CA^{-1}\) 后从第二块行中减去。对应的左乘矩阵及其逆矩阵为
+\[
+P=\begin{pmatrix} I_m&0\\ -CA^{-1}&I_n\end{pmatrix},
+\qquad
+P^{-1}=\begin{pmatrix} I_m&0\\ CA^{-1}&I_n\end{pmatrix}.
+\]
+由于 \(A^T=A\)，有 \((A^{-1})^T=(A^T)^{-1}=A^{-1}\)，因而 \(P^T\) 的右上块为 \(-A^{-1}C^T\)。于是
+\[
+\begin{aligned}
+P\begin{pmatrix} A&C^T\\ C&B\end{pmatrix}P^T
+&=\begin{pmatrix} A&C^T\\ 0&B-CA^{-1}C^T\end{pmatrix}
+\begin{pmatrix} I_m&-A^{-1}C^T\\ 0&I_n\end{pmatrix}\\
+&=\begin{pmatrix} A&0\\ 0&B-CA^{-1}C^T\end{pmatrix}.
+\end{aligned}
+\]
+所得矩阵的两个非对角块均为零，故为准对角阵。
 
 \exercise{41}
-对 $A\in F^{m\times n}, B\in F^{n\times m}$，证明 $\det(I_n-BA)=\det\m{I_m&A\\B&I_n}=\det(I_m-AB)$。
+设 \(A\) 是 \(m\times n\) 矩阵，\(B\) 是 \(n\times m\) 矩阵。证明
+\[
+\det(I_n-BA)
+=\det\begin{pmatrix}I_m&A\\B&I_n\end{pmatrix}
+=\det(I_m-AB).
+\]
 \solution
-分别左乘 $\m{I_m&0\\-B&I_n}$ 和 $\m{I_m&-A\\0&I_n}$，得到对角块为 $(I_m,I_n-BA)$、$(I_m-AB,I_n)$ 的块三角阵。两个左乘阵行列式均为 $1$，故结论成立。
+记
+\[
+M=\begin{pmatrix}I_m&A\\B&I_n\end{pmatrix}.
+\]
+先消去左下角的 \(B\)。从第二个分块行中减去 \(B\) 左乘第一个分块行所得的结果。这相当于从后 \(n\) 行的每一行中减去前 \(m\) 行的一个线性组合，因而行列式不变。于是
+\[
+\det M
+=\det\begin{pmatrix}I_m&A\\0&I_n-BA\end{pmatrix}
+=\det(I_m)\det(I_n-BA)
+=\det(I_n-BA).
+\]
+再从原矩阵 \(M\) 出发，消去右上角的 \(A\)。从第一个分块行中减去 \(A\) 左乘第二个分块行所得的结果，同理有
+\[
+\det M
+=\det\begin{pmatrix}I_m-AB&0\\B&I_n\end{pmatrix}
+=\det(I_m-AB)\det(I_n)
+=\det(I_m-AB).
+\]
+合并两式即得
+\[
+\det(I_n-BA)
+=\det\begin{pmatrix}I_m&A\\B&I_n\end{pmatrix}
+=\det(I_m-AB).
+\]
 
 \exercise{42}
-求三个四阶矩阵的秩。
+计算下列矩阵的秩。
+\[
+\text{(1) }\begin{pmatrix}
+3&2&-1&9\\
+-2&1&-4&2\\
+-1&-2&3&-2\\
+3&2&-1&9
+\end{pmatrix}
+\qquad
+\text{(2) }\begin{pmatrix}
+0&4&8&-5\\
+-7&9&-3&1\\
+1&-7&-11&7\\
+-5&7&-1&0
+\end{pmatrix}
+\qquad
+\text{(3) }\begin{pmatrix}
+1&4&9&16\\
+4&9&16&25\\
+9&16&25&36\\
+16&25&36&49
+\end{pmatrix}
+\]
 \solution
-\begin{enumerate}
-\item 将 $\m{3&2&-1&9\\-2&1&-4&2\\-1&-2&3&-2\\3&2&-1&9}$ 行化简，非零行为 $(1,0,1,0),(0,1,-2,0),(0,0,0,1)$，故秩 $3$。
-\item 将 $\m{0&4&8&-5\\-7&9&-3&1\\1&-7&-11&7\\-5&7&-1&0}$ 行化简，非零行为 $(1,0,3,-7/4),(0,1,2,-5/4)$，故秩 $2$。
-\item 元素为 $(i+j-1)^2$。各列由 $(1,1,1,1)^T,(1,2,3,4)^T,(1,4,9,16)^T$ 张成，故秩至多 $3$。第一、二、三列的线性组合若为零，其对应的二次多项式在 $i=1,2,3,4$ 处为零，故多项式恒零。比较系数得组合系数满足 $\sum c_j=\sum(j-1)c_j=\sum(j-1)^2c_j=0$，由三个不同节点的 Vandermonde 阵可逆知各系数为零，故秩 $3$。
-\end{enumerate}
+（1）第 4 行与第 1 行相同，先作 \(r_4\leftarrow r_4-r_1\)，再交换第 1 行与第 3 行。以首行的 \(-1\) 为主元，作 \(r_2\leftarrow r_2-2r_1\)，\(r_3\leftarrow r_3+3r_1\)，得
+\[
+\begin{pmatrix}
+-1&-2&3&-2\\
+0&5&-10&6\\
+0&-4&8&3\\
+0&0&0&0
+\end{pmatrix}
+\xrightarrow{r_3\leftarrow 5r_3+4r_2}
+\begin{pmatrix}
+-1&-2&3&-2\\
+0&5&-10&6\\
+0&0&0&39\\
+0&0&0&0
+\end{pmatrix}.
+\]
+主元分别位于第 \(1,2,4\) 列，故秩为 \(3\)。
+
+（2）交换第 1 行与第 3 行，再作 \(r_2\leftarrow r_2+7r_1\)，\(r_4\leftarrow r_4+5r_1\)，得
+\[
+\begin{pmatrix}
+1&-7&-11&7\\
+0&-40&-80&50\\
+0&4&8&-5\\
+0&-28&-56&35
+\end{pmatrix}.
+\]
+此时第 2 行和第 4 行分别是第 3 行的 \(-10\) 倍和 \(-7\) 倍。消去这两行，再交换第 2 行与第 3 行，得
+\[
+\begin{pmatrix}
+1&-7&-11&7\\
+0&4&8&-5\\
+0&0&0&0\\
+0&0&0&0
+\end{pmatrix}.
+\]
+非零行有两行，故秩为 \(2\)。
+
+（3）每列都是连续整数的平方，依次求相邻两行的差可使数值简化。按 \(i=4,3,2\) 的顺序作 \(r_i\leftarrow r_i-r_{i-1}\)，再按 \(i=4,3\) 的顺序重复这一变换，得
+\[
+\begin{pmatrix}
+1&4&9&16\\
+3&5&7&9\\
+5&7&9&11\\
+7&9&11&13
+\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}
+1&4&9&16\\
+3&5&7&9\\
+2&2&2&2\\
+2&2&2&2
+\end{pmatrix}.
+\]
+后两行相同，故秩至多为 \(3\)。另一方面，左上角的三阶子式为
+\[
+\begin{vmatrix}
+1&4&9\\
+3&5&7\\
+2&2&2
+\end{vmatrix}
+=\begin{vmatrix}
+1&4&9\\
+0&-7&-20\\
+0&-6&-16
+\end{vmatrix}
+=112-120=-8\ne 0.
+\]
+故秩至少为 \(3\)，从而原矩阵的秩为 \(3\)。
 
 \exercise{43}
-讨论 $\m{1&2&3\\2&4&a\\3&b&9}$ 的秩。
+对于 \(a,b\) 的各种取值，讨论实矩阵
+\[
+\begin{pmatrix}
+1&2&3\\
+2&4&a\\
+3&b&9
+\end{pmatrix}
+\]
+的秩。
 \solution
-从后两行分别减去第一行的两倍、三倍，得 $(0,0,a-6),(0,b-6,0)$。故秩为 $1+\mathbf1_{a\ne6}+\mathbf1_{b\ne6}$。
+记题中矩阵为 \(A\)。将第二、三行分别减去第一行的 \(2\) 倍、\(3\) 倍，再交换第二、三行，得
+\[
+A\longrightarrow
+\begin{pmatrix}
+1&2&3\\
+0&0&a-6\\
+0&b-6&0
+\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}
+1&2&3\\
+0&b-6&0\\
+0&0&a-6
+\end{pmatrix}.
+\]
+第一行恒为非零行。第二行在 \(b\ne6\) 时非零，第三行在 \(a\ne6\) 时非零。若第二行为零行而第三行非零，再交换这两行即可得到行阶梯形矩阵。因此
+\[
+\operatorname{rank}(A)=
+\begin{cases}
+3,&a\ne6,\ b\ne6,\\
+2,&a,b\text{ 中恰有一个等于 }6,\\
+1,&a=b=6.
+\end{cases}
+\]
 
 \exercise{44}
-当 $A^2=I_n$ 时，求 $\diag(I+A,I-A)$ 的相抵标准形。
+设 \(A\) 为 \(n\) 阶方阵，且 \(A^2=I\)。求方阵 \(\operatorname{diag}(I+A,I-A)\) 的相抵标准形。
 \solution
-由第 48* 题的互补像空间证明，两块秩之和为 $n$。准对角阵秩等于两块秩之和，故相抵标准形是 $\diag(I_n,O_n)$。
+记 \(B=I+A,\ C=I-A\)，则
+\[
+B+C=2I,\qquad CB=I-A^2=O.
+\]
+先把第二个分块行加到第一个分块行，再把第二个分块列加到第一个分块列，得
+\[
+\begin{pmatrix}B&O\\O&C\end{pmatrix}
+\sim\begin{pmatrix}B&C\\O&C\end{pmatrix}
+\sim\begin{pmatrix}2I&C\\C&C\end{pmatrix}.
+\]
+将第一个分块行乘以 \(\tfrac12\)，再从第二个分块行中减去第一个分块行左乘 \(C\) 的结果，得
+\[
+\begin{pmatrix}I&\tfrac12 C\\C&C\end{pmatrix}
+\sim\begin{pmatrix}I&\tfrac12 C\\O&C-\tfrac12 C^2\end{pmatrix}.
+\]
+由于 \(C-\tfrac12 C^2=\tfrac12 C(2I-C)=\tfrac12 CB=O\)，从第二个分块列中减去第一个分块列右乘 \(\tfrac12 C\) 的结果，即得相抵标准形
+\[
+\begin{pmatrix}I_n&O\\O&O\end{pmatrix}.
+\]
 
 \exercise{45}
-按 $\rank A$ 分类求 $\rank A^*$。
+设 \(A\) 是 \(n\) 阶方阵，证明其伴随矩阵 \(A^*\) 的秩满足
+\[
+\operatorname{rank}(A^*)=
+\begin{cases}
+n,&\operatorname{rank}(A)=n,\\
+1,&\operatorname{rank}(A)=n-1,\\
+0,&\operatorname{rank}(A)\le n-2.
+\end{cases}
+\]
 \solution
-$A$ 可逆则 $A^*=(\det A)A^{-1}$ 可逆，秩为 $n$。$\rank A=n-1$ 时至少一项余子式非零，故 $\rank A^*\ge1$；又 $AA^*=0$，故 $A^*$ 的像包含于一维的 $\ker A$，秩恰为 $1$。若 $\rank A\le n-2$，所有 $n-1$ 阶子式为零，故秩为 $0$。
+当 \(n=1\) 时，按定义 \(A^*=(1)\)，无论 \(A\) 的秩为 \(1\) 还是 \(0\)，结论均成立。以下设 \(n\ge2\)。
+
+若 \(\operatorname{rank}(A)=n\)，则 \(\det(A)\ne0\)。由
+\[
+A^*=\det(A)A^{-1}
+\]
+知 \(A^*\) 可逆，故 \(\operatorname{rank}(A^*)=n\)。
+
+若 \(\operatorname{rank}(A)=n-1\)，则 \(A\) 至少有一个非零的 \(n-1\) 阶子式。这个子式添上相应的符号后就是 \(A^*\) 的一个非零元素，故 \(\operatorname{rank}(A^*)\ge1\)。又因 \(\det(A)=0\)，有 \(AA^*=O\)，所以 \(A^*\) 的每一列都是齐次方程组 \(A\bm{x}=\bm{0}\) 的解。将 \(A\) 用初等行变换化为阶梯形后，有 \(n-1\) 个主元，只有一个自由未知量。令此自由未知量取 \(1\)，回代所得的解记为 \(\bm{u}\)。当它取任意值 \(t\) 时，由齐次性和回代的唯一性，所得的解为 \(t\bm{u}\)。因此 \(A^*\) 的各列都是 \(\bm{u}\) 的倍数，故 \(\operatorname{rank}(A^*)\le1\)。结合下界，得 \(\operatorname{rank}(A^*)=1\)。
+
+若 \(\operatorname{rank}(A)\le n-2\)，则 \(A\) 的所有 \(n-1\) 阶子式均为零，故所有代数余子式均为零。于是 \(A^*=O\)，即 \(\operatorname{rank}(A^*)=0\)。
 
 \exercise{46}
-证明 $m\times n$ 矩阵 $A$ 的方程 $Ax=0$ 有非零解当且仅当 $\rank A<n$。
+设 \(A\in F^{m\times n}\)。证明线性方程组 \(A\bm{x}=\bm{0}\) 有非零解的充分必要条件是 \(\operatorname{rank}(A)<n\)。
 \solution
-非零解的坐标就是一组非全零的列线性关系。列向量共 $n$ 个，相关恰好等价于其秩小于 $n$。
+对 \(A\) 作初等行变换，化为阶梯形矩阵 \(R\)。设 \(r=\operatorname{rank}(A)\)，则 \(R\) 有 \(r\) 个非零行，每个非零行的首个非零元所在的列对应一个主元变量。因此，方程组 \(R\bm{x}=\bm{0}\) 有 \(r\) 个主元变量和 \(n-r\) 个自由变量。
+
+若 \(r=n\)，则没有自由变量。由最后一个非零行对应的方程可得该行的主元变量为零，再逐行向上回代，得所有变量均为零。因此原方程组若有非零解，必有 \(r<n\)。
+
+反之，若 \(r<n\)，则至少有一个自由变量。令其中一个自由变量为 \(1\)，其余自由变量均为 \(0\)。从最后一个非零行开始逐行向上回代，由于各行的主元均不为零，可以依次解出所有主元变量。当 \(r=0\) 时，所有变量都是自由变量，无须回代。这样得到的解至少有一个分量为 \(1\)，也是原方程组的非零解。
+
+综上，\(A\bm{x}=\bm{0}\) 有非零解当且仅当 \(\operatorname{rank}(A)<n\)。
 
 \exercise{47}
-证明题给的三个秩不等式。
+设 \(A,B,C\) 是使各式中的运算有意义的矩阵，\(O\) 为零矩阵。证明下列关于秩的不等式（第（3）小题原式左端漏印了 \(\operatorname{rank}\)，此处补出）。
+\[
+\begin{aligned}
+(1)\quad &\max\{\operatorname{rank}(A),\operatorname{rank}(B),\operatorname{rank}(A+B)\}
+\leq \operatorname{rank}\begin{pmatrix}A&B\end{pmatrix},\\
+(2)\quad &\operatorname{rank}\begin{pmatrix}A&B\end{pmatrix}
+\leq \operatorname{rank}(A)+\operatorname{rank}(B),\\
+(3)\quad &\operatorname{rank}\begin{pmatrix}A&C\\O&B\end{pmatrix}
+\geq \operatorname{rank}(A)+\operatorname{rank}(B).
+\end{aligned}
+\]
 \solution
-（1）$A,B,A+B$ 的列均在 $\im[A\ B]$ 中（对和式要求同型），故三者的秩均不超过拼接秩。（2）拼接矩阵列空间由两边的列基合并张成，故秩至多为二者秩之和。（3）取左块中独立的 $\rank A$ 个列，再在右块中按 $B$ 的独立列的位置取 $\rank B$ 个列。任意零组合先看下半部分，得后一组系数为零，再看上半部分得前一组亦为零，故秩至少为两者之和。
+（1）记 \(D=\begin{pmatrix}A&B\end{pmatrix}\)。\(A\) 与 \(B\) 的列都是 \(D\) 的列，\(A+B\) 的第 \(j\) 列是 \(A\) 与 \(B\) 的第 \(j\) 列之和。因此这三个矩阵的列向量组都能由 \(D\) 的列向量组线性表示，故
+\[
+\max\{\operatorname{rank}(A),\operatorname{rank}(B),\operatorname{rank}(A+B)\}
+\leq\operatorname{rank}(D).
+\]
+
+（2）记 \(r=\operatorname{rank}(A)\)，\(s=\operatorname{rank}(B)\)。分别从 \(A,B\) 的列中取极大线性无关组 \(\bm a_1,\ldots,\bm a_r\) 和 \(\bm b_1,\ldots,\bm b_s\)。将这两组合在一起，所得的 \(r+s\) 个向量能线性表示 \(\begin{pmatrix}A&B\end{pmatrix}\) 的每一列，故
+\[
+\operatorname{rank}\begin{pmatrix}A&B\end{pmatrix}
+\leq r+s=\operatorname{rank}(A)+\operatorname{rank}(B).
+\]
+
+（3）仍按（2）的方法选取两组列向量。设 \(\bm c_j\) 为 \(C\) 中与 \(\bm b_j\) 在 \(B\) 中列号相同的列。在分块矩阵中取出相应的 \(r+s\) 列，设它们的一个线性组合为零，即
+\[
+\sum_{i=1}^{r}x_i\begin{pmatrix}\bm a_i\\\bm 0\end{pmatrix}
++\sum_{j=1}^{s}y_j\begin{pmatrix}\bm c_j\\\bm b_j\end{pmatrix}
+=\bm 0.
+\]
+由下半部分得 \(\sum_{j=1}^{s}y_j\bm b_j=\bm 0\)。由于所选的 \(\bm b_j\) 线性无关，所有 \(y_j\) 均为零。代入上半部分得 \(\sum_{i=1}^{r}x_i\bm a_i=\bm 0\)，再由所选的 \(\bm a_i\) 线性无关，知所有 \(x_i\) 也均为零。因此所取的 \(r+s\) 列线性无关，从而
+\[
+\operatorname{rank}\begin{pmatrix}A&C\\O&B\end{pmatrix}
+\geq r+s=\operatorname{rank}(A)+\operatorname{rank}(B).
+\]
 
 \exercise{48*}
-若 $A^2=I$，证明 $\rank(I+A)+\rank(I-A)=n$。
+设 \(n\) 阶方阵 \(A\) 满足 \(A^2=I\)，证明
+\[
+\operatorname{rank}(I+A)+\operatorname{rank}(I-A)=n.
+\]
 \solution
-$A(I+A)=I+A,\ A(I-A)=-(I-A)$，所以两个像空间的交集内 $v=Av=-v$，即 $v=0$。而 $2v=(I+A)v+(I-A)v$，所以二者张成全空间。两像空间的基合在一起是全空间的基，维数相加为 $n$。
+由 \(A^2=I\) 得
+\[
+(I-A)(I+A)=I-A^2=O.
+\]
+因此 \(I+A\) 的每一列都是齐次线性方程组 \((I-A)\bm{x}=\bm{0}\) 的解，故 \(I+A\) 的列空间包含于该方程组的解空间。
+
+反过来，任取该方程组的一个解 \(\bm{x}\)，由 \((I-A)\bm{x}=\bm{0}\) 得 \(A\bm{x}=\bm{x}\)，于是
+\[
+(I+A)\left(\frac{1}{2}\bm{x}\right)
+=\frac{1}{2}(\bm{x}+A\bm{x})=\bm{x}.
+\]
+这说明每个解都可由 \(I+A\) 的列向量线性表示。故 \(I+A\) 的列空间恰好是 \((I-A)\bm{x}=\bm{0}\) 的解空间。比较维数得
+\[
+\operatorname{rank}(I+A)=n-\operatorname{rank}(I-A),
+\]
+即 \(\operatorname{rank}(I+A)+\operatorname{rank}(I-A)=n\)。
 
 \exercise{49*}
-证明 $\rank(AB)\ge\rank A+\rank B-n$。
+设 \(A\) 是 \(m\times n\) 矩阵，\(B\) 是 \(n\times p\) 矩阵。证明
+\[
+\operatorname{rank}(AB)\geq \operatorname{rank}(A)+\operatorname{rank}(B)-n.
+\]
 \solution
-取 $W=\im B\subset F^n$，则 $A|_W$ 的像为 $\im AB$、核为 $W\cap\ker A$。由秩与核维数之和，$\rank AB=\dim W-\dim(W\cap\ker A)\ge\rank B-(n-\rank A)$。也可先选出 $W\cap\ker A$ 的基，再扩充为 $W$ 的基，新增基向量的像构成 $\im AB$ 的基。
+取分块矩阵
+\[
+M=\begin{pmatrix}A&O\\ I_n&B\end{pmatrix}.
+\]
+从 \(A\) 和 \(B\) 中各取一组极大线性无关列，在 \(M\) 中取出相应的列。这些列线性无关。事实上，若它们的一个线性组合为零，考察前 \(m\) 个分量，由 \(A\) 中所取各列线性无关，知第一列块中所取各列的系数全为零。再考察后 \(n\) 个分量，由 \(B\) 中所取各列线性无关，知其余系数也全为零。因此
+\[
+\operatorname{rank}(M)\geq\operatorname{rank}(A)+\operatorname{rank}(B).
+\]
+另一方面，将第一行块减去第二行块左乘 \(A\) 所得的矩阵，再将第二列块减去第一列块右乘 \(B\) 所得的矩阵，最后交换两个行块，得
+\[
+M\longrightarrow
+\begin{pmatrix}O&-AB\\ I_n&B\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}O&-AB\\ I_n&O\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}I_n&O\\ O&-AB\end{pmatrix}.
+\]
+这些变换均可用初等行、列变换实现，故
+\[
+\operatorname{rank}(M)=n+\operatorname{rank}(AB).
+\]
+代入上述不等式并移项，得
+\[
+\operatorname{rank}(AB)\geq\operatorname{rank}(A)+\operatorname{rank}(B)-n.
+\]
 
 \exercise{50*}
-证明 $\rank\m{I_m&A\\B&I_n}=m+\rank(I_n-BA)=n+\rank(I_m-AB)$。
+设 \(A\) 是 \(m\times n\) 矩阵，\(B\) 是 \(n\times m\) 矩阵。证明
+\[
+m+\operatorname{rank}(I_n-BA)
+=\operatorname{rank}\begin{pmatrix}I_m&A\\B&I_n\end{pmatrix}
+=n+\operatorname{rank}(I_m-AB).
+\]
 \solution
-沿用第 41 题的块行消元，先得到 $\m{I_m&A\\0&I_n-BA}$ 或 $\m{I_m-AB&0\\B&I_n}$，再用含单位阵的列块消去另一块上的 $A$ 或 $B$。这些操作均可逆，两个所得准对角阵的秩等于各自两块的秩之和。
+记 \(M=\begin{pmatrix}I_m&A\\B&I_n\end{pmatrix}\)。用 \(R_i,C_i\) 分别表示第 \(i\) 个行块和列块。以下每次变换都是把另一块中若干行或列的线性组合加到相应的行或列上，因而不改变秩。
+
+先利用左上角的 \(I_m\) 消去 \(B\)，再消去 \(A\)，得
+\[
+M\xrightarrow{R_2\gets R_2-BR_1}
+\begin{pmatrix}I_m&A\\O&I_n-BA\end{pmatrix}
+\xrightarrow{C_2\gets C_2-C_1A}
+\begin{pmatrix}I_m&O\\O&I_n-BA\end{pmatrix}.
+\]
+两个对角块的列向量分别只在前 \(m\) 行和后 \(n\) 行可能有非零分量，故两组列向量的极大线性无关组合在一起仍线性无关。因此
+\[
+\operatorname{rank}(M)=m+\operatorname{rank}(I_n-BA).
+\]
+
+再从 \(M\) 出发，利用右下角的 \(I_n\) 消去 \(A\)，再消去 \(B\)，得
+\[
+M\xrightarrow{R_1\gets R_1-AR_2}
+\begin{pmatrix}I_m-AB&O\\B&I_n\end{pmatrix}
+\xrightarrow{C_1\gets C_1-C_2B}
+\begin{pmatrix}I_m-AB&O\\O&I_n\end{pmatrix}.
+\]
+同理，\(\operatorname{rank}(M)=\operatorname{rank}(I_m-AB)+n\)。合并两式即得
+\[
+m+\operatorname{rank}(I_n-BA)
+=\operatorname{rank}\begin{pmatrix}I_m&A\\B&I_n\end{pmatrix}
+=n+\operatorname{rank}(I_m-AB).
+\]
+
