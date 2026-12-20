@@ -12,7 +12,7 @@
 
 ## 编译
 
-安装完整版 TeX Live，在项目根目录连续运行两次 `xelatex main.tex`。
+`main.tex`
 
 ## 致谢
 
